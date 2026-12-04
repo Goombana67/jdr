@@ -134,8 +134,8 @@ body{margin:0;min-height:100vh;color:var(--txt);font:16px/1.45 system-ui,-apple-
   background:radial-gradient(1100px 520px at 50% -160px,rgba(255,122,47,.18),transparent 70%),radial-gradient(700px 420px at 110% 110%,rgba(74,163,223,.10),transparent 70%),var(--bg);background-attachment:fixed}
 #app{max-width:640px;margin:0 auto;padding:14px 14px 108px}
 #app.large{max-width:1300px}
-#app.entre{animation:entre .35s ease-out}
-@keyframes entre{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#app.entre{animation:entre .25s ease-out}
+@keyframes entre{from{opacity:.25}to{opacity:1}}
 h1,h2,.logo,.badge-mj,.res .n,.res .l{font-family:"Oswald",system-ui,sans-serif}
 h1{font-size:1.75rem;margin:.2em 0 .35em;font-weight:700;letter-spacing:.01em}
 h2{font-size:1.3rem;margin:.8em 0 .45em;font-weight:600}
@@ -270,11 +270,59 @@ button.tab.on{background:linear-gradient(135deg,#ffa057,#ff7a2f 45%,#e8452c);col
 .list-player{padding:9px 0;border-bottom:1px solid var(--line)}
 details.card>summary{cursor:pointer;padding:4px 0;font-size:1.05em}
 details.card[open]>summary{margin-bottom:8px}
+/* v5 : lisibilité */
+#navbar .nav{z-index:15}
+#popmj{position:fixed;bottom:16px;right:16px;z-index:46;display:flex;flex-direction:column-reverse;gap:10px;width:310px;max-width:calc(100vw - 32px)}
+.popj{position:relative;background:rgba(27,32,38,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-left:6px solid var(--mute);border-radius:18px;padding:12px 14px;box-shadow:0 14px 36px rgba(0,0,0,.6);cursor:pointer;animation:entreBulle .35s cubic-bezier(.2,1.4,.4,1)}
+.popj.reussi,.popj.exploit{border-left-color:var(--ok)}.popj.peu{border-left-color:var(--warn)}.popj.rate,.popj.pepin{border-left-color:var(--ko)}.popj.neutre{border-left-color:var(--acc)}
+.popj.sort{animation:sortBulle .45s ease-in forwards}
+.popj .x{position:absolute;top:6px;right:6px;min-height:28px;padding:0 8px;border:0;background:none;color:var(--mute)}
+.popj .qui{display:flex;gap:10px;align-items:center}
+.popj .corps{display:flex;gap:14px;align-items:center;margin:6px 0 4px}
+.popj .die{width:64px;height:64px}
+.popj .tot{font-family:"Oswald",system-ui;font-size:2.3rem;font-weight:700;line-height:1}
+.popj .lab{font-size:1.15rem;font-weight:700}
+.derniers{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 2px}
+.dj{background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.9em}
+.dj.neu{animation:neu 2.5s ease-out}
+.grid.g2{align-items:start}
+.carte-mj{padding:14px}
+.carte-mj.attente{opacity:.7;padding:12px 14px}
+.carte-mj .tete{display:flex;gap:10px;align-items:center}
+.carte-mj .nomp{font-size:1.2em}
+.carte-mj .badges{text-align:right}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 10px}
+.st{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:8px 6px 6px;text-align:center}
+.st .v{font-family:"Oswald",system-ui;font-size:1.55rem;font-weight:700;line-height:1.1}
+.st .v .mute{font-size:.6em}
+.st .pm{display:flex;justify-content:center;gap:6px;margin-top:4px}
+.st .pm button{min-height:34px;width:42px;padding:0}
+.forts{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.chip{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:.84em}
+.chip.comp-c{border-color:rgba(255,122,47,.45);color:#ffc9a3}
+.sect{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.95em}
+.obj{display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.obj .n{flex:1;min-width:0}
+button.ic{min-width:36px;padding:0 8px}
+.obj select.inl{max-width:64px}
+.ajout{background:#0b0d10;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.details h3{margin:14px 0 6px}
+.etp{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#1d0d04;font-weight:800;font-size:.8em;align-items:center;justify-content:center;margin-right:6px}
+.seuils{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px}
+.seuils button{display:flex;flex-direction:column;align-items:center;padding:6px 2px;min-height:56px}
+.seuils button b{font-family:"Oswald",system-ui;font-size:1.3rem;line-height:1.1}
+.seuils button small{font-size:.66em;color:var(--mute);line-height:1.1;text-align:center}
+.seuils button.on small{color:#ffc9a3}
+.attrs-j{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.attrs-j>div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.attrs-j>div.fort{color:var(--txt)}.attrs-j>div.fort b{color:var(--acc)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
 <div id="app"><p style="padding:30px;text-align:center">Chargement…</p></div>
+<div id="navbar"></div>
 
 <script type="module">
 /* ---------------------------------------------------------------------
@@ -348,6 +396,25 @@ function bulle(j) {
   while (box.children.length > 3) box.lastChild.remove();
   setTimeout(() => el.classList.add("sort"), 2800); setTimeout(() => el.remove(), 3300);
   if (j.res === "exploit") confettis(30);
+}
+
+function popMJ(j) {
+  let box = document.getElementById("popmj");
+  if (!box) { box = document.createElement("div"); box.id = "popmj"; document.body.appendChild(box); }
+  const tot = j.brut + (j.bonus || 0);
+  const el = document.createElement("div"); el.className = "popj " + (j.res || "neutre");
+  const p = perso(j.pid), nomP = p.nom || prenom(j.pid);
+  const detail = j.seuil == null ? `d${j.de}` : `${j.relance ? `🍀 relance : ${j.b1} et ${j.b2}, garde ${j.brut}` : `d${j.de} : ${j.brut}`}${j.attr ? ` + ${esc(j.attr)} ${j.bonus || 0}` : ""} · seuil ${j.seuil}`;
+  el.innerHTML = `<button class="x" aria-label="Fermer">✕</button>
+    <div class="qui">${avatar(prenom(j.pid))}<div><b>${esc(nomP)}</b><div class="mute mini">${esc(prenom(j.pid))}</div></div></div>
+    <div class="corps">${de(j.de, j.brut, (j.res || "neutre") + " pop")}<div>${j.seuil != null ? `<div class="tot">${tot}</div><div class="lab c-${j.res}">${LAB[j.res]}</div>` : `<div class="tot">${j.brut}</div><div class="lab">d${j.de}</div>`}</div></div>
+    <div class="mute mini">${detail}</div>`;
+  el.addEventListener("click", () => el.remove());
+  box.prepend(el);
+  while (box.children.length > 4) box.lastChild.remove();
+  setTimeout(() => el.classList.add("sort"), 11000); setTimeout(() => el.remove(), 11500);
+  if (j.res === "exploit") confettis(40);
+  vibrer(20);
 }
 
 async function hash(s) {
@@ -531,7 +598,8 @@ function ouvrirSession(id) {
         if (S.vusSid !== id) { S.vus = new Set(Object.keys(jets)); S.vusSid = id; }
         else for (const [k, j] of Object.entries(jets)) if (!S.vus.has(k)) {
           S.vus.add(k);
-          if (S.moi && j && j.pid !== S.moi.pid && !(S.moi.role === "mj" && j.qui === "MJ")) bulle(j);
+          if (S.moi?.role === "mj") { if (j && j.pid) popMJ(j); }
+          else if (S.moi && j && j.pid !== S.moi.pid) bulle(j);
         }
         appliquerRegles(S.sess?.regles || null);
         if (S.ui.seuil == null || !R.seuils.some(s => s.v === S.ui.seuil)) S.ui.seuil = seuilParDefaut();
@@ -570,9 +638,10 @@ function restore(k) {
   if (k.act) { const el = document.getElementById(k.act.id); if (el) { el.focus({ preventScroll: true }); try { el.setSelectionRange(k.act.s, k.act.e); } catch (e) {} } }
 }
 
+let NAV = "", NAVprec = null;
 function render() {
   const k = capture();
-  let h;
+  let h; NAV = "";
   if (S.err) h = `<h1>${esc(R0.nomAppli)}</h1><div class="card banner ko" style="text-align:left">${esc(S.err)}</div><button class="big" onclick="location.reload()">Recharger</button>`;
   else if (!S.ready) h = `<p style="padding:30px;text-align:center">Connexion…</p>`;
   else if (!S.sid) h = S.ui.view === "new" ? vueNouvelleSession() : vueAccueil();
@@ -590,6 +659,7 @@ function render() {
   if (cle !== S.cleVue) { S.cleVue = cle; $app.className = large; void $app.offsetWidth; $app.className = (large + " entre").trim(); }
   else $app.classList.toggle("large", !!large);
   $app.innerHTML = h;
+  if (NAV !== NAVprec) { document.getElementById("navbar").innerHTML = NAV; NAVprec = NAV; }
   restore(k);
   S.ui.fresh = false;
 }
@@ -754,7 +824,7 @@ function vueJeu(pid, p) {
   else h += ongletMsg(pid);
   const trop = nbObj(p) > capacite(p);
   const nav = [["des", "🎲 Dés"], ["fiche", "📋 Fiche"], ["sac", "🎒 Sac" + (trop ? "<span class='dot'></span>" : "")], ["msg", "✉️ Messages" + (nonLus ? "<span class='dot'></span>" : "")]];
-  h += `<div class="nav">${nav.map(([k, l]) => `<button class="${t === k ? "on" : ""}" data-a="tab" data-t="${k}">${l}</button>`).join("")}</div>`;
+  NAV = `<div class="nav">${nav.map(([k, l]) => `<button class="${t === k ? "on" : ""}" data-a="tab" data-t="${k}">${l}</button>`).join("")}</div>`;
   return h;
 }
 
@@ -768,27 +838,26 @@ function carteResultat(L) {
 function ongletDes(pid, p) {
   const ch = p.chance || 0;
   const s = R.seuils.find(x => x.v === S.ui.seuil);
-  return `<div class="card"><h3>d${DES.action} — est-ce que ça marche ?</h3>
-    <label for="attrSel">Attribut demandé par le MJ</label>
+  return `<div class="card"><h3>🎲 d${DES.action} — est-ce que ça marche ?</h3>
+    <label for="attrSel"><span class="etp">1</span> L'attribut que le MJ demande</label>
     <select id="attrSel" data-c="attrSel"><option value="">Aucun (+0)</option>
       ${R.attributs.map(f => `<optgroup label="${esc(f.famille)}">${f.liste.map(a => `<option value="${a.id}" ${S.ui.attr === a.id ? "selected" : ""}>${esc(a.nom)} (+${p.attr?.[a.id] || 0})</option>`).join("")}</optgroup>`).join("")}
     </select>
-    <label>Seuil annoncé par le MJ</label>
-    <div class="row">${R.seuils.map(x => `<button class="${S.ui.seuil === x.v ? "on" : ""}" data-a="seuil" data-v="${x.v}" style="flex:1">${x.v}</button>`).join("")}</div>
-    <p class="mute mini">${esc(s?.nom || "")}</p>
-    <button class="big acc" data-a="d20" ${S.ui.rolling ? "disabled" : ""}>${S.ui.rolling ? "Ça roule…" : `🎲 Lancer le d${DES.action}`}</button>
+    <label><span class="etp">2</span> Le seuil que le MJ annonce</label>
+    <div class="seuils">${R.seuils.map(x => `<button class="${S.ui.seuil === x.v ? "on" : ""}" data-a="seuil" data-v="${x.v}"><b>${x.v}</b><small>${esc(x.nom)}</small></button>`).join("")}</div>
+    <button class="big acc" style="margin-top:12px" data-a="d20" ${S.ui.rolling ? "disabled" : ""}>${S.ui.rolling ? "Ça roule…" : `🎲 Lancer le d${DES.action}`}</button>
     ${S.ui.rolling ? `<div class="res neutre"><div class="stage">${de(DES.action, rnd(DES.action), "roule", "num20")}</div><div class="l">…</div></div>` : carteResultat(S.ui.last)}
     ${S.ui.last ? `<button class="big" data-a="relance" ${ch > 0 && !S.ui.rolling ? "" : "disabled"}>🍀 Relancer (Chance : ${ch} restante${ch > 1 ? "s" : ""})</button>` : ""}
   </div>
-  <div class="card"><h3>d${DES.combien} — combien ?</h3>
-    <button class="big" data-a="d5" ${S.ui.d5roll ? "disabled" : ""}>🎲 Lancer le d${DES.combien}</button>
+  <div class="card"><div class="row between"><h3 style="margin:0">🎲 d${DES.combien} — combien ?</h3>
+    <button class="sm" data-a="d5" ${S.ui.d5roll ? "disabled" : ""}>Lancer le d${DES.combien}</button></div>
     ${S.ui.d5roll ? `<div class="stage">${de(DES.combien, rnd(DES.combien), "roule", "num5")}</div>` : S.ui.d5 != null ? `<div class="stage">${de(DES.combien, S.ui.d5, "neutre " + (Date.now() - (S.ui.d5t || 0) < 900 ? "pop" : ""))}</div>` : ""}
   </div>
-  <div class="card"><h3>Fil des jets</h3>${fil()}</div>`;
+  <div class="card"><h3>Derniers jets de la table</h3>${fil(8)}</div>`;
 }
 
-function fil() {
-  const js = vals(S.sess?.jets).sort((a, b) => b.t - a.t).slice(0, 40);
+function fil(n = 40) {
+  const js = vals(S.sess?.jets).sort((a, b) => b.t - a.t).slice(0, n);
   if (!js.length) return `<p class="mute">Aucun jet pour l'instant.</p>`;
   return `<div class="feed">${js.map(j => {
     const h = `<span class="mute">${heure(j.t)}</span> <b>${esc(j.qui)}</b> · `;
@@ -815,7 +884,7 @@ function ongletFiche(pid, p) {
   </div>
   ${m?.signature.nom ? `<div class="card"><h3>Signature — ${esc(m.signature.nom)}</h3><p>${esc(m.signature.effet)}</p><p class="mute mini">${esc(R.signatureRegle)}</p></div>` : ""}
   <div class="card"><h3>Mon secret</h3>${S.ui.peek.secret ? `<div class="secret">${esc(m?.secret || "—")}</div><button class="sm" data-a="peek" data-k="secret">Cacher</button>` : `<button class="sm" data-a="peek" data-k="secret">Afficher</button>`}</div>
-  <div class="card"><h3>Attributs</h3>${R.attributs.map(f => `<div class="mute mini" style="margin-top:6px">${esc(f.famille)}</div>${f.liste.map(a => `<div class="row between"><span>${esc(a.nom)}</span><b>+${p.attr?.[a.id] || 0}</b></div>`).join("")}`).join("") || `<p class="mute">—</p>`}</div>
+  <div class="card"><h3>Attributs</h3><p class="mute mini" style="margin-top:-4px">Au jet, on ajoute l'attribut au d${DES.action}.</p><div class="attrs-j">${ATTRS.map(a => { const v = p.attr?.[a.id] || 0; return `<div class="${v ? "fort" : ""}"><span>${esc(a.nom)}</span><b>+${v}</b></div>`; }).join("") || `<p class="mute">—</p>`}</div></div>
   <div class="card"><h3>Compétences</h3>${compsDe(p).map(id => { const c = compById(id); return c ? `<p><b>${esc(c.nom)}</b><br><span class="mute">${esc(c.desc)}</span></p>` : ""; }).join("") || `<p class="mute">Aucune</p>`}</div>
   ${p.histoire ? `<div class="card"><h3>Histoire</h3><div style="white-space:pre-wrap">${esc(p.histoire)}</div></div>` : ""}
   </div>
@@ -824,17 +893,19 @@ function ongletFiche(pid, p) {
 
 function ongletSac(pid, p) {
   const n = nbObj(p), cap = capacite(p), plein = n >= cap;
-  return `<h1>Inventaire</h1>
-  <p class="mute">${n} / ${cap} places · ${p.sac ? `🎒 Tu as un sac (+${R.inventaire.bonusSac})` : "Pas de sac"} · personne d'autre ne voit ton inventaire</p>
-  ${n > cap ? `<div class="banner ko">Trop chargé : ${n} objets pour ${cap} places. Lâche ou donne un objet.</div>` : ""}
+  const ouvert = S.ui.peek.ajoutJ;
+  return `<div class="row between" style="margin-top:6px"><h1 style="margin:0">Inventaire</h1><span class="pill ${n > cap ? "warn" : "ok"}" style="font-size:.95em">${n} / ${cap} places</span></div>
+  <p class="mute mini" style="margin:4px 0 0">🔒 Personne d'autre ne voit ton inventaire. ${p.sac ? `🎒 Tu as un sac (+${R.inventaire.bonusSac} places).` : ""}</p>
+  ${n > cap ? `<div class="banner ko">Trop chargé : ${n} objets pour ${cap} places.<br><span style="font-weight:400">Lâche ou donne un objet.</span></div>` : ""}
   <div class="card">${ents(p.inv).map(([k, o]) => ligneObjet(pid, k, o, false)).join("") || `<p class="mute">Ton sac est vide.</p>`}</div>
-  <div class="card"><h3>Ajouter un objet trouvé</h3>
+  ${!ouvert ? `<button class="big" data-a="peek" data-k="ajoutJ">＋ J'ai trouvé un objet</button>` : `<div class="card"><div class="row between"><h3 style="margin:0">Objet trouvé</h3><button class="sm" data-a="peek" data-k="ajoutJ">Fermer</button></div>`}
+  ${ouvert ? `
     ${plein ? `<p class="mute">Plus de place : lâche d'abord un objet${p.sac || !R.inventaire.bonusSac ? "" : ", ou trouve un sac"}.</p>` : ""}
     <label for="invN">Objet</label><input id="invN" maxlength="40" ${plein ? "disabled" : ""}>
     <div class="row"><div class="grow"><label for="invP">Précision (facultatif)</label><input id="invP" maxlength="40" ${plein ? "disabled" : ""}></div>
     <div style="width:110px"><label for="invQ">Quantité</label><input id="invQ" type="number" min="0" inputmode="numeric" ${plein ? "disabled" : ""}></div></div>
-    <button class="big" data-a="invAdd" data-pid="${pid}" ${plein ? "disabled" : ""}>Ajouter</button>
-  </div>
+    <button class="big acc" data-a="invAdd" data-pid="${pid}" ${plein ? "disabled" : ""}>Ajouter à mon inventaire</button>
+  </div>` : ""}
   ${R.inventaire.bonusSac ? (p.sac ? btnSure("Lâcher mon sac", "sac", { pid, v: "0" }, "sac" + pid, "big") : `<button class="big" data-a="sac" data-pid="${pid}" data-v="1">🎒 J'ai trouvé un sac</button>`) : ""}`;
 }
 
@@ -917,48 +988,63 @@ function mjTable() {
   const js = joueurs();
   if (!js.length) return `<div class="card">Pas encore de joueurs : ajoute-les dans l'onglet <b>Session</b>.</div>`;
   if (!js.some(j => perso(j.id).metier)) return `<div class="card"><p>Aucun joueur n'a encore choisi son métier.</p><p class="mute">Envoie-leur le lien de l'appli : chacun ouvre cette session, touche son prénom, choisit son code puis son métier.</p>${js.map(j => `<div class="list-player">${esc(j.nom)} <span class="mute">· ${perso(j.id).codeHash ? "connecté au moins une fois" : "pas encore connecté"}</span></div>`).join("")}</div>`;
-  return `<div class="grid g2">${js.map(j => carteMJ(j)).join("")}</div>`;
+  return `${derniersJets()}<div class="grid g2">${js.map(j => carteMJ(j)).join("")}</div>`;
 }
 
-function ligneStat(pid, label, champ, v, max) {
-  return `<div class="stat"><b>${label}</b><button class="sm" data-a="mjStat" data-pid="${pid}" data-s="${champ}" data-d="-1">−</button><span class="v">${v}${max != null ? "/" + max : ""}</span><button class="sm" data-a="mjStat" data-pid="${pid}" data-s="${champ}" data-d="1">+</button></div>`;
+function blocStat(pid, ico, label, champ, v, max) {
+  return `<div class="st"><div class="mute mini">${ico} ${label}</div><div class="v">${v}<span class="mute">${max != null ? "/" + max : ""}</span></div>
+    <div class="pm"><button class="sm" data-a="mjStat" data-pid="${pid}" data-s="${champ}" data-d="-1">−</button><button class="sm" data-a="mjStat" data-pid="${pid}" data-s="${champ}" data-d="1">+</button></div></div>`;
+}
+
+function ligneObjetMJ(pid, k, o) {
+  const autres = joueurs().filter(j => j.id !== pid);
+  return `<div class="obj"><span class="n">${objTxt(o)}</span>
+    ${o.q != null ? `<button class="sm ic" data-a="invQ" data-pid="${pid}" data-k="${k}" data-d="-1">−</button><button class="sm ic" data-a="invQ" data-pid="${pid}" data-k="${k}" data-d="1">+</button>` : ""}
+    <select class="inl" data-c="invGive" data-pid="${pid}" data-k="${k}" title="Déplacer vers un autre joueur (sans le prévenir)"><option value="">↪</option>${autres.map(j => `<option value="${j.id}">${esc(nomAff(j.id))}</option>`).join("")}</select>
+    ${btnSure("✕", "invDel", { pid, k }, "del" + k, "sm ic danger")}</div>`;
 }
 
 function carteMJ(j) {
   const pid = j.id, p = perso(pid), m = metierById(p.metier);
-  const n = nbObj(p), cap = capacite(p);
+  if (!m) return `<div class="card carte-mj attente"><div class="row" style="flex-wrap:nowrap">${avatar(j.nom, "lg")}<div><b>${esc(j.nom)}</b><div class="mute">${p.codeHash ? "connecté · métier pas encore choisi" : "pas encore venu"}</div></div></div></div>`;
+  const n = nbObj(p), cap = capacite(p), pk = S.ui.peek;
   const badges = [
-    estMort(p) ? `<span class="pill ko">Mort</span>` : aTerre(p) ? `<span class="pill warn">À terre</span>` : `<span class="pill ok">Debout</span>`,
-    p.infecte ? `<span class="pill ko">Infecté</span>` : "",
-    !p.termine ? `<span class="pill">Création : ${statutCrea(p)}</span>` : "",
+    estMort(p) ? `<span class="pill ko">💀 Mort</span>` : aTerre(p) ? `<span class="pill warn">À terre</span>` : "",
+    p.infecte ? `<span class="pill ko">🧟 Infecté</span>` : "",
+    !p.termine ? `<span class="pill">en création</span>` : "",
     n > cap ? `<span class="pill warn">Trop chargé</span>` : "",
   ].join("");
-  const pk = S.ui.peek;
-  return `<div class="card">
-    <div class="row between"><div class="row" style="flex-wrap:nowrap">${avatar(j.nom, "lg")}<div><b style="font-size:1.15em">${esc(p.nom || j.nom)}</b><br><span class="mute">${p.nom ? esc(j.nom) + " · " : ""}${esc(m?.nom || "sans métier")}</span></div></div><div>${badges}</div></div>
-    ${ligneStat(pid, "❤️ Vie", "vie", vieDe(p), R.vie.max)}
-    ${ligneStat(pid, "⚡ Énergie", "energie", enDe(p), R.energie.max)}
-    ${ligneStat(pid, "🍀 Chance", "chance", p.chance || 0, p.chanceMax ?? 0)}
-    <div class="row" style="margin-top:6px">
-      <button class="sm ${p.infecte ? "on" : ""}" data-a="mjToggle" data-pid="${pid}" data-f="infecte">🧟 Infecté : ${p.infecte ? "oui" : "non"}</button>
-      ${btnSure(`💀 Mort : ${p.mort ? "oui" : "non"}`, "mjToggle", { pid, f: "mort" }, "mort" + pid, "sm" + (p.mort ? " on" : ""))}
-      <button class="sm" data-a="peek" data-k="sec-${pid}">Secret</button>
-      <button class="sm" data-a="peek" data-k="his-${pid}">Histoire</button>
+  const forts = ATTRS.filter(a => (p.attr?.[a.id] || 0) > 0).sort((a, b) => (p.attr[b.id] || 0) - (p.attr[a.id] || 0));
+  return `<div class="card carte-mj ${estMort(p) ? "mort" : ""}">
+    <div class="tete">${avatar(j.nom, "lg")}<div class="grow"><b class="nomp">${esc(p.nom || j.nom)}</b><div class="mute mini">${esc(j.nom)} · ${esc(m.nom)}</div></div><div class="badges">${badges}</div></div>
+    <div class="stats3">${blocStat(pid, "❤️", "Vie", "vie", vieDe(p), R.vie.max)}${blocStat(pid, "⚡", "Énergie", "energie", enDe(p), R.energie.max)}${blocStat(pid, "🍀", "Chance", "chance", p.chance || 0, p.chanceMax ?? 0)}</div>
+    <div class="forts">${forts.map(a => `<span class="chip">${esc(a.nom)} <b>+${p.attr[a.id]}</b></span>`).join("")}${compsDe(p).map(id => `<span class="chip comp-c">★ ${esc(compById(id)?.nom || id)}</span>`).join("")}${!forts.length && !compsDe(p).length ? `<span class="mute mini">Attributs et compétences pas encore choisis.</span>` : ""}</div>
+    <div class="sect"><span>🎒 Inventaire <b class="${n > cap ? "c-peu" : ""}">${n}/${cap}</b>${p.sac ? " · avec sac" : ""}</span>
+      <span class="row" style="gap:6px">${R.inventaire.bonusSac ? `<button class="sm" data-a="sac" data-pid="${pid}" data-v="${p.sac ? "0" : "1"}">${p.sac ? "Retirer le sac" : "+ Sac"}</button>` : ""}<button class="sm ${pk["add-" + pid] ? "on" : ""}" data-a="peek" data-k="add-${pid}">+ Objet</button></span></div>
+    ${ents(p.inv).map(([k, o]) => ligneObjetMJ(pid, k, o)).join("") || `<p class="mute mini" style="margin:4px 0">Vide.</p>`}
+    ${pk["add-" + pid] ? `<div class="ajout">
+      ${R.objetsRapides.length ? `<div class="row">${R.objetsRapides.map((o, i) => `<button class="sm" data-a="mjAddRapI" data-pid="${pid}" data-i="${i}">${esc(o.n)}</button>`).join("")}</div>` : ""}
+      <div class="row" style="margin-top:6px"><input id="lib-${pid}" class="grow" placeholder="Autre objet" maxlength="40"><input id="libp-${pid}" class="grow" placeholder="Précision" maxlength="40"><button class="sm" data-a="mjAddLib" data-pid="${pid}">Ajouter</button></div></div>` : ""}
+    <div class="actions">
+      <button class="sm ${p.infecte ? "on" : ""}" data-a="mjToggle" data-pid="${pid}" data-f="infecte">🧟 ${p.infecte ? "Infecté" : "Infecter"}</button>
+      ${btnSure(p.mort ? "💀 Mort" : "💀 Mort ?", "mjToggle", { pid, f: "mort" }, "mort" + pid, "sm" + (p.mort ? " on" : ""))}
       <button class="sm" data-a="mjEcrire" data-pid="${pid}">✉️ Écrire</button>
+      <button class="sm ${pk["det-" + pid] ? "on" : ""}" data-a="peek" data-k="det-${pid}">${pk["det-" + pid] ? "▴ Moins" : "▾ Fiche complète"}</button>
     </div>
-    ${pk["sec-" + pid] ? `<div class="secret" style="margin-top:8px">${esc(m?.secret || "—")}</div>` : ""}
-    ${pk["his-" + pid] ? `<div class="secret" style="margin-top:8px">${esc(p.histoire || "Pas encore d'histoire.")}</div>` : ""}
-    <h3>Attributs</h3><div class="agrid">${ATTRS.map(a => `<span>${esc(a.nom)} <b>+${p.attr?.[a.id] || 0}</b></span>`).join("") || `<span class="mute">—</span>`}</div>
-    <h3>Compétences</h3><div>${compsDe(p).map(id => `<span class="pill">${esc(compById(id)?.nom || id)}</span>`).join("") || `<span class="mute">—</span>`}</div>
-    <h3>Inventaire ${n}/${cap} ${p.sac ? "· 🎒 sac" : "· pas de sac"}</h3>
-    ${ents(p.inv).map(([k, o]) => ligneObjet(pid, k, o, true)).join("") || `<p class="mute">Vide.</p>`}
-    <div class="row" style="margin-top:8px">
-      ${R.objetsRapides.length ? `<select id="rap-${pid}" class="inl" style="max-width:200px">${R.objetsRapides.map((o, i) => `<option value="${i}">${esc(o.n)}</option>`).join("")}</select>
-      <button class="sm" data-a="mjAddRap" data-pid="${pid}">Ajouter</button>` : ""}
-      ${R.inventaire.bonusSac ? `<button class="sm" data-a="sac" data-pid="${pid}" data-v="${p.sac ? "0" : "1"}">${p.sac ? "Retirer le sac" : "Donner un sac"}</button>` : ""}
-    </div>
-    <div class="row" style="margin-top:6px"><input id="lib-${pid}" class="grow" placeholder="Autre objet" maxlength="40"><input id="libp-${pid}" class="grow" placeholder="Précision" maxlength="40"><button class="sm" data-a="mjAddLib" data-pid="${pid}">Ajouter</button></div>
+    ${pk["det-" + pid] ? `<div class="details">
+      <h3>Secret</h3><div class="secret">${esc(m.secret || "—")}</div>
+      <h3>Histoire</h3><div class="secret">${esc(p.histoire || "Pas encore d'histoire.")}</div>
+      <h3>Tous les attributs</h3><div class="agrid">${ATTRS.map(a => `<span>${esc(a.nom)} <b>+${p.attr?.[a.id] || 0}</b></span>`).join("") || `<span class="mute">—</span>`}</div>
+      ${m.signature?.nom ? `<h3>Signature</h3><p style="margin:0"><b>${esc(m.signature.nom)}</b> — ${esc(m.signature.effet)}</p>` : ""}
+    </div>` : ""}
   </div>`;
+}
+
+function derniersJets() {
+  const js = vals(S.sess?.jets).filter(j => j.pid).sort((a, b) => b.t - a.t).slice(0, 3);
+  if (!js.length) return "";
+  return `<div class="derniers"><span class="mute mini">Derniers jets</span>${js.map(j => { const tot = j.brut + (j.bonus || 0);
+    return `<span class="dj ${Date.now() - j.t < 2500 ? "neu" : ""}"><b>${esc(perso(j.pid).nom || prenom(j.pid))}</b> ${j.seuil != null ? `${tot}/${j.seuil} <b class="c-${j.res}">${LAB[j.res]}</b>${j.attr ? ` <span class="mute">(${esc(j.attr)})</span>` : ""}` : `d${j.de} → <b>${j.brut}</b>`}</span>`; }).join("")}</div>`;
 }
 
 function mjDes() {
@@ -1089,23 +1175,26 @@ function mjRegles() {
 function mjSession() {
   const js = joueurs();
   return `<div class="grid g2"><div>
-    <div class="card"><h3>Session</h3>
-      <label for="sesNom">Nom</label><div class="row"><input id="sesNom" class="grow" maxlength="50" value="${esc(S.sess.info?.nom || "")}"><button class="sm" data-a="sesRename">Renommer</button></div>
-      <p class="mute mini">Lien direct à envoyer aux joueurs : ${esc(location.href.split("#")[0])}#/s/${S.sid}</p>
+    <div class="card" style="border-color:rgba(255,122,47,.5)"><h3>🔗 Lien à envoyer aux joueurs</h3>
+      <div class="secret" style="word-break:break-all;font-size:.9em">${esc(location.href.split("#")[0])}#/s/${S.sid}</div>
+      <button class="big acc" data-a="copierLien">Copier le lien</button>
     </div>
     <div class="card"><h3>Joueurs</h3>
       ${js.map(j => { const p = perso(j.id); const m = metierById(p.metier);
-        return `<div class="list-player"><b>${esc(j.nom)}</b> ${p.nom ? `<span class="mute">(${esc(p.nom)})</span>` : ""}<br>
-          <span class="mute mini">${m ? esc(m.nom) : "pas de métier"} · création : ${statutCrea(p)} · code : ${p.codeHash ? "choisi" : "pas encore"}</span>
-          <div class="row" style="margin-top:6px">${p.codeHash ? btnSure("Effacer son code", "mjCode", { pid: j.id }, "code" + j.id) : ""}
-          ${p.metier ? btnSure("Recommencer sa fiche", "mjResetFiche", { pid: j.id }, "rf" + j.id) : ""}
-          ${btnSure("Retirer ce joueur", "mjDelJoueur", { pid: j.id }, "dj" + j.id)}</div></div>`; }).join("") || `<p class="mute">Aucun joueur.</p>`}
+        const etat = p.termine ? `<span class="pill ok">✔ prêt</span>` : p.metier ? `<span class="pill warn">en création</span>` : p.codeHash ? `<span class="pill">métier à choisir</span>` : `<span class="pill">pas encore venu</span>`;
+        return `<div class="list-player"><div class="row between"><span>${avatar(j.nom)} <b>${esc(j.nom)}</b> ${p.nom ? `<span class="mute">· ${esc(p.nom)}${m ? ", " + esc(m.nom) : ""}</span>` : m ? `<span class="mute">· ${esc(m.nom)}</span>` : ""}</span>${etat}</div>
+          <div class="row" style="margin-top:6px">${p.codeHash ? btnSure("Effacer son code", "mjCode", { pid: j.id }, "code" + j.id, "sm") : ""}
+          ${p.metier ? btnSure("Recommencer sa fiche", "mjResetFiche", { pid: j.id }, "rf" + j.id, "sm") : ""}
+          ${btnSure("Retirer", "mjDelJoueur", { pid: j.id }, "dj" + j.id)}</div></div>`; }).join("") || `<p class="mute">Aucun joueur.</p>`}
       <div class="row" style="margin-top:10px"><input id="newJ" class="grow" placeholder="Prénom du joueur à ajouter" maxlength="30"><button class="sm" data-a="mjAddJoueur">Ajouter</button></div>
       <p class="mute mini">« Recommencer sa fiche » libère son métier et ses compétences ; il garde son code.</p>
     </div></div><div>
-    <div class="card"><h3>Remise à zéro</h3><p class="mute mini">Efface fiches, codes des joueurs, métiers pris, jets, messages et compteur. Garde le nom, les joueurs, les règles, le code MJ et les choix préparés.</p>
-      ${btnSure("Remettre la session à zéro", "sesReset", {}, "sesReset", "sm danger")}</div>
-    <div class="card"><h3>Supprimer la session</h3><p class="mute mini">Définitif : tout disparaît, pour tout le monde.</p>
+    <div class="card"><h3>Nom de la session</h3>
+      <div class="row"><input id="sesNom" class="grow" maxlength="50" value="${esc(S.sess.info?.nom || "")}"><button class="sm" data-a="sesRename">Renommer</button></div></div>
+    <div class="card"><h3>⚠️ Zone dangereuse</h3>
+      <p class="mute mini"><b>Remise à zéro</b> : efface fiches, codes des joueurs, métiers pris, jets, messages et compteur. Garde le nom, les joueurs, les règles, le code MJ et les choix préparés.</p>
+      ${btnSure("Remettre la session à zéro", "sesReset", {}, "sesReset", "sm danger")}
+      <p class="mute mini" style="margin-top:14px"><b>Suppression</b> : définitive, tout disparaît pour tout le monde.</p>
       ${btnSure("Supprimer cette session", "sesDel", {}, "sesDel", "sm danger")}</div>
   </div></div>`;
 }
@@ -1259,7 +1348,7 @@ A.invAdd = async d => {
   if (nbObj(p) >= capacite(p)) return toast("Plus de place dans ton inventaire.");
   const q = val("invQ");
   await S.db.set(sp(`p/${pid}/inv/${uid()}`), nz({ n, p: val("invP"), q: q !== "" ? Math.max(0, +q) : null }));
-  vider("invN"); vider("invP"); vider("invQ");
+  vider("invN"); vider("invP"); vider("invQ"); S.ui.peek.ajoutJ = false; toast(`${n} ajouté.`);
 };
 A.invDel = d => S.db.remove(sp(`p/${d.pid}/inv/${d.k}`));
 A.invQ = async d => { const o = perso(d.pid).inv?.[d.k]; if (!o || o.q == null) return; await S.db.set(sp(`p/${d.pid}/inv/${d.k}/q`), Math.max(0, o.q + (+d.d))); };
@@ -1305,6 +1394,7 @@ A.mjStat = async d => {
 };
 A.mjToggle = d => S.db.set(sp(`p/${d.pid}/${d.f}`), perso(d.pid)[d.f] ? null : true);
 A.mjAddRap = async d => { const o = R.objetsRapides[+val("rap-" + d.pid)]; if (!o) return; await S.db.set(sp(`p/${d.pid}/inv/${uid()}`), nz({ n: o.n, p: o.p, q: o.q })); toast(`${o.n} ajouté chez ${prenom(d.pid)}.`); };
+A.mjAddRapI = async d => { const o = R.objetsRapides[+d.i]; if (!o) return; await S.db.set(sp(`p/${d.pid}/inv/${uid()}`), nz({ n: o.n, p: o.p, q: o.q })); toast(`${o.n} → ${prenom(d.pid)}`); };
 A.mjAddLib = async d => { const n = val("lib-" + d.pid); if (!n) return; await S.db.set(sp(`p/${d.pid}/inv/${uid()}`), nz({ n, p: val("libp-" + d.pid) })); vider("lib-" + d.pid); vider("libp-" + d.pid); };
 A.mjCode = d => S.db.remove(sp(`p/${d.pid}/codeHash`));
 function liberations(pid) {
@@ -1409,6 +1499,11 @@ A.rSave = async () => {
 };
 
 /* sessions (MJ) */
+A.copierLien = async () => {
+  const l = `${location.href.split("#")[0]}#/s/${S.sid}`;
+  try { await navigator.clipboard.writeText(l); toast("Lien copié : colle-le dans ton groupe de discussion."); }
+  catch (e) { toast("Copie impossible : sélectionne le lien à la main."); }
+};
 A.sesRename = async () => { const nom = val("sesNom"); if (!nom) return; await S.db.update("", { [`s/${S.sid}/info/nom`]: nom, [`index/${S.sid}/nom`]: nom }); toast("Session renommée."); };
 A.sesReset = async () => {
   await S.db.update(sp(), { p: null, comp: null, metiers: null, jets: null, caches: null, msg: null, cpt: null, "choix/actif": null, "choix/rep": null });
