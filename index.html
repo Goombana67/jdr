@@ -8,6 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Table de JDR</title>
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 
 <!-- La connexion Firebase est dans le fichier config.js (à côté de celui-ci).
      Sans config.js, l'appli tourne en MODE DÉMO sur ce seul appareil. -->
@@ -125,26 +127,48 @@ const REGLAGES = {
 </script>
 
 <style>
-:root{--bg:#121416;--card:#1c2024;--card2:#262b30;--line:#343b42;--txt:#ebe7e1;--mute:#9aa2a9;--acc:#e0782f;--ok:#3fae5a;--warn:#e6a23c;--ko:#d64545;--blue:#4a90c2}
+:root{--bg:#0e1013;--card:#1b2026;--card2:#252b33;--line:rgba(255,255,255,.08);--txt:#efebe5;--mute:#9aa3ab;--acc:#ff7a2f;--acc2:#e8452c;--ok:#3fbf6a;--warn:#f0b03c;--ko:#e5484d;--blue:#4aa3df;--glow:rgba(255,122,47,.32)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#app{max-width:640px;margin:0 auto;padding:12px 12px 100px}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--txt);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(1100px 520px at 50% -160px,rgba(255,122,47,.18),transparent 70%),radial-gradient(700px 420px at 110% 110%,rgba(74,163,223,.10),transparent 70%),var(--bg);background-attachment:fixed}
+#app{max-width:640px;margin:0 auto;padding:14px 14px 108px}
 #app.large{max-width:1300px}
-h1{font-size:1.5rem;margin:.2em 0 .4em}
-h2{font-size:1.2rem;margin:.9em 0 .5em}
-h3{font-size:1rem;margin:.9em 0 .35em;color:var(--acc)}
+#app.entre{animation:entre .35s ease-out}
+@keyframes entre{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1,h2,.logo,.badge-mj,.res .n,.res .l{font-family:"Oswald",system-ui,sans-serif}
+h1{font-size:1.75rem;margin:.2em 0 .35em;font-weight:700;letter-spacing:.01em}
+h2{font-size:1.3rem;margin:.8em 0 .45em;font-weight:600}
+h3{font-size:.78rem;margin:1.1em 0 .5em;color:var(--acc);text-transform:uppercase;letter-spacing:.14em;font-weight:800}
 p{margin:.5em 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.logo{font-size:2.4rem;font-weight:700;line-height:1.05;background:linear-gradient(90deg,#ffc07a,#ff7a2f 45%,#e8452c);-webkit-background-clip:text;background-clip:text;color:transparent;margin:.25em 0 .1em}
+.hero{display:flex;align-items:center;gap:14px;margin:10px 0 8px}
+.hero-de .die{width:74px;height:74px;animation:flotte 4s ease-in-out infinite}
+@keyframes flotte{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-6px)}}
+.card{background:linear-gradient(180deg,var(--card),#171b20);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .mute{color:var(--mute);font-size:.9em}
 .mini{font-size:.82em}
-button{font:inherit;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer}
-button.acc{background:var(--acc);border-color:var(--acc);color:#1a1006;font-weight:700}
-button.big{display:block;width:100%;font-size:1.12rem;padding:15px;margin:7px 0}
-button.sm{min-height:36px;padding:4px 11px;font-size:.92em;border-radius:9px}
-button:disabled{opacity:.38;cursor:default}
-button.on{outline:3px solid var(--acc);outline-offset:-3px;background:#2e1c0f}
-button.danger{border-color:var(--ko);color:#ffb3b3}
-input,textarea,select{font:inherit;color:var(--txt);background:#0c0e10;border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
+button{font:inherit;color:var(--txt);background:linear-gradient(180deg,#2a3038,#21262d);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:44px;cursor:pointer;transition:transform .12s ease,box-shadow .2s ease,filter .2s}
+button:active:not(:disabled){transform:scale(.97)}
+@media(hover:hover){button:not(:disabled):hover{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 8px 20px rgba(0,0,0,.35);filter:brightness(1.08)}}
+button.acc{background:linear-gradient(135deg,#ffa057,#ff7a2f 45%,#e8452c);border-color:transparent;color:#1d0d04;font-weight:800;box-shadow:0 6px 22px var(--glow)}
+button.big{display:block;width:100%;font-size:1.12rem;padding:15px;margin:8px 0}
+button.sm{min-height:36px;padding:4px 12px;font-size:.92em;border-radius:10px}
+button:disabled{opacity:.38;cursor:default;box-shadow:none}
+button.on{outline:2px solid var(--acc);outline-offset:-2px;background:linear-gradient(180deg,#3b2414,#2a1a0f)}
+button.danger{border-color:rgba(229,72,77,.55);color:#ffb3b3;background:linear-gradient(180deg,#2d1d1f,#211719)}
+button.tuile{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 14px}
+button.tuile .tx{flex:1;display:flex;flex-direction:column}
+button.tuile .fl{font-size:1.6rem;color:var(--mute)}
+.grille-j{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0}
+button.tuile-j{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border-radius:18px}
+.av{display:inline-flex;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;font-family:"Oswald",system-ui;font-weight:700;color:#fff;flex:0 0 auto;
+  background:linear-gradient(135deg,hsl(var(--h) 75% 58%),hsl(calc(var(--h) + 45) 70% 38%));box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.av.lg{width:46px;height:46px;font-size:1.25rem}
+.av.xl{width:62px;height:62px;font-size:1.7rem}
+.badge-mj{display:inline-block;background:linear-gradient(135deg,#ffa057,#e8452c);color:#1d0d04;border-radius:10px;padding:0 10px;font-size:.8em;vertical-align:middle;box-shadow:0 4px 14px var(--glow)}
+input,textarea,select{font:inherit;color:var(--txt);background:#0b0d10;border:1px solid var(--line);border-radius:12px;padding:10px;width:100%;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,122,47,.18)}
 select.inl{width:auto;padding:5px 8px;font-size:.9em;max-width:160px}
 textarea{min-height:120px;resize:vertical}
 input.code{-webkit-text-security:disc;font-size:1.6rem;letter-spacing:.5em;text-align:center}
@@ -152,53 +176,101 @@ label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.9em}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .grow{flex:1 1 140px}
 .between{justify-content:space-between}
-.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--card2);border:1px solid var(--line);font-size:.8em;margin:2px 3px 2px 0;white-space:nowrap}
-.pill.ok{border-color:var(--ok);color:#9be0ad}.pill.warn{border-color:var(--warn);color:#f3cf8d}.pill.ko{border-color:var(--ko);color:#ffb3b3}
-.res{border-radius:14px;padding:16px;text-align:center;margin:10px 0}
-.res .n{font-size:3.2rem;font-weight:800;line-height:1.05}
-.res .l{font-size:1.3rem;font-weight:700}
-.res.reussi,.res.exploit{background:#1b3a25;border:2px solid var(--ok)}
-.res.peu{background:#3d3018;border:2px solid var(--warn)}
-.res.rate,.res.pepin{background:#3f1c1c;border:2px solid var(--ko)}
-.res.neutre{background:var(--card2);border:2px solid var(--line)}
-.feed>div{padding:7px 0;border-bottom:1px solid var(--line);font-size:.92em}
-.c-reussi,.c-exploit{color:#7fd896}.c-peu{color:#f0c46a}.c-rate,.c-pepin{color:#ff8f8f}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#0c0e10f2;border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
-.nav button{flex:1;border:0;background:none;font-size:.86em;padding:6px 2px;color:var(--mute);min-height:50px}
-.nav button.on{color:var(--acc);outline:none;background:none;font-weight:700}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-left:5px;vertical-align:middle}
-.banner{background:#2a1a0e;border:1px solid var(--acc);border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:700;text-align:center}
-.banner.ko{background:#3a1717;border-color:var(--ko)}
-.overlay{position:fixed;inset:0;background:#0a0b0cf5;z-index:20;overflow:auto;padding:22px 14px calc(30px + env(safe-area-inset-bottom))}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:.8em;margin:2px 3px 2px 0;white-space:nowrap}
+.pill.ok{border-color:rgba(63,191,106,.6);color:#a2e6b6;background:rgba(63,191,106,.1)}.pill.warn{border-color:rgba(240,176,60,.6);color:#f6d699;background:rgba(240,176,60,.1)}.pill.ko{border-color:rgba(229,72,77,.6);color:#ffb3b3;background:rgba(229,72,77,.1)}
+.res{border-radius:18px;padding:14px 16px 16px;text-align:center;margin:12px 0;position:relative;overflow:hidden}
+.res.apparait{animation:apparait .45s ease-out}
+@keyframes apparait{from{transform:scale(.94);opacity:.4}to{transform:none;opacity:1}}
+.res .n{font-size:3rem;font-weight:700;line-height:1}
+.res .l{font-size:1.4rem;font-weight:600;letter-spacing:.03em}
+.res.reussi,.res.exploit{background:radial-gradient(circle at 50% 0,rgba(63,191,106,.35),transparent 70%),#15291c;border:1px solid rgba(63,191,106,.7)}
+.res.peu{background:radial-gradient(circle at 50% 0,rgba(240,176,60,.32),transparent 70%),#2c2414;border:1px solid rgba(240,176,60,.7)}
+.res.rate,.res.pepin{background:radial-gradient(circle at 50% 0,rgba(229,72,77,.32),transparent 70%),#2c1618;border:1px solid rgba(229,72,77,.7)}
+.res.neutre{background:radial-gradient(circle at 50% 0,rgba(255,255,255,.08),transparent 70%),var(--card2);border:1px solid var(--line)}
+.res.exploit .l{color:#9ff0b7;text-shadow:0 0 18px rgba(63,191,106,.8)}
+/* dés */
+.stage{display:flex;justify-content:center;padding:6px 0 4px;perspective:400px}
+.die{width:112px;height:112px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))}
+.die svg{width:100%;height:100%;overflow:visible}
+.die .face{fill:#2c333c;stroke:rgba(255,255,255,.35);stroke-width:2.5;stroke-linejoin:round}
+.die .tri{fill:#3a434e;stroke:rgba(255,255,255,.22);stroke-width:1.5;stroke-linejoin:round}
+.die .fac{stroke:rgba(255,255,255,.16);stroke-width:1.5;fill:none}
+.die text{font-family:"Oswald",system-ui,sans-serif;font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.die text.t20{font-size:28px}.die text.t5{font-size:40px}
+.die.reussi .face,.die.exploit .face{fill:#1e5a33}.die.reussi .tri,.die.exploit .tri{fill:#2a7a45}
+.die.peu .face{fill:#6b4c12}.die.peu .tri{fill:#8a6418}
+.die.rate .face,.die.pepin .face{fill:#6b1f24}.die.rate .tri,.die.pepin .tri{fill:#8b2a30}
+.die.neutre .face{fill:#5a3218}.die.neutre .tri{fill:#7a4420}
+.die.cache .face{fill:#2b2350}.die.cache .tri{fill:#3d3170}
+.die.exploit{filter:drop-shadow(0 0 22px rgba(63,191,106,.9))}
+.die.pepin{filter:drop-shadow(0 0 22px rgba(229,72,77,.9))}
+.die.roule{animation:roule .45s linear infinite}
+.die.roule .face{fill:#4a2a14}.die.roule .tri{fill:#6b3a1a}
+@keyframes roule{0%{transform:rotate(0) translateY(0) scale(1)}25%{transform:rotate(95deg) translateY(-14px) scale(.9)}50%{transform:rotate(185deg) translateY(0) scale(1.05)}75%{transform:rotate(275deg) translateY(-10px) scale(.92)}100%{transform:rotate(360deg) translateY(0) scale(1)}}
+.die.pop{animation:pop .6s cubic-bezier(.2,1.7,.4,1)}
+@keyframes pop{0%{transform:scale(.3) rotate(-40deg);opacity:.2}100%{transform:none;opacity:1}}
+.die.mini{width:38px;height:38px;filter:none}
+.die.mini text.t20{font-size:34px}.die.mini text.t5{font-size:46px}
+.die.deco .face{fill:#ff7a2f;stroke:#ffd1ad}.die.deco .tri{fill:#ff9a55}.die.deco text{fill:#2a1206}
+.big-d5{font-size:4rem;font-weight:800;text-align:center;line-height:1.1}
+/* animations globales */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-16px;width:8px;height:14px;border-radius:2px;animation:tombe 1.6s ease-in forwards}
+@keyframes tombe{to{transform:translate(var(--dx),105vh) rotate(900deg);opacity:.85}}
+body.secoue #app{animation:secoue .5s}
+@keyframes secoue{0%,100%{transform:none}20%{transform:translateX(-9px) rotate(-1deg)}40%{transform:translateX(8px) rotate(1deg)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.flashko{position:fixed;inset:0;pointer-events:none;z-index:55;background:radial-gradient(circle,rgba(229,72,77,0) 30%,rgba(229,72,77,.45));animation:fondu .7s ease-out forwards}
+@keyframes fondu{from{opacity:1}to{opacity:0}}
+#bulles{position:fixed;top:10px;right:10px;left:10px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+.bulle{display:flex;align-items:center;gap:10px;background:rgba(27,32,38,.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:14px;padding:8px 14px 8px 10px;box-shadow:0 10px 26px rgba(0,0,0,.5);font-size:.92em;max-width:320px;animation:entreBulle .35s cubic-bezier(.2,1.4,.4,1)}
+.bulle.reussi,.bulle.exploit{border-left-color:var(--ok)}.bulle.peu{border-left-color:var(--warn)}.bulle.rate,.bulle.pepin{border-left-color:var(--ko)}
+.bulle.sort{animation:sortBulle .45s ease-in forwards}
+@keyframes entreBulle{from{transform:translateY(-20px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes sortBulle{to{transform:translateX(40px);opacity:0}}
+.feed>div{padding:8px 0;border-bottom:1px solid var(--line);font-size:.92em}
+.feed>div.neu{animation:neu 2.5s ease-out}
+@keyframes neu{0%{background:rgba(255,122,47,.28)}100%{background:transparent}}
+.c-reussi,.c-exploit{color:#7fe09a}.c-peu{color:#f3c96a}.c-rate,.c-pepin{color:#ff8f8f}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(12,14,17,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.nav button{flex:1;border:0;background:none;font-size:.86em;padding:6px 2px;color:var(--mute);min-height:52px;box-shadow:none}
+.nav button.on{color:var(--acc);outline:none;background:radial-gradient(circle at 50% 0,rgba(255,122,47,.25),transparent 70%);font-weight:700;border-radius:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px}
+button.tab{min-height:40px;padding:6px 14px;border-radius:99px;font-size:.95em}
+button.tab.on{background:linear-gradient(135deg,#ffa057,#ff7a2f 45%,#e8452c);color:#1d0d04;outline:none;font-weight:700;box-shadow:0 4px 16px var(--glow)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-left:5px;vertical-align:middle;box-shadow:0 0 10px var(--acc);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.7}}
+.banner{background:linear-gradient(135deg,rgba(255,122,47,.22),rgba(232,69,44,.12));border:1px solid rgba(255,122,47,.6);border-radius:14px;padding:10px 14px;margin:8px 0;font-weight:700;text-align:center}
+.banner.ko{background:linear-gradient(135deg,rgba(229,72,77,.25),rgba(229,72,77,.1));border-color:var(--ko)}
+.overlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 0,rgba(255,122,47,.18),transparent 60%),rgba(8,9,11,.96);z-index:20;overflow:auto;padding:22px 14px calc(30px + env(safe-area-inset-bottom));animation:entre .3s ease-out}
 .overlay .in{max-width:560px;margin:0 auto}
 .grid{display:grid;gap:12px}
 @media(min-width:900px){.grid.g2{grid-template-columns:1fr 1fr}.cols{display:grid;grid-template-columns:260px 1fr;gap:14px}}
-.stat{display:flex;align-items:center;gap:8px;margin:5px 0}
+.stat{display:flex;align-items:center;gap:8px;margin:6px 0}
 .stat b{min-width:96px;font-weight:600}
 .stat .v{min-width:48px;text-align:center;font-weight:800;font-size:1.1em}
 .icons{font-size:1.45rem;letter-spacing:1px}
-.attr{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
-.attr .v{width:34px;text-align:center;font-weight:800;font-size:1.25rem}
-.comp{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:7px 0;cursor:pointer;background:var(--card)}
-.comp.sel{border-color:var(--acc);background:#2e1c0f}
+.attr{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.attr .v{width:36px;text-align:center;font-weight:800;font-size:1.3rem;font-family:"Oswald",system-ui}
+.comp{padding:11px 13px;border:1px solid var(--line);border-radius:14px;margin:8px 0;cursor:pointer;background:linear-gradient(180deg,var(--card),#171b20);transition:transform .12s,border-color .2s}
+.comp:active{transform:scale(.98)}
+.comp.sel{border-color:var(--acc);background:linear-gradient(135deg,rgba(255,122,47,.2),rgba(232,69,44,.08));box-shadow:0 4px 16px var(--glow)}
 .comp.pris{opacity:.32;cursor:default}
-.msg{padding:9px 12px;border-radius:12px;margin:7px 0;max-width:88%;white-space:pre-wrap}
+.msg{padding:9px 12px;border-radius:14px;margin:7px 0;max-width:88%;white-space:pre-wrap}
 .msg.lui{background:var(--card2)}
-.msg.moi{background:#2e1c0f;margin-left:auto}
-.msg.ferme{cursor:pointer;border:1px dashed var(--acc)}
-.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--acc);padding:10px 16px;border-radius:12px;z-index:40;max-width:92%;box-shadow:0 6px 24px #000a}
-.demo{background:#1c2c3c;border:1px solid var(--blue);border-radius:10px;padding:8px 12px;font-size:.86em;margin-bottom:8px}
-.secret{background:#0c0e10;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;white-space:pre-wrap}
+.msg.moi{background:linear-gradient(135deg,rgba(255,122,47,.28),rgba(232,69,44,.18));margin-left:auto}
+.msg.ferme{cursor:pointer;border:1px dashed var(--acc);animation:pulse 2s ease-in-out infinite}
+.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:rgba(37,43,51,.96);backdrop-filter:blur(8px);border:1px solid var(--acc);padding:10px 16px;border-radius:14px;z-index:40;max-width:92%;box-shadow:0 10px 26px rgba(0,0,0,.5);animation:entreBulle .3s ease-out}
+.demo{background:rgba(74,163,223,.12);border:1px solid rgba(74,163,223,.5);border-radius:12px;padding:8px 12px;font-size:.86em;margin-bottom:8px}
+.secret{background:#0b0d10;border:1px dashed rgba(255,122,47,.45);border-radius:12px;padding:10px 12px;white-space:pre-wrap}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 10px;font-size:.88em}
-.it{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--line)}
+.it{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
 .it .n{flex:1 1 140px}
 @media(max-width:600px){.it .n{flex-basis:100%}}
-.big-d5{font-size:4rem;font-weight:800;text-align:center;line-height:1.1}
 .mort{opacity:.55;filter:grayscale(.9)}
-.list-player{padding:8px 0;border-bottom:1px solid var(--line)}
+.list-player{padding:9px 0;border-bottom:1px solid var(--line)}
 details.card>summary{cursor:pointer;padding:4px 0;font-size:1.05em}
 details.card[open]>summary{margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
@@ -227,6 +299,56 @@ const heure = t => t ? new Date(t).toLocaleTimeString("fr-FR", { hour: "2-digit"
 const plur = (n, s) => `${n} ${s}${n > 1 ? "s" : ""}`;
 const num = (v, d) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
 const LAB = { exploit: "Exploit !", reussi: "Réussi", peu: "Raté de peu", rate: "Raté", pepin: "Pépin !" };
+
+/* ---------- visuel : avatars, dés, animations ---------- */
+const teinte = t => { let h = 7; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+const avatar = (nom, cls = "") => `<span class="av ${cls}" style="--h:${teinte(nom)}">${esc(String(nom || "?").trim().charAt(0).toUpperCase() || "?")}</span>`;
+function svgDe(f, n, id) {
+  const t = v => `<text x="60" y="${f >= 12 ? 63 : 64}" class="${f >= 12 ? "t20" : "t5"}"${id ? ` id="${id}"` : ""}>${v ?? ""}</text>`;
+  if (f >= 12) return `<svg viewBox="0 0 120 120"><polygon class="face" points="60,4 108,32 108,88 60,116 12,88 12,32"/><polygon class="tri" points="60,28 92,82 28,82"/><path class="fac" d="M60 4L60 28M108 32L60 28M108 32L92 82M108 88L92 82M60 116L92 82M60 116L28 82M12 88L28 82M12 32L28 82M12 32L60 28"/>${t(n)}</svg>`;
+  if (f === 5) return `<svg viewBox="0 0 120 120"><polygon class="face" points="60,6 113,45 93,107 27,107 7,45"/><polygon class="tri" points="60,26 94,51 81,91 39,91 26,51"/>${t(n)}</svg>`;
+  return `<svg viewBox="0 0 120 120"><rect class="face" x="10" y="10" width="100" height="100" rx="18"/>${t(n)}</svg>`;
+}
+const de = (f, n, cls = "", id = "") => `<div class="die ${cls}">${svgDe(f, n, id)}</div>`;
+const vibrer = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+let tic = null;
+async function animer(f, id, ms = 900) {
+  vibrer(12); clearInterval(tic);
+  tic = setInterval(() => { const el = document.getElementById(id); if (el) el.textContent = rnd(f); }, 65);
+  await sleep(ms); clearInterval(tic);
+}
+function confettis(n = 60) {
+  const c = document.createElement("div"); c.className = "confetti";
+  const coul = ["#ff7a2f", "#ffd166", "#3fbf6a", "#4aa3df", "#ef476f", "#ffffff"];
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement("i");
+    e.style.left = Math.random() * 100 + "vw"; e.style.background = coul[i % coul.length];
+    e.style.animationDelay = (Math.random() * .35) + "s"; e.style.animationDuration = (1.2 + Math.random() * .9) + "s";
+    e.style.setProperty("--dx", (Math.random() * 120 - 60) + "px"); c.appendChild(e);
+  }
+  document.body.appendChild(c); setTimeout(() => c.remove(), 2600);
+}
+function secousse() {
+  document.body.classList.remove("secoue"); void document.body.offsetWidth; document.body.classList.add("secoue");
+  const f = document.createElement("div"); f.className = "flashko"; document.body.appendChild(f);
+  setTimeout(() => { document.body.classList.remove("secoue"); f.remove(); }, 700);
+}
+function celebrer(res) {
+  if (res === "exploit") { confettis(); vibrer([30, 40, 70]); }
+  else if (res === "pepin") { secousse(); vibrer([90, 50, 90]); }
+  else if (res === "reussi") vibrer(25);
+}
+function bulle(j) {
+  let box = document.getElementById("bulles");
+  if (!box) { box = document.createElement("div"); box.id = "bulles"; document.body.appendChild(box); }
+  const tot = j.brut + (j.bonus || 0);
+  const el = document.createElement("div"); el.className = "bulle " + (j.res || "");
+  el.innerHTML = `${de(j.de, j.brut, "mini " + (j.res || ""))}<div><b>${esc(j.qui)}</b><br>${j.seuil != null ? `${tot} / ${j.seuil} · <b class="c-${j.res}">${LAB[j.res]}</b>` : `d${j.de} → <b>${j.brut}</b>`}</div>`;
+  box.prepend(el);
+  while (box.children.length > 3) box.lastChild.remove();
+  setTimeout(() => el.classList.add("sort"), 2800); setTimeout(() => el.remove(), 3300);
+  if (j.res === "exploit") confettis(30);
+}
 
 async function hash(s) {
   if (crypto.subtle) {
@@ -282,7 +404,7 @@ async function makeFirebaseDB(cfg) {
   const app = appM.initializeApp(cfg);
   await authM.signInAnonymously(authM.getAuth(app));
   const db = dbM.getDatabase(app);
-  const r = p => dbM.ref(db, p);
+  const r = p => p ? dbM.ref(db, p) : dbM.ref(db);
   return {
     async get(p) { const s = await dbM.get(r(p)); return s.exists() ? s.val() : null; },
     set: (p, v) => dbM.set(r(p), v),
@@ -405,6 +527,12 @@ function ouvrirSession(id) {
         if (id !== S.sid) return;
         const avant = JSON.stringify(S.sess?.choix?.actif || null);
         S.sess = v && v.info ? v : null;
+        const jets = S.sess?.jets || {};
+        if (S.vusSid !== id) { S.vus = new Set(Object.keys(jets)); S.vusSid = id; }
+        else for (const [k, j] of Object.entries(jets)) if (!S.vus.has(k)) {
+          S.vus.add(k);
+          if (S.moi && j && j.pid !== S.moi.pid && !(S.moi.role === "mj" && j.qui === "MJ")) bulle(j);
+        }
         appliquerRegles(S.sess?.regles || null);
         if (S.ui.seuil == null || !R.seuils.some(s => s.v === S.ui.seuil)) S.ui.seuil = seuilParDefaut();
         verifMoi();
@@ -456,7 +584,11 @@ function render() {
   else h = vueJoueur();
   if (S.ready && !S.conn) h = `<div class="banner ko">Hors ligne — reconnexion…</div>` + h;
   if (S.ui.toast) h += `<div class="toast">${esc(S.ui.toast.t)}</div>`;
-  $app.className = S.moi?.role === "mj" && !S.ui.login && S.sess ? "large" : "";
+  const pp = S.moi?.pid ? perso(S.moi.pid) : {};
+  const cle = [S.sid, S.moi?.role, !!S.ui.login, S.ui.view, S.ui.tab, S.ui.mt, pp.etape, !!pp.metier, !!pp.termine, S.sess === undefined].join("|");
+  const large = S.moi?.role === "mj" && !S.ui.login && S.sess ? "large" : "";
+  if (cle !== S.cleVue) { S.cleVue = cle; $app.className = large; void $app.offsetWidth; $app.className = (large + " entre").trim(); }
+  else $app.classList.toggle("large", !!large);
   $app.innerHTML = h;
   restore(k);
   S.ui.fresh = false;
@@ -473,10 +605,9 @@ function btnSure(label, act, data, key, cls = "sm danger") {
 function vueAccueil() {
   const ses = ents(S.index).sort((a, b) => (b[1].cree || 0) - (a[1].cree || 0));
   const mois = lireMois();
-  return `${demoBandeau()}<h1>${esc(R0.nomAppli)}</h1>
-  <p class="mute">Choisis ta session.</p>
+  return `${demoBandeau()}<div class="hero"><div class="hero-de">${de(DES.action, 20, "deco")}</div><div><div class="logo">${esc(R0.nomAppli)}</div><p class="mute" style="margin:0">Choisis ta session, ou crée la tienne.</p></div></div>
   ${ses.map(([k, s]) => { const m = mois[k];
-    return `<button class="big" data-a="ouvrir" data-k="${k}">${esc(s.nom)}${m ? ` <span class="pill ok">${m.role === "mj" ? "toi : MJ" : "déjà connecté"}</span>` : ""}</button>`; }).join("") || `<div class="card mute">Aucune session pour l'instant.</div>`}
+    return `<button class="big tuile" data-a="ouvrir" data-k="${k}">${avatar(s.nom, "lg")}<span class="tx"><b>${esc(s.nom)}</b><span class="mute mini">${s.cree ? "créée le " + new Date(s.cree).toLocaleDateString("fr-FR") : ""}</span></span>${m ? `<span class="pill ok">${m.role === "mj" ? "toi : MJ" : "connecté"}</span>` : `<span class="fl">›</span>`}</button>`; }).join("") || `<div class="card mute">Aucune session pour l'instant.</div>`}
   <button class="big acc" data-a="nouvelle" style="margin-top:22px">＋ Créer une session</button>`;
 }
 
@@ -500,9 +631,11 @@ function vueNouvelleSession() {
 function vueSession() {
   const mois = lireMois()[S.sid];
   return `${demoBandeau()}<button class="sm" data-a="accueil">← Toutes les sessions</button>
-  <h1>${esc(S.sess.info?.nom || "")}</h1><p class="mute">Touche ton prénom, ou MJ.</p>
-  ${joueurs().map(j => `<button class="big" data-a="choisirJoueur" data-pid="${j.id}">${esc(j.nom)}</button>`).join("") || `<div class="card mute">Pas encore de joueurs : le MJ les ajoute dans l'onglet Session.</div>`}
-  <button class="big" data-a="choisirMJ" style="margin-top:22px">🎲 MJ${S.sess.mjHash ? "" : " (pas encore de MJ)"}</button>`;
+  <div class="logo" style="font-size:2rem">${esc(S.sess.info?.nom || "")}</div><p class="mute">Qui es-tu ?</p>
+  <div class="grille-j">${joueurs().map(j => { const p = perso(j.id); const m = metierById(p.metier);
+    return `<button class="tuile-j" data-a="choisirJoueur" data-pid="${j.id}">${avatar(j.nom, "xl")}<b>${esc(j.nom)}</b><span class="mute mini">${m ? esc(m.nom) : p.codeHash ? "connecté" : "pas encore venu"}</span></button>`; }).join("")}</div>
+  ${joueurs().length ? "" : `<div class="card mute">Pas encore de joueurs : le MJ les ajoute dans l'onglet Session.</div>`}
+  <button class="big acc" data-a="choisirMJ" style="margin-top:22px">🎲 MJ${S.sess.mjHash ? "" : " (pas encore de MJ)"}</button>`;
 }
 
 function vueLogin() {
@@ -599,9 +732,9 @@ function vueCreation(pid, p) {
   const anim = S.ui.chanceAnim;
   return `${tete}<h1>Ta Chance</h1>
     <div class="card"><p>Tu lances un d${DES.combien} une seule fois. Le résultat, c'est ton nombre de relances pour toute la soirée : quand un d${DES.action} te déçoit, tu peux le relancer et garder le meilleur.</p></div>
-    ${p.chance != null ? `<div class="res reussi"><div class="n">${p.chance}</div><div class="l">${plur(p.chance, "relance")} pour la soirée</div></div>
+    ${p.chance != null ? `<div class="res reussi"><div class="stage">${de(DES.combien, p.chance, "reussi " + (Date.now() - (S.ui.chT || 0) < 900 ? "pop" : ""))}</div><div class="l">${plur(p.chance, "relance")} pour la soirée</div></div>
       <button class="big acc" data-a="fin">Voir ma fiche</button>`
-    : anim != null ? `<div class="res neutre"><div class="n">${anim}</div><div class="l">…</div></div>`
+    : anim != null ? `<div class="res neutre"><div class="stage">${de(DES.combien, anim, "roule", "numCh")}</div><div class="l">…</div></div>`
     : `<button class="big acc" data-a="chance">🍀 Lancer le d${DES.combien}</button>`}`;
 }
 
@@ -621,8 +754,8 @@ function vueJeu(pid, p) {
 
 function carteResultat(L) {
   if (!L) return "";
-  const tot = L.brut + L.bonus;
-  return `<div class="res ${L.res}"><div class="n">${tot}</div><div class="l">${LAB[L.res]}</div>
+  const tot = L.brut + L.bonus; const neuf = Date.now() - (L.t || 0) < 900;
+  return `<div class="res ${L.res} ${neuf ? "apparait" : ""}"><div class="stage">${de(DES.action, L.brut, `${L.res} ${neuf ? "pop" : ""}`)}</div><div class="n">${tot}</div><div class="l">${LAB[L.res]}</div>
     <div class="mute">d${DES.action} : ${L.brut}${L.relance ? ` (relance : ${L.b1} et ${L.b2})` : ""}${L.attrNom ? ` + ${esc(L.attrNom)} ${L.bonus}` : ""} · seuil ${L.seuil}</div></div>`;
 }
 
@@ -637,13 +770,13 @@ function ongletDes(pid, p) {
     <label>Seuil annoncé par le MJ</label>
     <div class="row">${R.seuils.map(x => `<button class="${S.ui.seuil === x.v ? "on" : ""}" data-a="seuil" data-v="${x.v}" style="flex:1">${x.v}</button>`).join("")}</div>
     <p class="mute mini">${esc(s?.nom || "")}</p>
-    <button class="big acc" data-a="d20" ${S.ui.rolling ? "disabled" : ""}>${S.ui.rolling ? "…" : `🎲 Lancer le d${DES.action}`}</button>
-    ${carteResultat(S.ui.last)}
+    <button class="big acc" data-a="d20" ${S.ui.rolling ? "disabled" : ""}>${S.ui.rolling ? "Ça roule…" : `🎲 Lancer le d${DES.action}`}</button>
+    ${S.ui.rolling ? `<div class="res neutre"><div class="stage">${de(DES.action, rnd(DES.action), "roule", "num20")}</div><div class="l">…</div></div>` : carteResultat(S.ui.last)}
     ${S.ui.last ? `<button class="big" data-a="relance" ${ch > 0 && !S.ui.rolling ? "" : "disabled"}>🍀 Relancer (Chance : ${ch} restante${ch > 1 ? "s" : ""})</button>` : ""}
   </div>
   <div class="card"><h3>d${DES.combien} — combien ?</h3>
     <button class="big" data-a="d5" ${S.ui.d5roll ? "disabled" : ""}>🎲 Lancer le d${DES.combien}</button>
-    ${S.ui.d5 != null ? `<div class="big-d5">${S.ui.d5}</div>` : ""}
+    ${S.ui.d5roll ? `<div class="stage">${de(DES.combien, rnd(DES.combien), "roule", "num5")}</div>` : S.ui.d5 != null ? `<div class="stage">${de(DES.combien, S.ui.d5, "neutre " + (Date.now() - (S.ui.d5t || 0) < 900 ? "pop" : ""))}</div>` : ""}
   </div>
   <div class="card"><h3>Fil des jets</h3>${fil()}</div>`;
 }
@@ -653,9 +786,10 @@ function fil() {
   if (!js.length) return `<p class="mute">Aucun jet pour l'instant.</p>`;
   return `<div class="feed">${js.map(j => {
     const h = `<span class="mute">${heure(j.t)}</span> <b>${esc(j.qui)}</b> · `;
-    if (j.seuil == null) return `<div>${h}d${j.de} → <b>${j.brut}</b></div>`;
+    const nv = Date.now() - j.t < 2500 ? ` class="neu"` : "";
+    if (j.seuil == null) return `<div${nv}>${h}d${j.de} → <b>${j.brut}</b></div>`;
     const tot = j.brut + (j.bonus || 0);
-    return `<div>${h}${j.relance ? `🍀 relance (${j.b1} et ${j.b2} → garde ${j.brut})` : `d${j.de} ${j.brut}`}${j.attr ? ` + ${esc(j.attr)} ${j.bonus || 0}` : ""} = <b>${tot}</b> / seuil ${j.seuil} → <b class="c-${j.res}">${LAB[j.res]}</b></div>`;
+    return `<div${nv}>${h}${j.relance ? `🍀 relance (${j.b1} et ${j.b2} → garde ${j.brut})` : `d${j.de} ${j.brut}`}${j.attr ? ` + ${esc(j.attr)} ${j.bonus || 0}` : ""} = <b>${tot}</b> / seuil ${j.seuil} → <b class="c-${j.res}">${LAB[j.res]}</b></div>`;
   }).join("")}</div>`;
 }
 
@@ -666,7 +800,7 @@ function ongletFiche(pid, p) {
     : aTerre(p) ? `<div class="banner ko">À terre ! Sans soins avant la fin de la scène, ou au prochain coup, c'est fini.</div>` : "";
   const statutVu = S.ui.peek.statut;
   return `<div class="${estMort(p) ? "mort" : ""}">
-  <h1>${esc(p.nom || prenom(pid))}</h1><p class="mute">${esc(prenom(pid))} · ${esc(m?.nom || "")}</p>${etat}
+  <div class="row" style="flex-wrap:nowrap;margin-top:6px">${avatar(p.nom || prenom(pid), "xl")}<div><h1 style="margin:0">${esc(p.nom || prenom(pid))}</h1><p class="mute" style="margin:0">${esc(prenom(pid))} · ${esc(m?.nom || "")}</p></div></div>${etat}
   <div class="card">
     <div class="stat"><b>Vie</b><span class="icons">${"❤️".repeat(Math.max(0, vie))}${"🖤".repeat(Math.max(0, R.vie.max - vie))}</span></div>
     <div class="stat"><b>Énergie</b><span class="icons">${"⚡".repeat(Math.max(0, en))}${"▫️".repeat(Math.max(0, R.energie.max - en))}</span></div>
@@ -760,9 +894,9 @@ function vueMJ() {
   const unread = joueurs().reduce((s, j) => s + ents(S.sess?.msg?.[j.id]).filter(([, m]) => m.de === "j" && !m.lu).length, 0);
   const actif = !!S.sess?.choix?.actif;
   const t = S.ui.mt;
-  const tabs = [["table", "Table"], ["des", "Dés"], ["msg", "Messages" + (unread ? `<span class="dot"></span>` : "")], ["choix", "Choix secrets" + (actif ? `<span class="dot"></span>` : "")], ["regles", "Règles" + (S.ui.rd ? `<span class="dot"></span>` : "")], ["session", "Session"]];
-  let h = `${demoBandeau()}<div class="row between"><h1>🎲 MJ — ${esc(S.sess.info?.nom || "")}</h1><button class="sm" data-a="deco">Quitter la vue MJ</button></div>
-  <div class="tabs">${tabs.map(([k, l]) => `<button class="sm ${t === k ? "on" : ""}" data-a="mjTab" data-t="${k}">${l}</button>`).join("")}</div>
+  const tabs = [["table", "🧭 Table"], ["des", "🎲 Dés"], ["msg", "✉️ Messages" + (unread ? `<span class="dot"></span>` : "")], ["choix", "🤫 Choix secrets" + (actif ? `<span class="dot"></span>` : "")], ["regles", "📜 Règles" + (S.ui.rd ? `<span class="dot"></span>` : "")], ["session", "⚙️ Session"]];
+  let h = `${demoBandeau()}<div class="row between"><h1><span class="badge-mj">MJ</span> ${esc(S.sess.info?.nom || "")}</h1><button class="sm" data-a="deco">Quitter la vue MJ</button></div>
+  <div class="tabs">${tabs.map(([k, l]) => `<button class="tab ${t === k ? "on" : ""}" data-a="mjTab" data-t="${k}">${l}</button>`).join("")}</div>
   ${bandeauCompteur(true)}`;
   if (t === "table") h += mjTable();
   else if (t === "des") h += mjDes();
@@ -795,7 +929,7 @@ function carteMJ(j) {
   ].join("");
   const pk = S.ui.peek;
   return `<div class="card">
-    <div class="row between"><div><b style="font-size:1.15em">${esc(p.nom || j.nom)}</b><br><span class="mute">${p.nom ? esc(j.nom) + " · " : ""}${esc(m?.nom || "sans métier")}</span></div><div>${badges}</div></div>
+    <div class="row between"><div class="row" style="flex-wrap:nowrap">${avatar(j.nom, "lg")}<div><b style="font-size:1.15em">${esc(p.nom || j.nom)}</b><br><span class="mute">${p.nom ? esc(j.nom) + " · " : ""}${esc(m?.nom || "sans métier")}</span></div></div><div>${badges}</div></div>
     ${ligneStat(pid, "❤️ Vie", "vie", vieDe(p), R.vie.max)}
     ${ligneStat(pid, "⚡ Énergie", "energie", enDe(p), R.energie.max)}
     ${ligneStat(pid, "🍀 Chance", "chance", p.chance || 0, p.chanceMax ?? 0)}
@@ -826,12 +960,12 @@ function mjDes() {
   const L = S.ui.mjLast; const A20 = DES.action, A5 = DES.combien;
   return `<div class="grid g2"><div>
     <div class="card"><h3>Jet public</h3><p class="mute">Tout le monde le voit dans le fil.</p>
-      <div class="row"><button class="grow" data-a="mjDe" data-f="${A20}">🎲 d${A20}</button><button class="grow" data-a="mjDe" data-f="${A5}">🎲 d${A5}</button></div>
-      ${L && !L.cache ? `<div class="big-d5">${L.v}</div><p class="mute" style="text-align:center">d${L.f} public</p>` : ""}</div>
+      <div class="row"><button class="grow acc" data-a="mjDe" data-f="${A20}">🎲 d${A20}</button><button class="grow acc" data-a="mjDe" data-f="${A5}">🎲 d${A5}</button></div>
+      ${S.ui.mjRoll && !S.ui.mjRoll.cache ? `<div class="stage">${de(S.ui.mjRoll.f, rnd(S.ui.mjRoll.f), "roule", "numMJ")}</div>` : L && !L.cache ? `<div class="stage">${de(L.f, L.v, "neutre " + (Date.now() - L.t < 900 ? "pop" : ""))}</div><p class="mute" style="text-align:center">d${L.f} public</p>` : ""}</div>
     <div class="card"><h3>Jet caché</h3><p class="mute">Seul toi le vois : morsure, vol, surprises.</p>
       <label for="cacheNote">Pour quoi ? (facultatif)</label><input id="cacheNote" placeholder="ex. morsure de Loïc" maxlength="60">
       <div class="row" style="margin-top:8px"><button class="grow" data-a="mjDe" data-f="${A20}" data-cache="1">🤫 d${A20} caché</button><button class="grow" data-a="mjDe" data-f="${A5}" data-cache="1">🤫 d${A5} caché</button></div>
-      ${L && L.cache ? `<div class="big-d5">${L.v}</div><p class="mute" style="text-align:center">d${L.f} caché${L.note ? " · " + esc(L.note) : ""}</p>` : ""}
+      ${S.ui.mjRoll && S.ui.mjRoll.cache ? `<div class="stage">${de(S.ui.mjRoll.f, rnd(S.ui.mjRoll.f), "roule cache", "numMJ")}</div>` : L && L.cache ? `<div class="stage">${de(L.f, L.v, "cache " + (Date.now() - L.t < 900 ? "pop" : ""))}</div><p class="mute" style="text-align:center">d${L.f} caché${L.note ? " · " + esc(L.note) : ""}</p>` : ""}
       ${caches.length ? `<h3>Derniers jets cachés</h3><div class="feed">${caches.map(c => `<div><span class="mute">${heure(c.t)}</span> d${c.f} → <b>${c.v}</b>${c.note ? " · " + esc(c.note) : ""}</div>`).join("")}</div>` : ""}</div>
   </div><div><div class="card"><h3>Fil des jets</h3>${fil()}</div></div></div>`;
 }
@@ -1053,10 +1187,12 @@ A.compOk = async () => {
 };
 A.chance = async () => {
   const pid = moiPid(); if (perso(pid).chance != null || S.ui.chanceAnim != null) return;
-  for (let i = 0; i < 12; i++) { S.ui.chanceAnim = rnd(DES.combien); render(); await sleep(70 + i * 12); }
+  S.ui.chanceAnim = rnd(DES.combien); render();
+  await animer(DES.combien, "numCh", 1300);
   const v = rnd(DES.combien);
+  S.ui.chT = Date.now();
   await S.db.update(sp(`p/${pid}`), { chance: v, chanceMax: v });
-  S.ui.chanceAnim = null;
+  S.ui.chanceAnim = null; vibrer(25);
 };
 A.fin = async () => { await S.db.update(sp(`p/${moiPid()}`), { termine: true }); S.ui.tab = "fiche"; window.scrollTo(0, 0); };
 
@@ -1075,27 +1211,27 @@ A.d20 = async () => {
   if (S.ui.rolling) return;
   const pid = moiPid(), p = perso(pid);
   const a = attrById(S.ui.attr); const bonus = a ? (p.attr?.[a.id] || 0) : 0; const seuil = S.ui.seuil ?? seuilParDefaut();
-  S.ui.rolling = true; S.ui.last = null; render(); await sleep(380);
+  S.ui.rolling = true; S.ui.last = null; render(); await animer(DES.action, "num20");
   const brut = rnd(DES.action); const res = resoudre(brut, bonus, seuil);
-  S.ui.last = { brut, bonus, seuil, res, attrNom: a?.nom || "" };
-  S.ui.rolling = false;
+  S.ui.last = { brut, bonus, seuil, res, attrNom: a?.nom || "", t: Date.now() };
+  S.ui.rolling = false; render(); celebrer(res);
   await S.db.push(sp("jets"), nz({ qui: nomAff(pid), pid, de: DES.action, brut, bonus, attr: a?.nom, seuil, res, t: Date.now() }));
 };
 A.relance = async () => {
   const pid = moiPid(), p = perso(pid), L = S.ui.last;
   if (!L || !(p.chance > 0) || S.ui.rolling) return;
-  S.ui.rolling = true; render(); await sleep(380);
+  S.ui.rolling = true; render(); await animer(DES.action, "num20");
   const b2 = rnd(DES.action); const best = Math.max(L.brut, b2); const res = resoudre(best, L.bonus, L.seuil);
   const b1 = L.brut;
-  S.ui.last = { ...L, brut: best, res, relance: true, b1, b2 };
-  S.ui.rolling = false;
+  S.ui.last = { ...L, brut: best, res, relance: true, b1, b2, t: Date.now() };
+  S.ui.rolling = false; render(); celebrer(res);
   await S.db.set(sp(`p/${pid}/chance`), p.chance - 1);
   await S.db.push(sp("jets"), nz({ qui: nomAff(pid), pid, de: DES.action, brut: best, b1, b2, relance: true, bonus: L.bonus, attr: L.attrNom, seuil: L.seuil, res, t: Date.now() }));
 };
 A.d5 = async () => {
   if (S.ui.d5roll) return;
-  S.ui.d5roll = true; S.ui.d5 = null; render(); await sleep(350);
-  const v = rnd(DES.combien); S.ui.d5 = v; S.ui.d5roll = false;
+  S.ui.d5roll = true; S.ui.d5 = null; render(); await animer(DES.combien, "num5", 750);
+  const v = rnd(DES.combien); S.ui.d5 = v; S.ui.d5t = Date.now(); S.ui.d5roll = false; render(); vibrer(20);
   await S.db.push(sp("jets"), { qui: nomAff(moiPid()), pid: moiPid(), de: DES.combien, brut: v, t: Date.now() });
 };
 A.peek = d => { S.ui.peek[d.k] = !S.ui.peek[d.k]; };
@@ -1176,9 +1312,12 @@ A.mjAddJoueur = async () => {
   await S.db.set(sp(`info/joueurs/j${uid()}`), { nom: n, o }); vider("newJ");
 };
 A.mjDe = async d => {
-  const f = +d.f, v = rnd(f);
-  if (d.cache) { const note = val("cacheNote"); S.ui.mjLast = { f, v, cache: true, note }; await S.db.push(sp("caches"), nz({ f, v, note, t: Date.now() })); vider("cacheNote"); }
-  else { S.ui.mjLast = { f, v }; await S.db.push(sp("jets"), { qui: "MJ", de: f, brut: v, t: Date.now() }); }
+  if (S.ui.mjRoll) return;
+  const f = +d.f; S.ui.mjRoll = { f, cache: !!d.cache }; render();
+  await animer(f, "numMJ", 750);
+  const v = rnd(f); S.ui.mjRoll = null;
+  if (d.cache) { const note = val("cacheNote"); S.ui.mjLast = { f, v, cache: true, note, t: Date.now() }; await S.db.push(sp("caches"), nz({ f, v, note, t: Date.now() })); vider("cacheNote"); }
+  else { S.ui.mjLast = { f, v, t: Date.now() }; await S.db.push(sp("jets"), { qui: "MJ", de: f, brut: v, t: Date.now() }); }
 };
 A.chShow = () => { S.ui.showRep = !S.ui.showRep; };
 A.chEtat = d => S.db.set(sp("choix/actif/etat"), d.e);
