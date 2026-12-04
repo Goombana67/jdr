@@ -6,136 +6,120 @@
 <meta name="theme-color" content="#121416">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Table de jeu</title>
+<title>Table de JDR</title>
 <link rel="icon" href="data:,">
+
+<!-- La connexion Firebase est dans le fichier config.js (à côté de celui-ci).
+     Sans config.js, l'appli tourne en MODE DÉMO sur ce seul appareil. -->
+<script src="config.js"></script>
 
 <script>
 /* =====================================================================
-   RÉGLAGES — tout ce qui concerne le jeu se change ICI, et nulle part ailleurs.
-   Garde les guillemets "…" et les virgules en fin de ligne.
+   RÉGLAGES DE L'APPLI
+   Les règles de chaque session (attributs, compétences, métiers…) se
+   modifient DANS L'APPLI, onglet « Règles » de la vue MJ.
+   Le bloc « modele » ci-dessous sert seulement de modèle « Apocalypse
+   zombie » : la session créée d'office et les nouvelles sessions qui
+   partent de ce modèle en reçoivent une copie.
    ===================================================================== */
 const REGLAGES = {
 
-  /* --- 1. Connexion Firebase ------------------------------------------
-     Projet Firebase : jdr-long. Il ne manque que la clé apiKey :
-     remplace COLLE-ICI par la valeur apiKey que Firebase affiche
-     (Paramètres du projet > Vos applications > jdr). Tant que apiKey vaut
-     "COLLE-ICI", l'appli tourne en MODE DÉMO sur ce seul appareil.       */
-  firebase: {
-    apiKey: "AIzaSyBfsOTIsWsMCqzfbkmYF1QBIzCylsWYjAM",
-    authDomain: "jdr-long.firebaseapp.com",
-    databaseURL: "https://jdr-long-default-rtdb.europe-west1.firebasedatabase.app",
-    projectId: "jdr-long",
-    appId: "1:319078507396:web:2caffbdbc1d33a9964b3d1",
+  nomAppli: "Table de JDR",                          // titre de l'accueil
+  sessionDOffice: "Apocalypse zombie",                // créée automatiquement au premier lancement
+  prenomsParDefaut: ["Loïc", "Mathias", "Florian", "Édouard"],
+  des: { action: 20, combien: 5 },                   // d20 pour agir, d5 pour « combien ? » et la Chance
+
+  /* --- Modèle « Apocalypse zombie » (nos règles) ------------------------ */
+  modele: {
+    vie:     { depart: 5, max: 5 },
+    energie: { depart: 5, max: 5 },
+    signatureRegle: "Coûte 1 ⚡ : l'action réussit sans lancer de dé. Si elle ne peut pas s'appliquer, le MJ te le dit et tu ne paies rien.",
+    seuils: [
+      { v: 7,  nom: "Assez facile" },
+      { v: 10, nom: "Normal" },
+      { v: 15, nom: "Difficile" },
+      { v: 18, nom: "Sans la compétence" },
+      { v: 20, nom: "Très difficile" },
+    ],
+    rateDePeu: 5,
+    inventaire: { base: 2, bonusSac: 3 },
+    objetsRapides: [
+      { n: "Remède" },
+      { n: "Bandage", p: "+1 ❤️, une utilisation" },
+      { n: "Trousse de soins", p: "+2 ❤️, une utilisation" },
+      { n: "Café", p: "+1 ⚡" },
+      { n: "Barre énergétique", p: "+1 ⚡" },
+      { n: "Soda", p: "+1 ⚡" },
+      { n: "Balles", q: 1 },
+    ],
+    pointsAttributs: 12,
+    maxAttribut: 5,
+    attributs: [
+      { famille: "Constitution", liste: [
+        { id: "force",       nom: "Force",       desc: "forcer, porter, défoncer, repousser" },
+        { id: "resistance",  nom: "Résistance",  desc: "encaisser douleur, froid, faim, poison" } ] },
+      { famille: "Dextérité", liste: [
+        { id: "agilite",     nom: "Agilité",     desc: "esquiver, courir, grimper, conduire" },
+        { id: "furtivite",   nom: "Furtivité",   desc: "se cacher, passer sans bruit, voler discrètement, faire le mort" } ] },
+      { famille: "Armes blanches", liste: [
+        { id: "tranchante",  nom: "Tranchante",  desc: "couteau, machette, hache" },
+        { id: "contondante", nom: "Contondante", desc: "batte, barre de fer, pied-de-biche" } ] },
+      { famille: "Mental", liste: [
+        { id: "intellect",   nom: "Intellect",   desc: "comprendre, déduire, réparer un truc compliqué, lire une carte" },
+        { id: "eloquence",   nom: "Éloquence",   desc: "baratiner, négocier, calmer, hypnotiser" } ] },
+      { famille: "Survie", liste: [
+        { id: "perception",  nom: "Perception",  desc: "repérer, fouiller, sentir le danger" },
+        { id: "savoirfaire", nom: "Savoir-faire", desc: "bricoler, soigner, crocheter, cuisiner" } ] },
+      { famille: "Armes à feu", liste: [
+        { id: "pistolet",    nom: "Pistolet",    desc: "armes de poing" },
+        { id: "fusil",       nom: "Fusil",       desc: "chasse, assaut, carabine" } ] },
+    ],
+    competencesParJoueur: 2,
+    competences: [
+      { id: "cambrioleur", nom: "Cambrioleur",            desc: "Démarrer une voiture aux fils, ouvrir une serrure ou un coffre." },
+      { id: "pickpocket",  nom: "Pickpocket",             desc: "Voler sans être remarqué." },
+      { id: "fairelemort", nom: "Faire le mort",          desc: "Les zombies passent sans te remarquer." },
+      { id: "imitateur",   nom: "Imitateur",              desc: "Imiter voix et bruits, attirer les zombies ailleurs." },
+      { id: "hypnose",     nom: "Hypnose",                desc: "Figer un humain quelques instants (20 sur un zombie)." },
+      { id: "parkour",     nom: "Parkour",                desc: "De toit en toit, franchir ce qui arrête les autres." },
+      { id: "pilote",      nom: "Pilote",                 desc: "Tout ce qui a un moteur (bus, bateau, engin de chantier)." },
+      { id: "electricien", nom: "Électricien",            desc: "Remettre le courant, ouvrir une porte électrique, couper une alarme." },
+      { id: "radio",       nom: "Radio-amateur",          desc: "Réparer une radio, capter des fréquences, appeler à l'aide." },
+      { id: "chimiste",    nom: "Chimiste du dimanche",   desc: "Fumigène, cocktail incendiaire." },
+      { id: "chirurgie",   nom: "Chirurgie de fortune",   desc: "Remettre debout un personnage à terre, même en pleine action." },
+      { id: "cuisinier",   nom: "Cuisinier",              desc: "Un vrai repas qui rend 1 ⚡ à tout le groupe pendant une pause." },
+      { id: "pisteur",     nom: "Pisteur",                desc: "Lire les traces (combien, quand, où)." },
+      { id: "memoire",     nom: "Mémoire photographique", desc: "Retenir un plan, un code, un visage d'un coup d'œil." },
+      { id: "dresseur",    nom: "Dresseur",               desc: "Calmer ou apprivoiser un animal." },
+      { id: "sixiemesens", nom: "Sixième sens",           desc: "Une fois par scène, demander au MJ « Il y a un danger ici ? » et avoir une vraie réponse." },
+    ],
+    metiers: [
+      { id: "policier", nom: "Policier",
+        presentation: "Tu es flic de patrouille, plus habitué aux PV qu'aux fusillades. Tu es le seul du groupe à porter une arme à feu, et tout le monde le sait.",
+        signature: { nom: "Tir précis", effet: "Un tir au pistolet touche à coup sûr. La balle est quand même dépensée." },
+        objets: [ { n: "Matraque télescopique", p: "Contondante" }, { n: "Pistolet", p: "balles", q: 3 } ],
+        piste: "Ce matin, ta patrouille a reçu un appel pour « un forcené qui mord ». Ton coéquipier est resté là-bas. Toi, tu as couru.",
+        secret: "Ta fille Lily, 8 ans, a été évacuée ce matin avec son école par l'armée. Au téléphone, tu lui as promis de venir la chercher. Ton objectif : quitter la zone par le premier moyen d'évacuation, quoi qu'il en coûte." },
+      { id: "mecano", nom: "Mécano",
+        presentation: "Tu tiens un petit garage depuis 20 ans. Tu ne sais pas parler aux gens, mais tu sais parler aux moteurs.",
+        signature: { nom: "Bidouille", effet: "Une machine en panne (véhicule, groupe électrogène, porte de garage, ascenseur…) remarche le temps d'une scène." },
+        objets: [ { n: "Grosse clé à molette", p: "Contondante" }, { n: "Caisse à outils" } ],
+        piste: "Tu étais seul au garage quand un client est revenu chercher sa voiture. Il avait vraiment l'air pas bien, puis il t'a sauté dessus.",
+        secret: "Sous le double fond de ta caisse à outils, il y a 20 000 € en liquide, ce que te devait un client louche. Personne ne doit les voir. Ton objectif : garder cet argent et repartir de zéro loin d'ici." },
+      { id: "infirmier", nom: "Infirmier",
+        presentation: "Tu sors de 12 heures de garde aux urgences. Tu as déjà vu le pire, mais pas comme ça.",
+        signature: { nom: "Premiers secours", effet: "Tu soignes 1 ❤️ sans matériel, même en pleine action. Avec un bandage ou une trousse, tu soignes +1 ❤️ de plus." },
+        objets: [ { n: "Scalpel", p: "Tranchante" }, { n: "Trousse de soins", p: "+2 ❤️, une utilisation" } ],
+        piste: "Tu étais aux urgences quand les premiers « malades » sont arrivés. En trois heures, l'hôpital est tombé.",
+        secret: "Ce matin, un patient agité t'a griffé avec une seringue. C'est une simple égratignure, et tu n'as aucun symptôme… pour l'instant. Ton objectif : mettre la main sur le remède dont parlent les rumeurs, sans que personne ne sache pourquoi tu le cherches." },
+      { id: "livreur", nom: "Livreur à vélo",
+        presentation: "Tu livres des repas à vélo, payé à la course. Tu connais chaque ruelle, chaque cour et chaque digicode du quartier.",
+        signature: { nom: "Raccourci", effet: "Tu trouves un chemin sûr vers un lieu proche (ruelle, cour, toit), et le groupe l'emprunte sans croiser de zombies." },
+        objets: [ { n: "Cutter", p: "Tranchante" }, { n: "Sac isotherme scellé", p: "ta dernière commande" } ],
+        piste: "Tu étais en pleine livraison quand la ville a basculé. Ton appli affiche toujours « commande en cours ».",
+        secret: "Ta dernière commande est ce sac isotherme scellé. Le client t'a donné 500 € de pourboire pour que tu ne l'ouvres jamais et que tu le livres à une adresse précise. Ton objectif : le livrer… ou découvrir enfin ce qu'il y a dedans." },
+    ],
   },
-
-  /* --- 2. Généralités ------------------------------------------------- */
-  titre: "Apocalypse zombie",                       // titre affiché à l'accueil
-  prenomsParDefaut: ["Loïc", "Mathias", "Florian", "Édouard"], // proposés à la création d'une session
-
-  /* --- 3. Dés, Vie, Énergie ------------------------------------------- */
-  des: { action: 20, combien: 5 },                  // d20 pour agir, d5 pour « combien ? » et la Chance
-  vie:     { depart: 5, max: 5 },
-  energie: { depart: 5, max: 5 },
-  signatureRegle: "Coûte 1 ⚡ : l'action réussit sans lancer de dé. Si elle ne peut pas s'appliquer, le MJ te le dit et tu ne paies rien.",
-
-  /* --- 4. Seuils du d20 ------------------------------------------------ */
-  seuils: [
-    { v: 7,  nom: "Assez facile" },
-    { v: 10, nom: "Normal" },
-    { v: 15, nom: "Difficile" },
-    { v: 18, nom: "Sans la compétence" },
-    { v: 20, nom: "Très difficile" },
-  ],
-  rateDePeu: 5,                                     // « Raté de peu » = 5 points ou moins sous le seuil
-
-  /* --- 5. Inventaire ---------------------------------------------------- */
-  inventaire: { base: 2, bonusSac: 3 },             // 2 places, 5 avec un sac
-  objetsRapides: [                                  // boutons d'ajout rapide pour le MJ
-    { n: "Remède" },
-    { n: "Bandage", p: "+1 ❤️, une utilisation" },
-    { n: "Trousse de soins", p: "+2 ❤️, une utilisation" },
-    { n: "Café", p: "+1 ⚡" },
-    { n: "Barre énergétique", p: "+1 ⚡" },
-    { n: "Soda", p: "+1 ⚡" },
-    { n: "Balles", q: 1 },
-  ],
-
-  /* --- 6. Attributs ------------------------------------------------------ */
-  pointsAttributs: 12,
-  maxAttribut: 5,
-  attributs: [
-    { famille: "Constitution", liste: [
-      { id: "force",       nom: "Force",       desc: "forcer, porter, défoncer, repousser" },
-      { id: "resistance",  nom: "Résistance",  desc: "encaisser douleur, froid, faim, poison" } ] },
-    { famille: "Dextérité", liste: [
-      { id: "agilite",     nom: "Agilité",     desc: "esquiver, courir, grimper, conduire" },
-      { id: "furtivite",   nom: "Furtivité",   desc: "se cacher, passer sans bruit, voler discrètement, faire le mort" } ] },
-    { famille: "Armes blanches", liste: [
-      { id: "tranchante",  nom: "Tranchante",  desc: "couteau, machette, hache" },
-      { id: "contondante", nom: "Contondante", desc: "batte, barre de fer, pied-de-biche" } ] },
-    { famille: "Mental", liste: [
-      { id: "intellect",   nom: "Intellect",   desc: "comprendre, déduire, réparer un truc compliqué, lire une carte" },
-      { id: "eloquence",   nom: "Éloquence",   desc: "baratiner, négocier, calmer, hypnotiser" } ] },
-    { famille: "Survie", liste: [
-      { id: "perception",  nom: "Perception",  desc: "repérer, fouiller, sentir le danger" },
-      { id: "savoirfaire", nom: "Savoir-faire", desc: "bricoler, soigner, crocheter, cuisiner" } ] },
-    { famille: "Armes à feu", liste: [
-      { id: "pistolet",    nom: "Pistolet",    desc: "armes de poing" },
-      { id: "fusil",       nom: "Fusil",       desc: "chasse, assaut, carabine" } ] },
-  ],
-
-  /* --- 7. Compétences (chacune n'existe qu'une fois dans le groupe) ------ */
-  competencesParJoueur: 2,
-  competences: [
-    { id: "cambrioleur", nom: "Cambrioleur",           desc: "Démarrer une voiture aux fils, ouvrir une serrure ou un coffre." },
-    { id: "pickpocket",  nom: "Pickpocket",            desc: "Voler sans être remarqué." },
-    { id: "fairelemort", nom: "Faire le mort",         desc: "Les zombies passent sans te remarquer." },
-    { id: "imitateur",   nom: "Imitateur",             desc: "Imiter voix et bruits, attirer les zombies ailleurs." },
-    { id: "hypnose",     nom: "Hypnose",               desc: "Figer un humain quelques instants (20 sur un zombie)." },
-    { id: "parkour",     nom: "Parkour",               desc: "De toit en toit, franchir ce qui arrête les autres." },
-    { id: "pilote",      nom: "Pilote",                desc: "Tout ce qui a un moteur (bus, bateau, engin de chantier)." },
-    { id: "electricien", nom: "Électricien",           desc: "Remettre le courant, ouvrir une porte électrique, couper une alarme." },
-    { id: "radio",       nom: "Radio-amateur",         desc: "Réparer une radio, capter des fréquences, appeler à l'aide." },
-    { id: "chimiste",    nom: "Chimiste du dimanche",  desc: "Fumigène, cocktail incendiaire." },
-    { id: "chirurgie",   nom: "Chirurgie de fortune",  desc: "Remettre debout un personnage à terre, même en pleine action." },
-    { id: "cuisinier",   nom: "Cuisinier",             desc: "Un vrai repas qui rend 1 ⚡ à tout le groupe pendant une pause." },
-    { id: "pisteur",     nom: "Pisteur",               desc: "Lire les traces (combien, quand, où)." },
-    { id: "memoire",     nom: "Mémoire photographique", desc: "Retenir un plan, un code, un visage d'un coup d'œil." },
-    { id: "dresseur",    nom: "Dresseur",              desc: "Calmer ou apprivoiser un animal." },
-    { id: "sixiemesens", nom: "Sixième sens",          desc: "Une fois par scène, demander au MJ « Il y a un danger ici ? » et avoir une vraie réponse." },
-  ],
-
-  /* --- 8. Métiers (tirés au sort, un par joueur) ------------------------- */
-  metiers: [
-    { id: "policier", nom: "Policier",
-      presentation: "Tu es flic de patrouille, plus habitué aux PV qu'aux fusillades. Tu es le seul du groupe à porter une arme à feu, et tout le monde le sait.",
-      signature: { nom: "Tir précis", effet: "Un tir au pistolet touche à coup sûr. La balle est quand même dépensée." },
-      objets: [ { n: "Matraque télescopique", p: "Contondante" }, { n: "Pistolet", p: "balles", q: 3 } ],
-      piste: "Ce matin, ta patrouille a reçu un appel pour « un forcené qui mord ». Ton coéquipier est resté là-bas. Toi, tu as couru.",
-      secret: "Ta fille Lily, 8 ans, a été évacuée ce matin avec son école par l'armée. Au téléphone, tu lui as promis de venir la chercher. Ton objectif : quitter la zone par le premier moyen d'évacuation, quoi qu'il en coûte." },
-
-    { id: "mecano", nom: "Mécano",
-      presentation: "Tu tiens un petit garage depuis 20 ans. Tu ne sais pas parler aux gens, mais tu sais parler aux moteurs.",
-      signature: { nom: "Bidouille", effet: "Une machine en panne (véhicule, groupe électrogène, porte de garage, ascenseur…) remarche le temps d'une scène." },
-      objets: [ { n: "Grosse clé à molette", p: "Contondante" }, { n: "Caisse à outils" } ],
-      piste: "Tu étais seul au garage quand un client est revenu chercher sa voiture. Il avait vraiment l'air pas bien, puis il t'a sauté dessus.",
-      secret: "Sous le double fond de ta caisse à outils, il y a 20 000 € en liquide, ce que te devait un client louche. Personne ne doit les voir. Ton objectif : garder cet argent et repartir de zéro loin d'ici." },
-
-    { id: "infirmier", nom: "Infirmier",
-      presentation: "Tu sors de 12 heures de garde aux urgences. Tu as déjà vu le pire, mais pas comme ça.",
-      signature: { nom: "Premiers secours", effet: "Tu soignes 1 ❤️ sans matériel, même en pleine action. Avec un bandage ou une trousse, tu soignes +1 ❤️ de plus." },
-      objets: [ { n: "Scalpel", p: "Tranchante" }, { n: "Trousse de soins", p: "+2 ❤️, une utilisation" } ],
-      piste: "Tu étais aux urgences quand les premiers « malades » sont arrivés. En trois heures, l'hôpital est tombé.",
-      secret: "Ce matin, un patient agité t'a griffé avec une seringue. C'est une simple égratignure, et tu n'as aucun symptôme… pour l'instant. Ton objectif : mettre la main sur le remède dont parlent les rumeurs, sans que personne ne sache pourquoi tu le cherches." },
-
-    { id: "livreur", nom: "Livreur à vélo",
-      presentation: "Tu livres des repas à vélo, payé à la course. Tu connais chaque ruelle, chaque cour et chaque digicode du quartier.",
-      signature: { nom: "Raccourci", effet: "Tu trouves un chemin sûr vers un lieu proche (ruelle, cour, toit), et le groupe l'emprunte sans croiser de zombies." },
-      objets: [ { n: "Cutter", p: "Tranchante" }, { n: "Sac isotherme scellé", p: "ta dernière commande" } ],
-      piste: "Tu étais en pleine livraison quand la ville a basculé. Ton appli affiche toujours « commande en cours ».",
-      secret: "Ta dernière commande est ce sac isotherme scellé. Le client t'a donné 500 € de pourboire pour que tu ne l'ouvres jamais et que tu le livres à une adresse précise. Ton objectif : le livrer… ou découvrir enfin ce qu'il y a dedans." },
-  ],
 };
 /* ===================== FIN DES RÉGLAGES ===================== */
 </script>
@@ -213,6 +197,8 @@ label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.9em}
 .big-d5{font-size:4rem;font-weight:800;text-align:center;line-height:1.1}
 .mort{opacity:.55;filter:grayscale(.9)}
 .list-player{padding:8px 0;border-bottom:1px solid var(--line)}
+details.card>summary{cursor:pointer;padding:4px 0;font-size:1.05em}
+details.card[open]>summary{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -222,25 +208,24 @@ label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.9em}
 /* ---------------------------------------------------------------------
    Code de l'appli — normalement, tu n'as pas besoin de toucher à la suite.
    --------------------------------------------------------------------- */
-const R = REGLAGES;
+const R0 = REGLAGES;
+const DES = R0.des;
 const FIREBASE_VERSION = "13.4.0";
 const $app = document.getElementById("app");
-document.title = R.titre;
+document.title = R0.nomAppli;
 
 /* ---------- petits outils ---------- */
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const vals = x => !x ? [] : Array.isArray(x) ? x.filter(v => v != null) : Object.values(x).filter(v => v != null);
+const vals = x => !x ? [] : Array.isArray(x) ? x.filter(v => v != null) : Object.keys(x).sort((a, b) => (+a - +b) || (a < b ? -1 : 1)).map(k => x[k]).filter(v => v != null);
 const ents = x => !x ? [] : Object.entries(x).filter(([, v]) => v != null);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return 1 + (a[0] % n); };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const nz = o => { const r = {}; for (const [k, v] of Object.entries(o)) if (v !== undefined && v !== null && v !== "") r[k] = v; return r; };
+const clone = v => v == null ? null : JSON.parse(JSON.stringify(v));
 const heure = t => t ? new Date(t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
 const plur = (n, s) => `${n} ${s}${n > 1 ? "s" : ""}`;
-const ATTRS = R.attributs.flatMap(f => f.liste.map(a => ({ ...a, famille: f.famille })));
-const attrById = id => ATTRS.find(a => a.id === id);
-const compById = id => R.competences.find(c => c.id === id);
-const metierById = id => R.metiers.find(m => m.id === id);
+const num = (v, d) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
 const LAB = { exploit: "Exploit !", reussi: "Réussi", peu: "Raté de peu", rate: "Raté", pepin: "Pépin !" };
 
 async function hash(s) {
@@ -251,6 +236,42 @@ async function hash(s) {
   let h = 5381; for (const c of s) h = ((h << 5) + h + c.charCodeAt(0)) | 0;
   return "x" + (h >>> 0).toString(16);
 }
+
+/* ---------- règles d'une session ---------- */
+function regleVierge() {
+  const m = R0.modele;
+  return { vie: { ...m.vie }, energie: { ...m.energie }, signatureRegle: m.signatureRegle, seuils: clone(m.seuils), rateDePeu: m.rateDePeu,
+    inventaire: { ...m.inventaire }, objetsRapides: [], pointsAttributs: m.pointsAttributs, maxAttribut: m.maxAttribut,
+    attributs: [], competencesParJoueur: m.competencesParJoueur, competences: [], metiers: [] };
+}
+function normRegles(r) {
+  const d = R0.modele, s = r || d;  // une session sans règles enregistrées reçoit le modèle
+  const obj = o => nz({ n: String(o?.n ?? "").trim(), p: String(o?.p ?? "").trim(), q: o?.q != null && o.q !== "" ? num(o.q, null) : null });
+  return {
+    vie: { depart: num(s.vie?.depart, d.vie.depart), max: num(s.vie?.max, d.vie.max) },
+    energie: { depart: num(s.energie?.depart, d.energie.depart), max: num(s.energie?.max, d.energie.max) },
+    signatureRegle: s.signatureRegle ?? "",
+    seuils: vals(s.seuils).map(x => ({ v: num(x.v, 10), nom: x.nom || "" })).sort((a, b) => a.v - b.v),
+    rateDePeu: num(s.rateDePeu, d.rateDePeu),
+    inventaire: { base: num(s.inventaire?.base, d.inventaire.base), bonusSac: num(s.inventaire?.bonusSac, d.inventaire.bonusSac) },
+    objetsRapides: vals(s.objetsRapides).map(obj).filter(o => o.n),
+    pointsAttributs: num(s.pointsAttributs, d.pointsAttributs),
+    maxAttribut: num(s.maxAttribut, d.maxAttribut),
+    attributs: vals(s.attributs).map(f => ({ famille: f.famille || "", liste: vals(f.liste).map(a => ({ id: a.id || uid(), nom: a.nom || "", desc: a.desc || "" })) })),
+    competencesParJoueur: num(s.competencesParJoueur, d.competencesParJoueur),
+    competences: vals(s.competences).map(c => ({ id: c.id || uid(), nom: c.nom || "", desc: c.desc || "" })),
+    metiers: vals(s.metiers).map(m => ({ id: m.id || uid(), nom: m.nom || "", presentation: m.presentation || "",
+      signature: { nom: m.signature?.nom || "", effet: m.signature?.effet || "" },
+      objets: vals(m.objets).map(obj).filter(o => o.n), piste: m.piste || "", secret: m.secret || "" })),
+  };
+}
+let R = normRegles(null);
+let ATTRS = [];
+function appliquerRegles(r) { R = normRegles(r); ATTRS = R.attributs.flatMap(f => f.liste.map(a => ({ ...a, famille: f.famille }))); }
+appliquerRegles(null);
+const attrById = id => ATTRS.find(a => a.id === id);
+const compById = id => R.competences.find(c => c.id === id);
+const metierById = id => R.metiers.find(m => m.id === id);
 
 /* ---------- base de données : Firebase, ou démo locale ---------- */
 async function makeFirebaseDB(cfg) {
@@ -274,13 +295,13 @@ async function makeFirebaseDB(cfg) {
 }
 
 function makeMockDB() {
-  const KEY = "jdr-demo-v1";
-  const clone = v => v == null ? null : JSON.parse(JSON.stringify(v));
+  const KEY = "jdr-demo-v2";
   let root = {};
   const load = () => { try { root = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { root = root || {}; } };
   load();
   const subs = new Set();
-  let ch = null;
+  let ch = null, t = null;
+  const fire = () => { clearTimeout(t); t = setTimeout(() => { for (const s of subs) s.cb(getAt(s.path)); }, 0); };
   const adopte = txt => { try { root = JSON.parse(txt || "{}") || {}; fire(); } catch (e) {} };
   try { ch = new BroadcastChannel("jdr-demo"); ch.onmessage = e => adopte(e.data); } catch (e) {}
   window.addEventListener("storage", e => { if (e.key === KEY) adopte(e.newValue); });
@@ -295,8 +316,6 @@ function makeMockDB() {
     if (v == null) delete o[ks[ks.length - 1]]; else o[ks[ks.length - 1]] = clone(v);
     prune(root);
   };
-  let t = null;
-  const fire = () => { clearTimeout(t); t = setTimeout(() => { for (const s of subs) s.cb(getAt(s.path)); }, 0); };
   const commit = () => { const txt = JSON.stringify(root); try { localStorage.setItem(KEY, txt); } catch (e) {} try { ch && ch.postMessage(txt); } catch (e) {} fire(); };
   return {
     async get(p) { return getAt(p); },
@@ -311,27 +330,23 @@ function makeMockDB() {
 
 function msgErreur(e) {
   const c = String(e?.code || "") + " " + String(e?.message || e);
-  if (/operation-not-allowed|admin-restricted/i.test(c)) return "La connexion anonyme n'est pas activée dans Firebase. Voir le guide, étape 3.";
-  if (/permission.denied|PERMISSION_DENIED/i.test(c)) return "Firebase refuse l'accès : les règles de la base sont à revoir. Voir le guide, étape 2.";
-  if (/api-key|invalid-api-key/i.test(c)) return "La clé Firebase (apiKey) est incorrecte. Vérifie le bloc firebase des réglages.";
+  if (/operation-not-allowed|admin-restricted/i.test(c)) return "La connexion anonyme n'est pas activée dans Firebase.";
+  if (/permission.denied|PERMISSION_DENIED/i.test(c)) return "Firebase refuse l'accès : les règles de la base sont à revoir.";
+  if (/api-key|invalid-api-key/i.test(c)) return "La clé Firebase (apiKey) est incorrecte. Vérifie le fichier config.js.";
   if (/Failed to fetch|import|network/i.test(c)) return "Impossible de joindre Firebase. Vérifie ta connexion internet, puis recharge la page.";
   return "Erreur : " + c.trim();
 }
 
 /* ---------- état local ---------- */
-const lireMoi = () => { try { return JSON.parse(localStorage.getItem("jdr-moi") || "null"); } catch (e) { return null; } };
-const ecrireMoi = m => { try { m ? localStorage.setItem("jdr-moi", JSON.stringify(m)) : localStorage.removeItem("jdr-moi"); } catch (e) {} };
+const lireMois = () => { try { return JSON.parse(localStorage.getItem("jdr-moi-v2") || "{}") || {}; } catch (e) { return {}; } };
+const ecrireMoi = (sid, m) => { const all = lireMois(); if (m) all[sid] = m; else delete all[sid]; try { localStorage.setItem("jdr-moi-v2", JSON.stringify(all)); } catch (e) {} };
+const uiNeuve = () => ({ tab: "des", mt: "table", login: null, view: null, attr: "", seuil: null, last: null, rolling: false, d5: null, d5roll: false,
+  peek: {}, compSel: [], msgPid: null, cs: {}, showRep: false, edit: null, fresh: false, confirm: null,
+  toast: null, hideOv: null, chanceAnim: null, mjLast: null, rd: null, rOpen: {} });
 
-const S = {
-  db: null, demo: false, ready: false, err: null, conn: true,
-  mjHash: null, active: null, index: {}, sess: null, unsub: null,
-  moi: lireMoi(), pending: false,
-  ui: { tab: "des", mt: "table", login: null, attr: "", seuil: 10, last: null, rolling: false, d5: null, d5roll: false,
-        peek: {}, compSel: [], msgPid: null, cs: {}, showRep: false, edit: null, fresh: false, confirm: null,
-        toast: null, hideOv: null, chanceAnim: null, mjLast: null },
-};
-const sid = () => S.active;
-const sp = (path = "") => `s/${S.active}${path ? "/" + path : ""}`;
+const S = { db: null, demo: false, ready: false, err: null, conn: true, connRaw: true,
+  index: {}, sid: null, sess: undefined, unsub: null, moi: null, pending: false, ui: uiNeuve() };
+const sp = (path = "") => `s/${S.sid}${path ? "/" + path : ""}`;
 const joueurs = () => ents(S.sess?.info?.joueurs).map(([id, j]) => ({ id, ...j })).sort((a, b) => (a.o ?? 0) - (b.o ?? 0));
 const perso = pid => S.sess?.p?.[pid] || {};
 const prenom = pid => S.sess?.info?.joueurs?.[pid]?.nom || "?";
@@ -342,53 +357,69 @@ const vieDe = p => p.vie ?? R.vie.depart;
 const enDe = p => p.energie ?? R.energie.depart;
 const estMort = p => !!p.mort || (!!p.metier && enDe(p) <= 0);
 const aTerre = p => !estMort(p) && vieDe(p) <= 0;
-const statutCrea = p => !p.metier ? "en attente du tirage" : p.termine ? "terminé" : p.debut ? "en cours" : "pas commencé";
+const statutCrea = p => !p.metier ? "métier pas encore choisi" : p.termine ? "terminé" : p.debut ? "en cours" : "pas commencé";
 const objTxt = o => `${esc(o.n)}${o.p ? ` <span class="mute">— ${esc(o.p)}</span>` : ""}${o.q != null ? ` <b>× ${o.q}</b>` : ""}`;
 const sommeAttr = p => ATTRS.reduce((s, a) => s + (p.attr?.[a.id] || 0), 0);
 const compsDe = p => String(p.comps || "").split(",").filter(Boolean);
 const moiPid = () => S.moi?.pid;
+const seuilParDefaut = () => (R.seuils.find(s => s.v === 10) || R.seuils[Math.floor(R.seuils.length / 2)] || { v: 10 }).v;
 
 function toast(t) { const id = uid(); S.ui.toast = { t, id }; render(); setTimeout(() => { if (S.ui.toast?.id === id) { S.ui.toast = null; render(); } }, 3800); }
 
 /* ---------- démarrage ---------- */
 async function init() {
-  const cfg = R.firebase || {};
+  const cfg = window.FIREBASE_CONFIG || {};
   const configure = cfg.apiKey && !/^COLLE/i.test(cfg.apiKey);
-  if (configure && !cfg.databaseURL) { S.err = "Il manque databaseURL dans le bloc firebase des réglages. Voir le guide, étape 4."; render(); return; }
+  if (configure && !cfg.databaseURL) { S.err = "Il manque databaseURL dans le fichier config.js."; render(); return; }
   try { S.db = configure ? await makeFirebaseDB(cfg) : makeMockDB(); S.demo = !configure; }
   catch (e) { S.err = msgErreur(e); render(); return; }
-  S.db.on("config", v => {
-    S.mjHash = v?.mjHash || null;
-    const a = v?.active || null;
-    if (a !== S.active || !S.ready) { S.active = a; abonnerSession(); }
-    S.ready = true; verifMoi(); sched();
-  });
-  S.db.on("index", v => { S.index = v || {}; sched(); });
+  S.db.on("index", v => { S.index = v || {}; if (!S.ready) { S.ready = true; ouvrirSession(lireHash()); } sched(); });
   if (!S.demo) S.db.on(".info/connected", v => { S.connRaw = !!v; setTimeout(() => { if (S.conn !== S.connRaw) { S.conn = S.connRaw; sched(); } }, v ? 0 : 2500); });
+  // la session « Apocalypse zombie » est créée une seule fois, au tout premier lancement
+  try {
+    const r = await S.db.tx("config/seed", cur => cur ? undefined : true);
+    if (r.committed && r.value === true) await creerSession(R0.sessionDOffice, R0.prenomsParDefaut, clone(R0.modele));
+  } catch (e) { console.warn(e); }
 }
 
-function abonnerSession() {
-  if (S.unsub) { S.unsub(); S.unsub = null; }
-  S.sess = null;
-  if (!S.active) return;
-  const id = S.active;
-  S.unsub = S.db.on(`s/${id}`, v => {
-    if (id !== S.active) return;
-    const avant = JSON.stringify(S.sess?.choix?.actif || null);
-    S.sess = v || {};
-    const apres = JSON.stringify(S.sess?.choix?.actif || null);
-    verifMoi();
-    // le MJ qui lit une conversation la marque comme lue
-    if (S.moi?.role === "mj" && S.ui.mt === "msg" && S.ui.msgPid) marquerLusMJ(S.ui.msgPid);
-    sched(avant !== apres);
-  });
+async function creerSession(nom, noms, regles) {
+  const id = uid(); const js = {};
+  noms.forEach((n, i) => { js["j" + (i + 1)] = { nom: n, o: i }; });
+  await S.db.set(`s/${id}`, { info: { nom, joueurs: js }, regles: regles });
+  await S.db.set(`index/${id}`, { nom, cree: Date.now() });
+  return id;
+}
+
+/* ---------- navigation : #/s/<id> ---------- */
+const lireHash = () => { const m = location.hash.match(/^#\/s\/([\w-]+)/); return m ? m[1] : null; };
+const allerA = id => { const h = id ? "#/s/" + id : "#/"; if (location.hash === h) ouvrirSession(id); else location.hash = h; };
+window.addEventListener("hashchange", () => { if (S.ready) ouvrirSession(lireHash()); });
+
+function ouvrirSession(id) {
+  if (id !== S.sid) {
+    if (S.unsub) { S.unsub(); S.unsub = null; }
+    S.sid = id; S.sess = undefined; S.ui = uiNeuve(); appliquerRegles(null);
+    S.moi = id ? (lireMois()[id] || null) : null;
+    if (id) {
+      S.unsub = S.db.on(`s/${id}`, v => {
+        if (id !== S.sid) return;
+        const avant = JSON.stringify(S.sess?.choix?.actif || null);
+        S.sess = v && v.info ? v : null;
+        appliquerRegles(S.sess?.regles || null);
+        if (S.ui.seuil == null || !R.seuils.some(s => s.v === S.ui.seuil)) S.ui.seuil = seuilParDefaut();
+        verifMoi();
+        if (S.moi?.role === "mj" && S.ui.mt === "msg" && S.ui.msgPid) marquerLusMJ(S.ui.msgPid);
+        sched(avant !== JSON.stringify(S.sess?.choix?.actif || null));
+      });
+    }
+  }
+  render();
 }
 
 function verifMoi() {
-  const m = S.moi; if (!m || !S.ready) return;
-  if (m.role === "mj") { if (S.mjHash !== m.mjh) { S.moi = null; ecrireMoi(null); } return; }
-  if (m.sid !== S.active) { S.moi = null; ecrireMoi(null); return; }
-  if (S.sess && !S.sess.info?.joueurs?.[m.pid]) { S.moi = null; ecrireMoi(null); }
+  const m = S.moi; if (!m || !S.sess) return;
+  const ok = m.role === "mj" ? S.sess.mjHash === m.h : (!!S.sess.info?.joueurs?.[m.pid] && perso(m.pid).codeHash === m.h);
+  if (!ok) { S.moi = null; ecrireMoi(S.sid, null); }
 }
 
 /* ---------- rendu ---------- */
@@ -414,43 +445,73 @@ function restore(k) {
 function render() {
   const k = capture();
   let h;
-  if (S.err) h = `<h1>${esc(R.titre)}</h1><div class="card banner ko" style="text-align:left">${esc(S.err)}</div><button class="big" onclick="location.reload()">Recharger</button>`;
+  if (S.err) h = `<h1>${esc(R0.nomAppli)}</h1><div class="card banner ko" style="text-align:left">${esc(S.err)}</div><button class="big" onclick="location.reload()">Recharger</button>`;
   else if (!S.ready) h = `<p style="padding:30px;text-align:center">Connexion…</p>`;
+  else if (!S.sid) h = S.ui.view === "new" ? vueNouvelleSession() : vueAccueil();
+  else if (S.sess === undefined) h = `<p style="padding:30px;text-align:center">Chargement de la session…</p>`;
+  else if (S.sess === null) h = `<h1>Session introuvable</h1><p class="mute">Elle a peut-être été supprimée.</p><button class="big" data-a="accueil">← Toutes les sessions</button>`;
   else if (S.ui.login) h = vueLogin();
-  else if (!S.moi) h = vueAccueil();
+  else if (!S.moi) h = vueSession();
   else if (S.moi.role === "mj") h = vueMJ();
   else h = vueJoueur();
   if (S.ready && !S.conn) h = `<div class="banner ko">Hors ligne — reconnexion…</div>` + h;
   if (S.ui.toast) h += `<div class="toast">${esc(S.ui.toast.t)}</div>`;
-  $app.className = S.moi?.role === "mj" && !S.ui.login ? "large" : "";
+  $app.className = S.moi?.role === "mj" && !S.ui.login && S.sess ? "large" : "";
   $app.innerHTML = h;
   restore(k);
   S.ui.fresh = false;
 }
 
-const demoBandeau = () => S.demo ? `<div class="demo">Mode démo : rien n'est partagé, tout reste sur cet appareil. Pour jouer à plusieurs, colle ta configuration Firebase dans les réglages (voir le guide).</div>` : "";
+const demoBandeau = () => S.demo ? `<div class="demo">Mode démo : rien n'est partagé, tout reste sur cet appareil. Pour jouer à plusieurs, colle ta clé Firebase dans config.js (voir le guide).</div>` : "";
 function btnSure(label, act, data, key, cls = "sm danger") {
   const armed = S.ui.confirm === key;
   const d = Object.entries(data || {}).map(([a, b]) => ` data-${a}="${esc(b)}"`).join("");
   return `<button class="${cls}" data-a="${act}" data-sure="${esc(key)}"${d}>${armed ? "Sûr ? Retouche" : label}</button>`;
 }
 
-/* ---------- accueil et connexion ---------- */
+/* ---------- accueil : les sessions ---------- */
 function vueAccueil() {
-  const js = S.sess ? joueurs() : [];
-  return `${demoBandeau()}<h1>${esc(R.titre)}</h1>
-  ${S.active && S.sess ? `<p class="mute">Session : <b>${esc(S.sess.info?.nom || "")}</b> — touche ton prénom.</p>` : `<div class="card">Aucune session en cours. Le MJ doit en créer une.</div>`}
-  ${js.map(j => `<button class="big" data-a="choisirJoueur" data-pid="${j.id}">${esc(j.nom)}</button>`).join("")}
-  <button class="big" data-a="choisirMJ" style="margin-top:26px">🎲 MJ</button>`;
+  const ses = ents(S.index).sort((a, b) => (b[1].cree || 0) - (a[1].cree || 0));
+  const mois = lireMois();
+  return `${demoBandeau()}<h1>${esc(R0.nomAppli)}</h1>
+  <p class="mute">Choisis ta session.</p>
+  ${ses.map(([k, s]) => { const m = mois[k];
+    return `<button class="big" data-a="ouvrir" data-k="${k}">${esc(s.nom)}${m ? ` <span class="pill ok">${m.role === "mj" ? "toi : MJ" : "déjà connecté"}</span>` : ""}</button>`; }).join("") || `<div class="card mute">Aucune session pour l'instant.</div>`}
+  <button class="big acc" data-a="nouvelle" style="margin-top:22px">＋ Créer une session</button>`;
+}
+
+function vueNouvelleSession() {
+  const ses = ents(S.index).sort((a, b) => (b[1].cree || 0) - (a[1].cree || 0));
+  return `<button class="sm" data-a="accueil">← Retour</button><h1>Nouvelle session</h1>
+  <div class="card">
+    <label for="nsNom">Nom de la session</label><input id="nsNom" maxlength="50" placeholder="ex. Donjon du samedi">
+    <label for="nsJ">Joueurs (un prénom par ligne, 1 à 8)</label><textarea id="nsJ">${esc(R0.prenomsParDefaut.join("\n"))}</textarea>
+    <label for="nsModele">Règles de départ</label>
+    <select id="nsModele">
+      <option value="zombie">Modèle « ${esc(R0.sessionDOffice)} » (nos règles)</option>
+      ${ses.map(([k, s]) => `<option value="copie:${k}">Copie des règles de « ${esc(s.nom)} »</option>`).join("")}
+      <option value="vierge">Vierge : attributs, compétences et métiers à créer</option>
+    </select>
+    <p class="mute mini">Tout se modifie ensuite dans la vue MJ, onglet « Règles ». Le premier à se connecter comme MJ choisit le code MJ de la session.</p>
+    <button class="big acc" data-a="creerSession">Créer la session</button>
+  </div>`;
+}
+
+function vueSession() {
+  const mois = lireMois()[S.sid];
+  return `${demoBandeau()}<button class="sm" data-a="accueil">← Toutes les sessions</button>
+  <h1>${esc(S.sess.info?.nom || "")}</h1><p class="mute">Touche ton prénom, ou MJ.</p>
+  ${joueurs().map(j => `<button class="big" data-a="choisirJoueur" data-pid="${j.id}">${esc(j.nom)}</button>`).join("") || `<div class="card mute">Pas encore de joueurs : le MJ les ajoute dans l'onglet Session.</div>`}
+  <button class="big" data-a="choisirMJ" style="margin-top:22px">🎲 MJ${S.sess.mjHash ? "" : " (pas encore de MJ)"}</button>`;
 }
 
 function vueLogin() {
   const L = S.ui.login, mj = L.role === "mj";
-  const existe = mj ? !!S.mjHash : !!perso(L.pid).codeHash;
+  const existe = mj ? !!S.sess.mjHash : !!perso(L.pid).codeHash;
   return `<button class="sm" data-a="retour">← Retour</button>
-  <h1>${mj ? "MJ" : esc(prenom(L.pid))}</h1>
+  <h1>${mj ? "MJ" : esc(prenom(L.pid))}</h1><p class="mute">${esc(S.sess.info?.nom || "")}</p>
   <div class="card">
-    ${existe ? `<label for="code1">Ton code à 4 chiffres</label>` : `<p>Première connexion : choisis un code à 4 chiffres et retiens-le. Il évite qu'on ouvre ta fiche par erreur.</p><label for="code1">Ton code</label>`}
+    ${existe ? `<label for="code1">Ton code à 4 chiffres</label>` : `<p>Première connexion${mj ? " comme MJ de cette session" : ""} : choisis un code à 4 chiffres et retiens-le. Il ne sert que pour cette session.</p><label for="code1">Ton code</label>`}
     <input id="code1" class="code" type="text" inputmode="numeric" maxlength="4" autocomplete="off" data-enter="valCode">
     ${existe ? "" : `<label for="code2">Retape-le</label><input id="code2" class="code" type="text" inputmode="numeric" maxlength="4" autocomplete="off" data-enter="valCode">`}
     ${L.err ? `<p class="c-rate">${esc(L.err)}</p>` : ""}
@@ -469,30 +530,46 @@ function bandeauCompteur(mj) {
 
 function vueJoueur() {
   const pid = moiPid(), p = perso(pid);
-  if (!S.sess) return `<p class="mute">Chargement de la session…</p>`;
   let body;
-  if (!p.metier) body = `${demoBandeau()}<h1>Salut ${esc(prenom(pid))} !</h1><div class="card"><p>Le MJ n'a pas encore tiré les métiers au sort.</p><p>Reviens un peu plus tard : ton métier s'affichera ici, et tu pourras créer ton personnage.</p></div><button class="big" data-a="deco">Changer de joueur</button>`;
+  if (!p.metier) body = vueChoixMetier(pid);
   else if (!p.termine) body = vueCreation(pid, p);
   else body = vueJeu(pid, p);
   return bandeauCompteur(false) + body + overlayChoix(pid);
 }
 
+function vueChoixMetier(pid) {
+  const pris = S.sess?.metiers || {};
+  const libres = R.metiers.filter(m => !pris[m.id] || pris[m.id] === pid);
+  return `${demoBandeau()}<p class="mute">${esc(S.sess.info?.nom || "")} · création du personnage</p><h1>Choisis ton métier</h1>
+  <p class="mute">Premier arrivé, premier servi : un métier choisi par un autre joueur n'est plus disponible. Ton choix est définitif.</p>
+  ${!R.metiers.length ? `<div class="card">Le MJ n'a pas encore créé de métiers pour cette session. Reviens plus tard.</div>`
+    : !libres.length ? `<div class="card">Tous les métiers sont déjà pris. Préviens le MJ.</div>` : ""}
+  ${R.metiers.map(m => { const prisPar = pris[m.id] && pris[m.id] !== pid;
+    return `<div class="card ${prisPar ? "mort" : ""}"><div class="row between"><h2 style="margin:0">${esc(m.nom)}</h2>${prisPar ? `<span class="pill ko">Déjà pris</span>` : ""}</div>
+      <p>${esc(m.presentation)}</p>
+      ${m.signature.nom ? `<h3>Signature — ${esc(m.signature.nom)}</h3><p>${esc(m.signature.effet)}</p>` : ""}
+      ${m.objets.length ? `<h3>Objets de départ</h3>${m.objets.map(o => `<div class="it"><span class="n">${objTxt(o)}</span></div>`).join("")}` : ""}
+      ${prisPar ? "" : btnSure("Choisir ce métier", "prendreMetier", { id: m.id }, "met" + m.id, "big acc")}</div>`; }).join("")}
+  <button class="big" data-a="deco">Changer de joueur</button>`;
+}
+
 function vueCreation(pid, p) {
-  const m = metierById(p.metier); const e = p.etape || 0;
+  const m = metierById(p.metier) || { nom: "?", presentation: "", signature: { nom: "", effet: "" }, objets: [], piste: "", secret: "" };
+  const e = p.etape || 0;
   const tete = `${demoBandeau()}<p class="mute">Création du personnage · étape ${e + 1} sur 6</p>`;
   const retour = n => `<button class="big" data-a="etape" data-n="${n}">← Retour</button>`;
   if (e === 0) return `${tete}<p class="mute">Ton métier</p><h1>${esc(m.nom)}</h1>
     <div class="card"><p>${esc(m.presentation)}</p>
-    <h3>Signature — ${esc(m.signature.nom)}</h3><p>${esc(m.signature.effet)}</p><p class="mute">${esc(R.signatureRegle)}</p>
-    <h3>Objets de départ</h3>${m.objets.map(o => `<div class="it"><span class="n">${objTxt(o)}</span></div>`).join("")}
-    <p class="mute mini">Ton inventaire a ${R.inventaire.base} places : ces objets les remplissent. Un sac trouvé en route en ajoute ${R.inventaire.bonusSac}.</p></div>
+    ${m.signature.nom ? `<h3>Signature — ${esc(m.signature.nom)}</h3><p>${esc(m.signature.effet)}</p><p class="mute">${esc(R.signatureRegle)}</p>` : ""}
+    <h3>Objets de départ</h3>${m.objets.map(o => `<div class="it"><span class="n">${objTxt(o)}</span></div>`).join("") || `<p class="mute">Aucun.</p>`}
+    <p class="mute mini">Ton inventaire a ${R.inventaire.base} place${R.inventaire.base > 1 ? "s" : ""}${R.inventaire.bonusSac ? `. Un sac trouvé en route en ajoute ${R.inventaire.bonusSac}` : ""}.</p></div>
     <button class="big acc" data-a="etape" data-n="1">C'est parti</button>`;
-  if (e === 1) return `${tete}<h1>Ton secret</h1><div class="card secret">${esc(m.secret)}</div>
+  if (e === 1) return `${tete}<h1>Ton secret</h1><div class="card secret">${esc(m.secret || "Pas de secret pour ce métier.")}</div>
     <p class="mute">Personne d'autre que toi ne voit ce texte. À toi de décider si tu en parles, à qui, et quand.</p>
     <button class="big acc" data-a="etape" data-n="2">Continuer</button>${retour(0)}`;
   if (e === 2) return `${tete}<h1>Qui es-tu ?</h1>
     <label for="nomPerso">Nom du personnage</label><input id="nomPerso" maxlength="40" value="${esc(p.nom || "")}">
-    <div class="card"><h3>Piste de départ</h3><p>${esc(m.piste)}</p><button class="sm" data-a="piste">Partir de cette piste</button></div>
+    ${m.piste ? `<div class="card"><h3>Piste de départ</h3><p>${esc(m.piste)}</p><button class="sm" data-a="piste">Partir de cette piste</button></div>` : ""}
     <label for="hist">Ton histoire (quelques lignes suffisent)</label><textarea id="hist" data-c="saveHist">${esc(p.histoire || "")}</textarea>
     <button class="big acc" data-a="saveNom">Continuer</button>${retour(1)}`;
   if (e === 3) {
@@ -505,27 +582,27 @@ function vueCreation(pid, p) {
       return `<div class="attr"><div class="grow"><b>${esc(a.nom)}</b><div class="mute mini">${esc(a.desc)}</div></div>
       <button class="sm" data-a="attr" data-id="${a.id}" data-d="-1" ${v <= 0 ? "disabled" : ""}>−</button><span class="v">${v}</span>
       <button class="sm" data-a="attr" data-id="${a.id}" data-d="1" ${v >= R.maxAttribut || rest <= 0 ? "disabled" : ""}>+</button></div>`; }).join("")}`).join("")}
-    <button class="big acc" data-a="etape" data-n="4" ${rest !== 0 ? "disabled" : ""}>Continuer</button>${retour(2)}`;
+    <button class="big acc" data-a="etape" data-n="4" ${rest > 0 && ATTRS.length ? "disabled" : ""}>Continuer</button>${retour(2)}`;
   }
   if (e === 4) {
     const prises = S.sess?.comp || {};
-    const sel = S.ui.compSel, nb = R.competencesParJoueur;
+    const sel = S.ui.compSel, nb = Math.min(R.competencesParJoueur, R.competences.length);
+    if (!nb) return `${tete}<h1>Compétences</h1><div class="card">Pas de compétences dans cette session.</div><button class="big acc" data-a="compOk">Continuer</button>${retour(3)}`;
     return `${tete}<h1>Compétences</h1>
-    <p class="mute">Choisis-en ${nb}. Chaque compétence n'existe qu'une fois dans le groupe : celles déjà prises sont grisées. Avec la compétence, l'action se joue au seuil normal ; sans elle, c'est 18, voire impossible.</p>
+    <p class="mute">Choisis-en ${nb}. Chaque compétence n'existe qu'une fois dans le groupe : celles déjà prises sont grisées.</p>
     <div class="banner">${sel.length} / ${nb} choisie${sel.length > 1 ? "s" : ""}</div>
     ${R.competences.map(c => { const pris = prises[c.id] && prises[c.id] !== pid; const on = sel.includes(c.id);
       return `<div class="comp ${pris ? "pris" : ""} ${on ? "sel" : ""}" ${pris ? "" : `data-a="comp" data-id="${c.id}"`}><b>${on ? "✔ " : ""}${esc(c.nom)}</b>${pris ? ` <span class="mute">— déjà prise</span>` : ""}<div class="mute mini">${esc(c.desc)}</div></div>`; }).join("")}
-    <button class="big acc" data-a="compOk" ${sel.length !== nb ? "disabled" : ""}>Valider mes ${nb} compétences</button>
+    <button class="big acc" data-a="compOk" ${sel.length !== nb ? "disabled" : ""}>Valider mes compétences</button>
     <p class="mute mini">Attention : une fois validées, elles sont à toi pour de bon.</p>${retour(3)}`;
   }
-  // étape 5 : Chance
   const anim = S.ui.chanceAnim;
   return `${tete}<h1>Ta Chance</h1>
-    <div class="card"><p>Tu lances un d5 une seule fois. Le résultat, c'est ton nombre de relances pour toute la soirée : quand un d20 te déçoit, tu peux le relancer et garder le meilleur.</p></div>
+    <div class="card"><p>Tu lances un d${DES.combien} une seule fois. Le résultat, c'est ton nombre de relances pour toute la soirée : quand un d${DES.action} te déçoit, tu peux le relancer et garder le meilleur.</p></div>
     ${p.chance != null ? `<div class="res reussi"><div class="n">${p.chance}</div><div class="l">${plur(p.chance, "relance")} pour la soirée</div></div>
       <button class="big acc" data-a="fin">Voir ma fiche</button>`
     : anim != null ? `<div class="res neutre"><div class="n">${anim}</div><div class="l">…</div></div>`
-    : `<button class="big acc" data-a="chance">🍀 Lancer le d5</button>`}`;
+    : `<button class="big acc" data-a="chance">🍀 Lancer le d${DES.combien}</button>`}`;
 }
 
 function vueJeu(pid, p) {
@@ -546,13 +623,13 @@ function carteResultat(L) {
   if (!L) return "";
   const tot = L.brut + L.bonus;
   return `<div class="res ${L.res}"><div class="n">${tot}</div><div class="l">${LAB[L.res]}</div>
-    <div class="mute">d20 : ${L.brut}${L.relance ? ` (relance : ${L.b1} et ${L.b2})` : ""}${L.attrNom ? ` + ${esc(L.attrNom)} ${L.bonus}` : ""} · seuil ${L.seuil}</div></div>`;
+    <div class="mute">d${DES.action} : ${L.brut}${L.relance ? ` (relance : ${L.b1} et ${L.b2})` : ""}${L.attrNom ? ` + ${esc(L.attrNom)} ${L.bonus}` : ""} · seuil ${L.seuil}</div></div>`;
 }
 
 function ongletDes(pid, p) {
   const ch = p.chance || 0;
   const s = R.seuils.find(x => x.v === S.ui.seuil);
-  return `<div class="card"><h3>d20 — est-ce que ça marche ?</h3>
+  return `<div class="card"><h3>d${DES.action} — est-ce que ça marche ?</h3>
     <label for="attrSel">Attribut demandé par le MJ</label>
     <select id="attrSel" data-c="attrSel"><option value="">Aucun (+0)</option>
       ${R.attributs.map(f => `<optgroup label="${esc(f.famille)}">${f.liste.map(a => `<option value="${a.id}" ${S.ui.attr === a.id ? "selected" : ""}>${esc(a.nom)} (+${p.attr?.[a.id] || 0})</option>`).join("")}</optgroup>`).join("")}
@@ -560,12 +637,12 @@ function ongletDes(pid, p) {
     <label>Seuil annoncé par le MJ</label>
     <div class="row">${R.seuils.map(x => `<button class="${S.ui.seuil === x.v ? "on" : ""}" data-a="seuil" data-v="${x.v}" style="flex:1">${x.v}</button>`).join("")}</div>
     <p class="mute mini">${esc(s?.nom || "")}</p>
-    <button class="big acc" data-a="d20" ${S.ui.rolling ? "disabled" : ""}>${S.ui.rolling ? "…" : "🎲 Lancer le d20"}</button>
+    <button class="big acc" data-a="d20" ${S.ui.rolling ? "disabled" : ""}>${S.ui.rolling ? "…" : `🎲 Lancer le d${DES.action}`}</button>
     ${carteResultat(S.ui.last)}
     ${S.ui.last ? `<button class="big" data-a="relance" ${ch > 0 && !S.ui.rolling ? "" : "disabled"}>🍀 Relancer (Chance : ${ch} restante${ch > 1 ? "s" : ""})</button>` : ""}
   </div>
-  <div class="card"><h3>d5 — combien ?</h3>
-    <button class="big" data-a="d5" ${S.ui.d5roll ? "disabled" : ""}>🎲 Lancer le d5</button>
+  <div class="card"><h3>d${DES.combien} — combien ?</h3>
+    <button class="big" data-a="d5" ${S.ui.d5roll ? "disabled" : ""}>🎲 Lancer le d${DES.combien}</button>
     ${S.ui.d5 != null ? `<div class="big-d5">${S.ui.d5}</div>` : ""}
   </div>
   <div class="card"><h3>Fil des jets</h3>${fil()}</div>`;
@@ -578,14 +655,14 @@ function fil() {
     const h = `<span class="mute">${heure(j.t)}</span> <b>${esc(j.qui)}</b> · `;
     if (j.seuil == null) return `<div>${h}d${j.de} → <b>${j.brut}</b></div>`;
     const tot = j.brut + (j.bonus || 0);
-    return `<div>${h}${j.relance ? `🍀 relance (${j.b1} et ${j.b2} → garde ${j.brut})` : `d20 ${j.brut}`}${j.attr ? ` + ${esc(j.attr)} ${j.bonus || 0}` : ""} = <b>${tot}</b> / seuil ${j.seuil} → <b class="c-${j.res}">${LAB[j.res]}</b></div>`;
+    return `<div>${h}${j.relance ? `🍀 relance (${j.b1} et ${j.b2} → garde ${j.brut})` : `d${j.de} ${j.brut}`}${j.attr ? ` + ${esc(j.attr)} ${j.bonus || 0}` : ""} = <b>${tot}</b> / seuil ${j.seuil} → <b class="c-${j.res}">${LAB[j.res]}</b></div>`;
   }).join("")}</div>`;
 }
 
 function ongletFiche(pid, p) {
   const m = metierById(p.metier);
   const vie = vieDe(p), en = enDe(p), ch = p.chance || 0;
-  const etat = estMort(p) ? `<div class="banner ko">💀 Ton personnage est mort. Tu restes à la table : tu joues les zombies et les PNJ avec le MJ.</div>`
+  const etat = estMort(p) ? `<div class="banner ko">💀 Ton personnage est mort. Tu restes à la table : tu joues les adversaires et les PNJ avec le MJ.</div>`
     : aTerre(p) ? `<div class="banner ko">À terre ! Sans soins avant la fin de la scène, ou au prochain coup, c'est fini.</div>` : "";
   const statutVu = S.ui.peek.statut;
   return `<div class="${estMort(p) ? "mort" : ""}">
@@ -596,9 +673,9 @@ function ongletFiche(pid, p) {
     <div class="stat"><b>Chance</b><span>🍀 ${ch} relance${ch > 1 ? "s" : ""} sur ${p.chanceMax ?? 0}</span></div>
     <div class="stat"><b>Statut</b><button class="sm" data-a="peekT" data-k="statut">${statutVu ? (p.infecte ? "🧟 Infecté" : "Rien à signaler") : "Toucher pour voir"}</button></div>
   </div>
-  <div class="card"><h3>Signature — ${esc(m?.signature.nom)}</h3><p>${esc(m?.signature.effet)}</p><p class="mute mini">${esc(R.signatureRegle)}</p></div>
-  <div class="card"><h3>Mon secret</h3>${S.ui.peek.secret ? `<div class="secret">${esc(m?.secret)}</div><button class="sm" data-a="peek" data-k="secret">Cacher</button>` : `<button class="sm" data-a="peek" data-k="secret">Afficher</button>`}</div>
-  <div class="card"><h3>Attributs</h3>${R.attributs.map(f => `<div class="mute mini" style="margin-top:6px">${esc(f.famille)}</div>${f.liste.map(a => `<div class="row between"><span>${esc(a.nom)}</span><b>+${p.attr?.[a.id] || 0}</b></div>`).join("")}`).join("")}</div>
+  ${m?.signature.nom ? `<div class="card"><h3>Signature — ${esc(m.signature.nom)}</h3><p>${esc(m.signature.effet)}</p><p class="mute mini">${esc(R.signatureRegle)}</p></div>` : ""}
+  <div class="card"><h3>Mon secret</h3>${S.ui.peek.secret ? `<div class="secret">${esc(m?.secret || "—")}</div><button class="sm" data-a="peek" data-k="secret">Cacher</button>` : `<button class="sm" data-a="peek" data-k="secret">Afficher</button>`}</div>
+  <div class="card"><h3>Attributs</h3>${R.attributs.map(f => `<div class="mute mini" style="margin-top:6px">${esc(f.famille)}</div>${f.liste.map(a => `<div class="row between"><span>${esc(a.nom)}</span><b>+${p.attr?.[a.id] || 0}</b></div>`).join("")}`).join("") || `<p class="mute">—</p>`}</div>
   <div class="card"><h3>Compétences</h3>${compsDe(p).map(id => { const c = compById(id); return c ? `<p><b>${esc(c.nom)}</b><br><span class="mute">${esc(c.desc)}</span></p>` : ""; }).join("") || `<p class="mute">Aucune</p>`}</div>
   ${p.histoire ? `<div class="card"><h3>Histoire</h3><div style="white-space:pre-wrap">${esc(p.histoire)}</div></div>` : ""}
   </div>
@@ -612,13 +689,13 @@ function ongletSac(pid, p) {
   ${n > cap ? `<div class="banner ko">Trop chargé : ${n} objets pour ${cap} places. Lâche ou donne un objet.</div>` : ""}
   <div class="card">${ents(p.inv).map(([k, o]) => ligneObjet(pid, k, o, false)).join("") || `<p class="mute">Ton sac est vide.</p>`}</div>
   <div class="card"><h3>Ajouter un objet trouvé</h3>
-    ${plein ? `<p class="mute">Plus de place : lâche d'abord un objet${p.sac ? "" : ", ou trouve un sac"}.</p>` : ""}
+    ${plein ? `<p class="mute">Plus de place : lâche d'abord un objet${p.sac || !R.inventaire.bonusSac ? "" : ", ou trouve un sac"}.</p>` : ""}
     <label for="invN">Objet</label><input id="invN" maxlength="40" ${plein ? "disabled" : ""}>
     <div class="row"><div class="grow"><label for="invP">Précision (facultatif)</label><input id="invP" maxlength="40" ${plein ? "disabled" : ""}></div>
     <div style="width:110px"><label for="invQ">Quantité</label><input id="invQ" type="number" min="0" inputmode="numeric" ${plein ? "disabled" : ""}></div></div>
     <button class="big" data-a="invAdd" data-pid="${pid}" ${plein ? "disabled" : ""}>Ajouter</button>
   </div>
-  ${p.sac ? btnSure("Lâcher mon sac", "sac", { pid, v: "0" }, "sac" + pid, "big") : `<button class="big" data-a="sac" data-pid="${pid}" data-v="1">🎒 J'ai trouvé un sac</button>`}`;
+  ${R.inventaire.bonusSac ? (p.sac ? btnSure("Lâcher mon sac", "sac", { pid, v: "0" }, "sac" + pid, "big") : `<button class="big" data-a="sac" data-pid="${pid}" data-v="1">🎒 J'ai trouvé un sac</button>`) : ""}`;
 }
 
 function ligneObjet(pid, k, o, mj) {
@@ -629,7 +706,7 @@ function ligneObjet(pid, k, o, mj) {
     ${btnSure(mj ? "Retirer" : "Lâcher", "invDel", { pid, k }, "del" + k)}</div>`;
 }
 
-function fil_messages(pid, vueMJ) {
+function filMessages(pid, vueMJ) {
   const ms = ents(S.sess?.msg?.[pid]).map(([k, v]) => ({ k, ...v })).sort((a, b) => a.t - b.t);
   if (!ms.length) return `<p class="mute">Aucun message.</p>`;
   return ms.map(m => {
@@ -641,7 +718,7 @@ function fil_messages(pid, vueMJ) {
 
 function ongletMsg(pid) {
   return `<h1>Messages secrets</h1><p class="mute">Entre toi et le MJ uniquement.</p>
-  <div class="card">${fil_messages(pid, false)}</div>
+  <div class="card">${filMessages(pid, false)}</div>
   <label for="msgIn">Écrire au MJ</label><textarea id="msgIn" style="min-height:80px"></textarea>
   <button class="big acc" data-a="msgSend">Envoyer en secret</button>`;
 }
@@ -682,22 +759,24 @@ function listeChoix(a, rep, mj) {
 function vueMJ() {
   const unread = joueurs().reduce((s, j) => s + ents(S.sess?.msg?.[j.id]).filter(([, m]) => m.de === "j" && !m.lu).length, 0);
   const actif = !!S.sess?.choix?.actif;
-  let t = S.ui.mt; if (!S.sess) t = "session";
-  const tabs = [["table", "Table"], ["des", "Dés"], ["msg", "Messages" + (unread ? `<span class="dot"></span>` : "")], ["choix", "Choix secrets" + (actif ? `<span class="dot"></span>` : "")], ["session", "Session"]];
-  let h = `${demoBandeau()}<div class="row between"><h1>🎲 MJ${S.sess ? " — " + esc(S.sess.info?.nom || "") : ""}</h1><button class="sm" data-a="deco">Quitter la vue MJ</button></div>
+  const t = S.ui.mt;
+  const tabs = [["table", "Table"], ["des", "Dés"], ["msg", "Messages" + (unread ? `<span class="dot"></span>` : "")], ["choix", "Choix secrets" + (actif ? `<span class="dot"></span>` : "")], ["regles", "Règles" + (S.ui.rd ? `<span class="dot"></span>` : "")], ["session", "Session"]];
+  let h = `${demoBandeau()}<div class="row between"><h1>🎲 MJ — ${esc(S.sess.info?.nom || "")}</h1><button class="sm" data-a="deco">Quitter la vue MJ</button></div>
   <div class="tabs">${tabs.map(([k, l]) => `<button class="sm ${t === k ? "on" : ""}" data-a="mjTab" data-t="${k}">${l}</button>`).join("")}</div>
   ${bandeauCompteur(true)}`;
   if (t === "table") h += mjTable();
   else if (t === "des") h += mjDes();
   else if (t === "msg") h += mjMsg();
   else if (t === "choix") h += mjChoix();
+  else if (t === "regles") h += mjRegles();
   else h += mjSession();
   return h;
 }
 
 function mjTable() {
   const js = joueurs();
-  if (!js.some(j => perso(j.id).metier)) return `<div class="card"><p>Les métiers n'ont pas encore été tirés au sort.</p><p class="mute">Joueurs : ${js.map(j => esc(j.nom)).join(", ")}</p><button class="big acc" data-a="tirage">🎲 Tirer les métiers au sort</button></div>`;
+  if (!js.length) return `<div class="card">Pas encore de joueurs : ajoute-les dans l'onglet <b>Session</b>.</div>`;
+  if (!js.some(j => perso(j.id).metier)) return `<div class="card"><p>Aucun joueur n'a encore choisi son métier.</p><p class="mute">Envoie-leur le lien de l'appli : chacun ouvre cette session, touche son prénom, choisit son code puis son métier.</p>${js.map(j => `<div class="list-player">${esc(j.nom)} <span class="mute">· ${perso(j.id).codeHash ? "connecté au moins une fois" : "pas encore connecté"}</span></div>`).join("")}</div>`;
   return `<div class="grid g2">${js.map(j => carteMJ(j)).join("")}</div>`;
 }
 
@@ -729,14 +808,14 @@ function carteMJ(j) {
     </div>
     ${pk["sec-" + pid] ? `<div class="secret" style="margin-top:8px">${esc(m?.secret || "—")}</div>` : ""}
     ${pk["his-" + pid] ? `<div class="secret" style="margin-top:8px">${esc(p.histoire || "Pas encore d'histoire.")}</div>` : ""}
-    <h3>Attributs</h3><div class="agrid">${ATTRS.map(a => `<span>${esc(a.nom)} <b>+${p.attr?.[a.id] || 0}</b></span>`).join("")}</div>
+    <h3>Attributs</h3><div class="agrid">${ATTRS.map(a => `<span>${esc(a.nom)} <b>+${p.attr?.[a.id] || 0}</b></span>`).join("") || `<span class="mute">—</span>`}</div>
     <h3>Compétences</h3><div>${compsDe(p).map(id => `<span class="pill">${esc(compById(id)?.nom || id)}</span>`).join("") || `<span class="mute">—</span>`}</div>
     <h3>Inventaire ${n}/${cap} ${p.sac ? "· 🎒 sac" : "· pas de sac"}</h3>
     ${ents(p.inv).map(([k, o]) => ligneObjet(pid, k, o, true)).join("") || `<p class="mute">Vide.</p>`}
     <div class="row" style="margin-top:8px">
-      <select id="rap-${pid}" class="inl" style="max-width:200px">${R.objetsRapides.map((o, i) => `<option value="${i}">${esc(o.n)}</option>`).join("")}</select>
-      <button class="sm" data-a="mjAddRap" data-pid="${pid}">Ajouter</button>
-      <button class="sm" data-a="sac" data-pid="${pid}" data-v="${p.sac ? "0" : "1"}">${p.sac ? "Retirer le sac" : "Donner un sac"}</button>
+      ${R.objetsRapides.length ? `<select id="rap-${pid}" class="inl" style="max-width:200px">${R.objetsRapides.map((o, i) => `<option value="${i}">${esc(o.n)}</option>`).join("")}</select>
+      <button class="sm" data-a="mjAddRap" data-pid="${pid}">Ajouter</button>` : ""}
+      ${R.inventaire.bonusSac ? `<button class="sm" data-a="sac" data-pid="${pid}" data-v="${p.sac ? "0" : "1"}">${p.sac ? "Retirer le sac" : "Donner un sac"}</button>` : ""}
     </div>
     <div class="row" style="margin-top:6px"><input id="lib-${pid}" class="grow" placeholder="Autre objet" maxlength="40"><input id="libp-${pid}" class="grow" placeholder="Précision" maxlength="40"><button class="sm" data-a="mjAddLib" data-pid="${pid}">Ajouter</button></div>
   </div>`;
@@ -744,14 +823,14 @@ function carteMJ(j) {
 
 function mjDes() {
   const caches = vals(S.sess?.caches).sort((a, b) => b.t - a.t).slice(0, 12);
-  const L = S.ui.mjLast;
+  const L = S.ui.mjLast; const A20 = DES.action, A5 = DES.combien;
   return `<div class="grid g2"><div>
     <div class="card"><h3>Jet public</h3><p class="mute">Tout le monde le voit dans le fil.</p>
-      <div class="row"><button class="grow" data-a="mjDe" data-f="20">🎲 d20</button><button class="grow" data-a="mjDe" data-f="5">🎲 d5</button></div>
+      <div class="row"><button class="grow" data-a="mjDe" data-f="${A20}">🎲 d${A20}</button><button class="grow" data-a="mjDe" data-f="${A5}">🎲 d${A5}</button></div>
       ${L && !L.cache ? `<div class="big-d5">${L.v}</div><p class="mute" style="text-align:center">d${L.f} public</p>` : ""}</div>
     <div class="card"><h3>Jet caché</h3><p class="mute">Seul toi le vois : morsure, vol, surprises.</p>
       <label for="cacheNote">Pour quoi ? (facultatif)</label><input id="cacheNote" placeholder="ex. morsure de Loïc" maxlength="60">
-      <div class="row" style="margin-top:8px"><button class="grow" data-a="mjDe" data-f="20" data-cache="1">🤫 d20 caché</button><button class="grow" data-a="mjDe" data-f="5" data-cache="1">🤫 d5 caché</button></div>
+      <div class="row" style="margin-top:8px"><button class="grow" data-a="mjDe" data-f="${A20}" data-cache="1">🤫 d${A20} caché</button><button class="grow" data-a="mjDe" data-f="${A5}" data-cache="1">🤫 d${A5} caché</button></div>
       ${L && L.cache ? `<div class="big-d5">${L.v}</div><p class="mute" style="text-align:center">d${L.f} caché${L.note ? " · " + esc(L.note) : ""}</p>` : ""}
       ${caches.length ? `<h3>Derniers jets cachés</h3><div class="feed">${caches.map(c => `<div><span class="mute">${heure(c.t)}</span> d${c.f} → <b>${c.v}</b>${c.note ? " · " + esc(c.note) : ""}</div>`).join("")}</div>` : ""}</div>
   </div><div><div class="card"><h3>Fil des jets</h3>${fil()}</div></div></div>`;
@@ -761,7 +840,7 @@ function mjMsg() {
   const js = joueurs(); const sel = S.ui.msgPid;
   return `<div class="cols"><div>${js.map(j => { const u = ents(S.sess?.msg?.[j.id]).filter(([, m]) => m.de === "j" && !m.lu).length;
       return `<button class="big ${sel === j.id ? "on" : ""}" data-a="mjEcrire" data-pid="${j.id}">${esc(nomAff(j.id))}${u ? ` <span class="pill warn">${u} nouveau${u > 1 ? "x" : ""}</span>` : ""}</button>`; }).join("")}</div>
-    <div>${sel ? `<div class="card"><h3>Avec ${esc(nomAff(sel))}</h3>${fil_messages(sel, true)}</div>
+    <div>${sel ? `<div class="card"><h3>Avec ${esc(nomAff(sel))}</h3>${filMessages(sel, true)}</div>
       <label for="mjMsgIn">Message secret pour ${esc(prenom(sel))}</label><textarea id="mjMsgIn" style="min-height:80px"></textarea>
       <button class="big acc" data-a="mjMsgSend">Envoyer en secret</button>` : `<div class="card mute">Choisis un joueur.</div>`}</div></div>`;
 }
@@ -808,36 +887,87 @@ function mjChoix() {
   return h;
 }
 
+/* ---------- éditeur de règles (MJ) ---------- */
+const champ = (path, val, ph = "", cls = "grow") => `<input class="${cls}" data-c="rset" data-path="${path}" value="${esc(val)}" placeholder="${esc(ph)}">`;
+const champN = (path, val, label) => `<div style="width:150px"><label>${label}</label><input type="number" inputmode="numeric" data-c="rset" data-num="1" data-path="${path}" value="${esc(val)}"></div>`;
+const zone = (path, val, ph = "") => `<textarea style="min-height:70px" data-c="rset" data-path="${path}" placeholder="${esc(ph)}">${esc(val)}</textarea>`;
+const x = (a, data) => `<button class="sm danger" data-a="${a}"${Object.entries(data).map(([k, v]) => ` data-${k}="${v}"`).join("")}>✕</button>`;
+
+function mjRegles() {
+  const d = S.ui.rd || R;
+  const modif = !!S.ui.rd;
+  const crees = joueurs().some(j => perso(j.id).metier);
+  const ouvert = k => S.ui.rOpen[k] ? "open" : "";
+  return `<div class="card"><p>Les règles de <b>cette session</b> seulement. ${modif ? `<b class="c-peu">Modifications non enregistrées.</b>` : ""}</p>
+    ${crees ? `<p class="mute mini">Des joueurs ont déjà commencé leur personnage : retirer un attribut, une compétence ou un métier peut fausser leurs fiches.</p>` : ""}
+    <div class="row"><button class="acc" data-a="rSave" ${modif ? "" : "disabled"}>Enregistrer les règles</button>${modif ? `<button data-a="rCancel">Annuler les modifications</button>` : ""}</div></div>
+
+  <details class="card" data-k="gen" ${ouvert("gen")}><summary><b>Valeurs générales</b></summary>
+    <div class="row">${champN("vie.depart", d.vie.depart, "Vie au départ")}${champN("vie.max", d.vie.max, "Vie max")}${champN("energie.depart", d.energie.depart, "Énergie au départ")}${champN("energie.max", d.energie.max, "Énergie max")}</div>
+    <div class="row">${champN("pointsAttributs", d.pointsAttributs, "Points d'attributs")}${champN("maxAttribut", d.maxAttribut, "Max par attribut")}${champN("competencesParJoueur", d.competencesParJoueur, "Compétences / joueur")}</div>
+    <div class="row">${champN("inventaire.base", d.inventaire.base, "Places d'inventaire")}${champN("inventaire.bonusSac", d.inventaire.bonusSac, "Places en plus (sac)")}${champN("rateDePeu", d.rateDePeu, "Écart « raté de peu »")}</div>
+    <label>Règle des signatures de métier</label>${zone("signatureRegle", d.signatureRegle)}
+    <h3>Seuils du d${DES.action}</h3>
+    ${d.seuils.map((s, i) => `<div class="row" style="margin:4px 0"><input type="number" style="width:90px" data-c="rset" data-num="1" data-path="seuils.${i}.v" value="${s.v}">${champ(`seuils.${i}.nom`, s.nom, "Nom (ex. Normal)")}${x("rDel", { path: "seuils", i })}</div>`).join("")}
+    <button class="sm" data-a="rAdd" data-path="seuils">＋ Seuil</button>
+  </details>
+
+  <details class="card" data-k="att" ${ouvert("att")}><summary><b>Attributs</b> <span class="mute">(${d.attributs.reduce((n, f) => n + f.liste.length, 0)})</span></summary>
+    ${d.attributs.map((f, i) => `<div class="card" style="background:var(--card2)"><div class="row">${champ(`attributs.${i}.famille`, f.famille, "Famille (ex. Mental)")}${x("rDel", { path: "attributs", i })}</div>
+      ${f.liste.map((a, j) => `<div class="row" style="margin:4px 0">${champ(`attributs.${i}.liste.${j}.nom`, a.nom, "Nom")}${champ(`attributs.${i}.liste.${j}.desc`, a.desc, "Description")}${x("rDel", { path: `attributs.${i}.liste`, i: j })}</div>`).join("")}
+      <button class="sm" data-a="rAdd" data-path="attributs.${i}.liste">＋ Attribut</button></div>`).join("")}
+    <button class="sm" data-a="rAdd" data-path="attributs">＋ Famille d'attributs</button>
+  </details>
+
+  <details class="card" data-k="comp" ${ouvert("comp")}><summary><b>Compétences</b> <span class="mute">(${d.competences.length})</span></summary>
+    ${d.competences.map((c, i) => `<div class="row" style="margin:4px 0">${champ(`competences.${i}.nom`, c.nom, "Nom")}${champ(`competences.${i}.desc`, c.desc, "Ce qu'elle permet")}${x("rDel", { path: "competences", i })}</div>`).join("")}
+    <button class="sm" data-a="rAdd" data-path="competences">＋ Compétence</button>
+  </details>
+
+  <details class="card" data-k="met" ${ouvert("met")}><summary><b>Métiers</b> <span class="mute">(${d.metiers.length})</span></summary>
+    ${d.metiers.map((m, i) => `<details class="card" style="background:var(--card2)" data-k="met${i}" ${ouvert("met" + i)}><summary><b>${esc(m.nom || "Nouveau métier")}</b></summary>
+      <label>Nom</label>${champ(`metiers.${i}.nom`, m.nom)}
+      <label>Présentation</label>${zone(`metiers.${i}.presentation`, m.presentation)}
+      <div class="row"><div class="grow"><label>Signature : nom</label>${champ(`metiers.${i}.signature.nom`, m.signature.nom)}</div></div>
+      <label>Signature : effet</label>${zone(`metiers.${i}.signature.effet`, m.signature.effet)}
+      <label>Objets de départ (nom · précision · quantité)</label>
+      ${m.objets.map((o, j) => `<div class="row" style="margin:4px 0">${champ(`metiers.${i}.objets.${j}.n`, o.n, "Objet")}${champ(`metiers.${i}.objets.${j}.p`, o.p || "", "Précision")}<input type="number" style="width:90px" data-c="rset" data-num="1" data-path="metiers.${i}.objets.${j}.q" value="${o.q ?? ""}" placeholder="Qté">${x("rDel", { path: `metiers.${i}.objets`, i: j })}</div>`).join("")}
+      <button class="sm" data-a="rAdd" data-path="metiers.${i}.objets">＋ Objet</button>
+      <label>Piste d'histoire</label>${zone(`metiers.${i}.piste`, m.piste)}
+      <label>Secret (vu par ce joueur seul)</label>${zone(`metiers.${i}.secret`, m.secret)}
+      <div style="margin-top:8px">${btnSure("Supprimer ce métier", "rDel", { path: "metiers", i }, "rdm" + i)}</div>
+    </details>`).join("")}
+    <button class="sm" data-a="rAdd" data-path="metiers">＋ Métier</button>
+  </details>
+
+  <details class="card" data-k="rap" ${ouvert("rap")}><summary><b>Objets rapides du MJ</b> <span class="mute">(${d.objetsRapides.length})</span></summary>
+    ${d.objetsRapides.map((o, i) => `<div class="row" style="margin:4px 0">${champ(`objetsRapides.${i}.n`, o.n, "Objet")}${champ(`objetsRapides.${i}.p`, o.p || "", "Précision")}<input type="number" style="width:90px" data-c="rset" data-num="1" data-path="objetsRapides.${i}.q" value="${o.q ?? ""}" placeholder="Qté">${x("rDel", { path: "objetsRapides", i })}</div>`).join("")}
+    <button class="sm" data-a="rAdd" data-path="objetsRapides">＋ Objet rapide</button>
+  </details>`;
+}
+
 function mjSession() {
-  let h = "";
-  if (S.sess) {
-    const js = joueurs(); const tire = js.some(j => perso(j.id).metier); const commence = js.some(j => perso(j.id).debut);
-    h += `<div class="card"><h3>Session active : ${esc(S.sess.info?.nom || "")}</h3>
+  const js = joueurs();
+  return `<div class="grid g2"><div>
+    <div class="card"><h3>Session</h3>
+      <label for="sesNom">Nom</label><div class="row"><input id="sesNom" class="grow" maxlength="50" value="${esc(S.sess.info?.nom || "")}"><button class="sm" data-a="sesRename">Renommer</button></div>
+      <p class="mute mini">Lien direct à envoyer aux joueurs : ${esc(location.href.split("#")[0])}#/s/${S.sid}</p>
+    </div>
+    <div class="card"><h3>Joueurs</h3>
       ${js.map(j => { const p = perso(j.id); const m = metierById(p.metier);
-        return `<div class="list-player row between"><div><b>${esc(j.nom)}</b> ${p.nom ? `<span class="mute">(${esc(p.nom)})</span>` : ""}<br>
-          <span class="mute mini">${m ? esc(m.nom) : "pas de métier"} · création : ${statutCrea(p)} · code : ${p.codeHash ? "choisi" : "pas encore"}</span></div>
-          ${p.codeHash ? btnSure("Effacer son code", "mjCode", { pid: j.id }, "code" + j.id) : ""}</div>`; }).join("")}
-      <h3>Tirage des métiers</h3>
-      ${!tire ? `<button class="big acc" data-a="tirage">🎲 Tirer les métiers au sort</button>`
-        : `<p class="mute">À annoncer aux joueurs :</p>${js.map(j => `<div>${esc(j.nom)} → <b>${esc(metierById(perso(j.id).metier)?.nom || "—")}</b></div>`).join("")}
-          <button class="big" data-a="tirage" ${commence ? "disabled" : ""}>Relancer le tirage</button>
-          ${commence ? `<p class="mute mini">Un joueur a commencé sa création : le tirage est verrouillé.</p>` : ""}`}
-      <h3>Remise à zéro</h3><p class="mute mini">Efface fiches, codes, tirage, jets, messages et compteur. Garde le nom, les joueurs et les choix préparés.</p>
-      ${btnSure("Remettre la session à zéro", "sesReset", {}, "sesReset", "sm danger")}
-    </div>`;
-  }
-  const ses = ents(S.index).sort((a, b) => (b[1].cree || 0) - (a[1].cree || 0));
-  h += `<div class="grid g2"><div class="card"><h3>Toutes les sessions</h3>
-    ${ses.map(([k, s]) => `<div class="list-player row between"><span><b>${esc(s.nom)}</b> ${k === S.active ? `<span class="pill ok">active</span>` : ""}</span>
-      <span class="row">${k !== S.active ? `<button class="sm" data-a="sesAct" data-k="${k}">Activer</button>` : ""}${btnSure("Supprimer", "sesDel", { k }, "sesDel" + k)}</span></div>`).join("") || `<p class="mute">Aucune session.</p>`}
-  </div>
-  <div class="card"><h3>Nouvelle session</h3>
-    <label for="sesN">Nom</label><input id="sesN" maxlength="50" placeholder="ex. Soirée zombie">
-    <label for="sesJ">Joueurs (un prénom par ligne, 6 au maximum)</label><textarea id="sesJ" style="min-height:120px">${esc(R.prenomsParDefaut.join("\n"))}</textarea>
-    <button class="big acc" data-a="sesNew">Créer la session</button>
-    <p class="mute mini">Une nouvelle session devient active si aucune ne l'est.</p>
+        return `<div class="list-player"><b>${esc(j.nom)}</b> ${p.nom ? `<span class="mute">(${esc(p.nom)})</span>` : ""}<br>
+          <span class="mute mini">${m ? esc(m.nom) : "pas de métier"} · création : ${statutCrea(p)} · code : ${p.codeHash ? "choisi" : "pas encore"}</span>
+          <div class="row" style="margin-top:6px">${p.codeHash ? btnSure("Effacer son code", "mjCode", { pid: j.id }, "code" + j.id) : ""}
+          ${p.metier ? btnSure("Recommencer sa fiche", "mjResetFiche", { pid: j.id }, "rf" + j.id) : ""}
+          ${btnSure("Retirer ce joueur", "mjDelJoueur", { pid: j.id }, "dj" + j.id)}</div></div>`; }).join("") || `<p class="mute">Aucun joueur.</p>`}
+      <div class="row" style="margin-top:10px"><input id="newJ" class="grow" placeholder="Prénom du joueur à ajouter" maxlength="30"><button class="sm" data-a="mjAddJoueur">Ajouter</button></div>
+      <p class="mute mini">« Recommencer sa fiche » libère son métier et ses compétences ; il garde son code.</p>
+    </div></div><div>
+    <div class="card"><h3>Remise à zéro</h3><p class="mute mini">Efface fiches, codes des joueurs, métiers pris, jets, messages et compteur. Garde le nom, les joueurs, les règles, le code MJ et les choix préparés.</p>
+      ${btnSure("Remettre la session à zéro", "sesReset", {}, "sesReset", "sm danger")}</div>
+    <div class="card"><h3>Supprimer la session</h3><p class="mute mini">Définitif : tout disparaît, pour tout le monde.</p>
+      ${btnSure("Supprimer cette session", "sesDel", {}, "sesDel", "sm danger")}</div>
   </div></div>`;
-  return h;
 }
 
 /* ---------- actions ---------- */
@@ -845,6 +975,21 @@ const val = id => (document.getElementById(id)?.value ?? "").trim();
 const vider = id => { const el = document.getElementById(id); if (el) el.value = ""; };
 const A = {};
 
+A.accueil = () => { S.ui.view = null; allerA(null); };
+A.ouvrir = d => allerA(d.k);
+A.nouvelle = () => { S.ui.view = "new"; };
+A.creerSession = async () => {
+  const nom = val("nsNom"); if (!nom) return toast("Donne un nom à la session.");
+  const noms = (document.getElementById("nsJ")?.value || "").split("\n").map(s => s.trim()).filter(Boolean);
+  if (noms.length > 8) return toast("8 joueurs maximum.");
+  const mod = val("nsModele");
+  let regles;
+  if (mod === "vierge") regles = regleVierge();
+  else if (mod.startsWith("copie:")) regles = normRegles(await S.db.get(`s/${mod.slice(6)}/regles`));
+  else regles = clone(R0.modele);
+  const id = await creerSession(nom, noms, regles);
+  S.ui.view = null; allerA(id);
+};
 A.choisirJoueur = d => { S.ui.login = { role: "joueur", pid: d.pid }; };
 A.choisirMJ = () => { S.ui.login = { role: "mj" }; };
 A.retour = () => { S.ui.login = null; };
@@ -852,20 +997,31 @@ A.valCode = async () => {
   const L = S.ui.login, mj = L.role === "mj";
   const c1 = val("code1"), c2 = val("code2");
   if (!/^\d{4}$/.test(c1)) { L.err = "Le code doit faire exactement 4 chiffres."; return; }
-  const existe = mj ? !!S.mjHash : !!perso(L.pid).codeHash;
+  const existe = mj ? !!S.sess.mjHash : !!perso(L.pid).codeHash;
   if (!existe && c1 !== c2) { L.err = "Les deux codes ne sont pas identiques."; return; }
-  const h = await hash(mj ? "mj|" + c1 : `${sid()}|${L.pid}|${c1}`);
+  const h = await hash(mj ? `${S.sid}|mj|${c1}` : `${S.sid}|${L.pid}|${c1}`);
   if (existe) {
-    const attendu = mj ? S.mjHash : perso(L.pid).codeHash;
+    const attendu = mj ? S.sess.mjHash : perso(L.pid).codeHash;
     if (h !== attendu) { L.err = "Code incorrect."; vider("code1"); return; }
-  } else if (mj) await S.db.set("config/mjHash", h);
-  else await S.db.set(sp(`p/${L.pid}/codeHash`), h);
-  S.moi = mj ? { role: "mj", mjh: h } : { role: "joueur", pid: L.pid, sid: sid() };
-  ecrireMoi(S.moi); S.ui.login = null; S.ui.tab = "des";
+  } else if (mj) {
+    const r = await S.db.tx(sp("mjHash"), cur => cur ? undefined : h);
+    if (!r.committed || r.value !== h) { L.err = "Quelqu'un vient de devenir MJ de cette session. Entre son code."; return; }
+  } else await S.db.set(sp(`p/${L.pid}/codeHash`), h);
+  S.moi = mj ? { role: "mj", h } : { role: "joueur", pid: L.pid, h };
+  ecrireMoi(S.sid, S.moi); S.ui.login = null; S.ui.tab = "des";
 };
-A.deco = () => { S.moi = null; ecrireMoi(null); S.ui.last = null; S.ui.peek = {}; S.ui.msgPid = null; S.ui.d5 = null; };
+A.deco = () => { S.moi = null; ecrireMoi(S.sid, null); const keep = S.ui; S.ui = uiNeuve(); S.ui.seuil = keep.seuil; };
 
 /* création */
+A.prendreMetier = async d => {
+  const pid = moiPid(); if (perso(pid).metier) return;
+  const m = metierById(d.id); if (!m) return;
+  const r = await S.db.tx(sp(`metiers/${m.id}`), cur => (cur == null || cur === pid) ? pid : undefined);
+  if (!r.committed || r.value !== pid) return toast(`« ${m.nom} » vient d'être pris par un autre joueur.`);
+  const inv = {}; m.objets.forEach((o, i) => { inv[uid() + i] = nz({ n: o.n, p: o.p, q: o.q }); });
+  await S.db.update(sp(`p/${pid}`), { metier: m.id, inv, vie: R.vie.depart, energie: R.energie.depart, etape: 0 });
+  window.scrollTo(0, 0);
+};
 A.etape = async d => { const n = +d.n; const o = { etape: n }; if (n >= 1) o.debut = true; await S.db.update(sp(`p/${moiPid()}`), o); window.scrollTo(0, 0); };
 A.piste = () => { const el = document.getElementById("hist"); const m = metierById(perso(moiPid()).metier); if (el && m) el.value = m.piste + (el.value ? "\n\n" + el.value : "\n\n"); };
 A.saveNom = async () => {
@@ -893,12 +1049,12 @@ A.compOk = async () => {
       return toast(`« ${compById(cid)?.nom} » : déjà prise, choisis-en une autre.`);
     }
   }
-  await S.db.update(sp(`p/${pid}`), { comps: got.join(","), etape: 5 }); S.ui.compSel = []; window.scrollTo(0, 0);
+  await S.db.update(sp(`p/${pid}`), { comps: got.join(",") || null, etape: 5 }); S.ui.compSel = []; window.scrollTo(0, 0);
 };
 A.chance = async () => {
   const pid = moiPid(); if (perso(pid).chance != null || S.ui.chanceAnim != null) return;
-  for (let i = 0; i < 12; i++) { S.ui.chanceAnim = rnd(R.des.combien); render(); await sleep(70 + i * 12); }
-  const v = rnd(R.des.combien);
+  for (let i = 0; i < 12; i++) { S.ui.chanceAnim = rnd(DES.combien); render(); await sleep(70 + i * 12); }
+  const v = rnd(DES.combien);
   await S.db.update(sp(`p/${pid}`), { chance: v, chanceMax: v });
   S.ui.chanceAnim = null;
 };
@@ -906,7 +1062,7 @@ A.fin = async () => { await S.db.update(sp(`p/${moiPid()}`), { termine: true });
 
 /* dés */
 function resoudre(brut, bonus, seuil) {
-  if (brut === R.des.action) return "exploit";
+  if (brut === DES.action) return "exploit";
   if (brut === 1) return "pepin";
   const t = brut + bonus;
   if (t >= seuil) return "reussi";
@@ -918,29 +1074,29 @@ A.seuil = d => { S.ui.seuil = +d.v; };
 A.d20 = async () => {
   if (S.ui.rolling) return;
   const pid = moiPid(), p = perso(pid);
-  const a = attrById(S.ui.attr); const bonus = a ? (p.attr?.[a.id] || 0) : 0; const seuil = S.ui.seuil;
+  const a = attrById(S.ui.attr); const bonus = a ? (p.attr?.[a.id] || 0) : 0; const seuil = S.ui.seuil ?? seuilParDefaut();
   S.ui.rolling = true; S.ui.last = null; render(); await sleep(380);
-  const brut = rnd(R.des.action); const res = resoudre(brut, bonus, seuil);
-  S.ui.last = { brut, bonus, seuil, res, attrNom: a?.nom || "", aid: a?.id || "" };
+  const brut = rnd(DES.action); const res = resoudre(brut, bonus, seuil);
+  S.ui.last = { brut, bonus, seuil, res, attrNom: a?.nom || "" };
   S.ui.rolling = false;
-  await S.db.push(sp("jets"), nz({ qui: nomAff(pid), pid, de: R.des.action, brut, bonus, attr: a?.nom, seuil, res, t: Date.now() }));
+  await S.db.push(sp("jets"), nz({ qui: nomAff(pid), pid, de: DES.action, brut, bonus, attr: a?.nom, seuil, res, t: Date.now() }));
 };
 A.relance = async () => {
   const pid = moiPid(), p = perso(pid), L = S.ui.last;
   if (!L || !(p.chance > 0) || S.ui.rolling) return;
   S.ui.rolling = true; render(); await sleep(380);
-  const b2 = rnd(R.des.action); const best = Math.max(L.brut, b2); const res = resoudre(best, L.bonus, L.seuil);
+  const b2 = rnd(DES.action); const best = Math.max(L.brut, b2); const res = resoudre(best, L.bonus, L.seuil);
   const b1 = L.brut;
   S.ui.last = { ...L, brut: best, res, relance: true, b1, b2 };
   S.ui.rolling = false;
   await S.db.set(sp(`p/${pid}/chance`), p.chance - 1);
-  await S.db.push(sp("jets"), nz({ qui: nomAff(pid), pid, de: R.des.action, brut: best, b1, b2, relance: true, bonus: L.bonus, attr: L.attrNom, seuil: L.seuil, res, t: Date.now() }));
+  await S.db.push(sp("jets"), nz({ qui: nomAff(pid), pid, de: DES.action, brut: best, b1, b2, relance: true, bonus: L.bonus, attr: L.attrNom, seuil: L.seuil, res, t: Date.now() }));
 };
 A.d5 = async () => {
   if (S.ui.d5roll) return;
   S.ui.d5roll = true; S.ui.d5 = null; render(); await sleep(350);
-  const v = rnd(R.des.combien); S.ui.d5 = v; S.ui.d5roll = false;
-  await S.db.push(sp("jets"), { qui: nomAff(moiPid()), pid: moiPid(), de: R.des.combien, brut: v, t: Date.now() });
+  const v = rnd(DES.combien); S.ui.d5 = v; S.ui.d5roll = false;
+  await S.db.push(sp("jets"), { qui: nomAff(moiPid()), pid: moiPid(), de: DES.combien, brut: v, t: Date.now() });
 };
 A.peek = d => { S.ui.peek[d.k] = !S.ui.peek[d.k]; };
 A.peekT = d => { S.ui.peek[d.k] = true; setTimeout(() => { S.ui.peek[d.k] = false; render(); }, 4000); };
@@ -1000,22 +1156,29 @@ A.mjToggle = d => S.db.set(sp(`p/${d.pid}/${d.f}`), perso(d.pid)[d.f] ? null : t
 A.mjAddRap = async d => { const o = R.objetsRapides[+val("rap-" + d.pid)]; if (!o) return; await S.db.set(sp(`p/${d.pid}/inv/${uid()}`), nz({ n: o.n, p: o.p, q: o.q })); toast(`${o.n} ajouté chez ${prenom(d.pid)}.`); };
 A.mjAddLib = async d => { const n = val("lib-" + d.pid); if (!n) return; await S.db.set(sp(`p/${d.pid}/inv/${uid()}`), nz({ n, p: val("libp-" + d.pid) })); vider("lib-" + d.pid); vider("libp-" + d.pid); };
 A.mjCode = d => S.db.remove(sp(`p/${d.pid}/codeHash`));
+function liberations(pid) {
+  const up = {};
+  for (const [k, v] of ents(S.sess?.metiers)) if (v === pid) up[`metiers/${k}`] = null;
+  for (const [k, v] of ents(S.sess?.comp)) if (v === pid) up[`comp/${k}`] = null;
+  return up;
+}
+A.mjResetFiche = async d => {
+  const code = perso(d.pid).codeHash || null;
+  await S.db.update(sp(), { ...liberations(d.pid), [`p/${d.pid}`]: code ? { codeHash: code } : null });
+  toast(`Fiche de ${prenom(d.pid)} remise à zéro.`);
+};
+A.mjDelJoueur = async d => {
+  await S.db.update(sp(), { ...liberations(d.pid), [`p/${d.pid}`]: null, [`msg/${d.pid}`]: null, [`info/joueurs/${d.pid}`]: null });
+};
+A.mjAddJoueur = async () => {
+  const n = val("newJ"); if (!n) return;
+  const o = joueurs().reduce((m, j) => Math.max(m, (j.o ?? 0) + 1), 0);
+  await S.db.set(sp(`info/joueurs/j${uid()}`), { nom: n, o }); vider("newJ");
+};
 A.mjDe = async d => {
   const f = +d.f, v = rnd(f);
   if (d.cache) { const note = val("cacheNote"); S.ui.mjLast = { f, v, cache: true, note }; await S.db.push(sp("caches"), nz({ f, v, note, t: Date.now() })); vider("cacheNote"); }
   else { S.ui.mjLast = { f, v }; await S.db.push(sp("jets"), { qui: "MJ", de: f, brut: v, t: Date.now() }); }
-};
-A.tirage = async () => {
-  const js = joueurs(), ms = [...R.metiers];
-  if (js.length > ms.length) return toast(`Il y a ${js.length} joueurs pour ${ms.length} métiers : ajoute des métiers dans les réglages.`);
-  if (js.some(j => perso(j.id).debut)) return toast("Un joueur a déjà commencé sa création.");
-  for (let i = ms.length - 1; i > 0; i--) { const j = rnd(i + 1) - 1; [ms[i], ms[j]] = [ms[j], ms[i]]; }
-  const up = {};
-  js.forEach((j, i) => {
-    const m = ms[i]; const inv = {}; m.objets.forEach(o => { inv[uid() + i] = nz({ n: o.n, p: o.p, q: o.q }); });
-    Object.assign(up, { [`${j.id}/metier`]: m.id, [`${j.id}/inv`]: inv, [`${j.id}/vie`]: R.vie.depart, [`${j.id}/energie`]: R.energie.depart, [`${j.id}/etape`]: 0, [`${j.id}/sac`]: null });
-  });
-  await S.db.update(sp("p"), up); toast("Métiers tirés au sort !");
 };
 A.chShow = () => { S.ui.showRep = !S.ui.showRep; };
 A.chEtat = d => S.db.set(sp("choix/actif/etat"), d.e);
@@ -1059,26 +1222,49 @@ A.cptSave = async () => {
 A.cpt = async d => { const c = S.sess?.cpt; if (!c) return; let v = (c.val || 0) + (+d.d); v = Math.max(0, c.max ? Math.min(c.max, v) : v); await S.db.set(sp("cpt/val"), v); };
 A.cptVis = () => S.db.set(sp("cpt/vis"), S.sess?.cpt?.vis ? null : true);
 
-/* sessions */
-A.sesNew = async () => {
-  const nom = val("sesN") || "Nouvelle session";
-  const noms = (document.getElementById("sesJ")?.value || "").split("\n").map(x => x.trim()).filter(Boolean);
-  if (!noms.length) return toast("Ajoute au moins un joueur.");
-  if (noms.length > 6) return toast("6 joueurs maximum.");
-  const id = uid(); const js = {}; noms.forEach((n, i) => { js["j" + (i + 1)] = { nom: n, o: i }; });
-  await S.db.set(`s/${id}/info`, { nom, joueurs: js });
-  await S.db.set(`index/${id}`, { nom, cree: Date.now() });
-  if (!S.active) await S.db.set("config/active", id);
-  vider("sesN"); toast(`Session « ${nom} » créée.`);
+/* règles (éditeur) */
+const brouillon = () => { if (!S.ui.rd) S.ui.rd = clone(R); return S.ui.rd; };
+const chemin = p => String(p).split(".").map(k => /^\d+$/.test(k) ? +k : k);
+function lirePath(o, p) { for (const k of chemin(p)) { if (o == null) return undefined; o = o[k]; } return o; }
+function ecrirePath(o, p, v) { const ks = chemin(p); for (let i = 0; i < ks.length - 1; i++) { if (o[ks[i]] == null) o[ks[i]] = typeof ks[i + 1] === "number" ? [] : {}; o = o[ks[i]]; } o[ks[ks.length - 1]] = v; }
+const NOUVEAU = {
+  seuils: () => ({ v: 10, nom: "" }),
+  attributs: () => ({ famille: "", liste: [{ id: uid(), nom: "", desc: "" }] }),
+  competences: () => ({ id: uid(), nom: "", desc: "" }),
+  metiers: () => ({ id: uid(), nom: "", presentation: "", signature: { nom: "", effet: "" }, objets: [], piste: "", secret: "" }),
+  objetsRapides: () => ({ n: "" }),
 };
-A.sesAct = d => S.db.set("config/active", d.k);
-A.sesDel = async d => {
-  await S.db.remove(`s/${d.k}`); await S.db.remove(`index/${d.k}`);
-  if (d.k === S.active) { const autre = Object.keys(S.index).find(x => x !== d.k) || null; await S.db.set("config/active", autre); }
+A.rAdd = d => {
+  const b = brouillon(); const liste = lirePath(b, d.path);
+  const base = d.path.split(".").pop();
+  const neuf = base === "liste" ? { id: uid(), nom: "", desc: "" } : base === "objets" ? { n: "" } : NOUVEAU[base]();
+  if (Array.isArray(liste)) liste.push(neuf); else ecrirePath(b, d.path, [neuf]);
+  if (base === "metiers") { S.ui.rOpen.met = true; S.ui.rOpen["met" + (lirePath(b, d.path).length - 1)] = true; }
 };
+A.rDel = d => { const b = brouillon(); const liste = lirePath(b, d.path); if (Array.isArray(liste)) liste.splice(+d.i, 1); };
+A.rCancel = () => { S.ui.rd = null; };
+A.rSave = async () => {
+  const b = S.ui.rd; if (!b) return;
+  const propre = normRegles(JSON.parse(JSON.stringify(b)));
+  propre.attributs = propre.attributs.map(f => ({ ...f, liste: f.liste.filter(a => a.nom.trim()) })).filter(f => f.liste.length || f.famille.trim());
+  propre.competences = propre.competences.filter(c => c.nom.trim());
+  propre.metiers = propre.metiers.filter(m => m.nom.trim());
+  propre.seuils = propre.seuils.filter(s => s.v > 0);
+  await S.db.set(sp("regles"), JSON.parse(JSON.stringify(propre)));
+  S.ui.rd = null; toast("Règles enregistrées.");
+};
+
+/* sessions (MJ) */
+A.sesRename = async () => { const nom = val("sesNom"); if (!nom) return; await S.db.update("", { [`s/${S.sid}/info/nom`]: nom, [`index/${S.sid}/nom`]: nom }); toast("Session renommée."); };
 A.sesReset = async () => {
-  await S.db.update(sp(), { tirage: null, p: null, comp: null, jets: null, caches: null, msg: null, cpt: null, "choix/actif": null, "choix/rep": null });
+  await S.db.update(sp(), { p: null, comp: null, metiers: null, jets: null, caches: null, msg: null, cpt: null, "choix/actif": null, "choix/rep": null });
   toast("Session remise à zéro.");
+};
+A.sesDel = async () => {
+  const id = S.sid;
+  ecrireMoi(id, null);
+  await S.db.update("", { [`s/${id}`]: null, [`index/${id}`]: null });
+  allerA(null);
 };
 
 /* changements de listes déroulantes et de champs */
@@ -1086,6 +1272,12 @@ const C = {};
 C.attrSel = (d, el) => { S.ui.attr = el.value; render(); };
 C.invGive = async (d, el) => { const to = el.value; if (!to) return; await deplacer(d.pid, d.k, to); toast(`Objet ${S.moi?.role === "mj" ? "déplacé vers" : "donné à"} ${prenom(to)}.`); };
 C.saveHist = (d, el) => { if (perso(moiPid()).metier) S.db.set(sp(`p/${moiPid()}/histoire`), el.value); };
+C.rset = (d, el) => {
+  const v = d.num ? (el.value === "" ? null : Number(el.value)) : el.value;
+  const premier = !S.ui.rd;
+  ecrirePath(brouillon(), d.path, v);
+  if (premier) document.querySelectorAll('[data-a="rSave"]').forEach(b => { b.disabled = false; });
+};
 
 /* ---------- écoute des touches ---------- */
 document.addEventListener("click", async e => {
@@ -1106,6 +1298,7 @@ document.addEventListener("change", async e => {
   const el = e.target.closest("[data-c]"); if (!el) return;
   try { await C[el.dataset.c]?.({ ...el.dataset }, el); } catch (err) { console.error(err); toast(msgErreur(err)); }
 });
+document.addEventListener("toggle", e => { const el = e.target; if (el.tagName === "DETAILS" && el.dataset.k) S.ui.rOpen[el.dataset.k] = el.open; }, true);
 document.addEventListener("keydown", e => {
   if (e.key !== "Enter") return;
   const el = e.target.closest?.("[data-enter]"); if (!el) return;
