@@ -46,7 +46,6 @@ const REGLAGES = {
     rateDePeu: 5,
     inventaire: { base: 2, bonusSac: 3 },
     objetsRapides: [
-      { n: "Remède" },
       { n: "Bandage", p: "+1 ❤️, une utilisation" },
       { n: "Trousse de soins", p: "+2 ❤️, une utilisation" },
       { n: "Café", p: "+1 ⚡" },
@@ -111,9 +110,10 @@ const REGLAGES = {
       { id: "infirmier", nom: "Infirmier",
         presentation: "Tu sors de 12 heures de garde aux urgences. Tu as déjà vu le pire, mais pas comme ça.",
         signature: { nom: "Premiers secours", effet: "Tu soignes 1 ❤️ sans matériel, même en pleine action. Avec un bandage ou une trousse, tu soignes +1 ❤️ de plus." },
-        objets: [ { n: "Scalpel", p: "Tranchante" }, { n: "Trousse de soins", p: "+2 ❤️, une utilisation" } ],
+        objets: [ { n: "Scalpel", p: "Tranchante" }, { n: "Trousse de soins", p: "+2 ❤️, une utilisation" },
+                  { n: "Remède", p: "une seule dose — personne ne sait que tu l'as", cache: true } ],   // cache: true = découvert à la fin de la création
         piste: "Tu étais aux urgences quand les premiers « malades » sont arrivés. En trois heures, l'hôpital est tombé.",
-        secret: "Ce matin, un patient agité t'a griffé avec une seringue. C'est une simple égratignure, et tu n'as aucun symptôme… pour l'instant. Ton objectif : mettre la main sur le remède dont parlent les rumeurs, sans que personne ne sache pourquoi tu le cherches." },
+        secret: "Ce matin, un patient agité t'a griffé avec une seringue. C'est une simple égratignure, et tu n'as aucun symptôme… pour l'instant. Infecté ou pas ? Tu n'en sais rien toi-même, et personne ne doit l'apprendre. Ton objectif : tenir assez longtemps pour le savoir." },
       { id: "livreur", nom: "Livreur à vélo",
         presentation: "Tu livres des repas à vélo, payé à la course. Tu connais chaque ruelle, chaque cour et chaque digicode du quartier.",
         signature: { nom: "Raccourci", effet: "Tu trouves un chemin sûr vers un lieu proche (ruelle, cour, toit), et le groupe l'emprunte sans croiser de zombies." },
@@ -368,7 +368,7 @@ function regleVierge() {
 }
 function normRegles(r) {
   const d = R0.modele, s = r || d;  // une session sans règles enregistrées reçoit le modèle
-  const obj = o => nz({ n: String(o?.n ?? "").trim(), p: String(o?.p ?? "").trim(), q: o?.q != null && o.q !== "" ? num(o.q, null) : null });
+  const obj = o => nz({ n: String(o?.n ?? "").trim(), p: String(o?.p ?? "").trim(), q: o?.q != null && o.q !== "" ? num(o.q, null) : null, cache: o?.cache ? true : null });
   return {
     vie: { depart: num(s.vie?.depart, d.vie.depart), max: num(s.vie?.max, d.vie.max) },
     energie: { depart: num(s.energie?.depart, d.energie.depart), max: num(s.energie?.max, d.energie.max) },
@@ -667,7 +667,13 @@ function vueJoueur() {
   if (!p.metier) body = vueChoixMetier(pid);
   else if (!p.termine) body = vueCreation(pid, p);
   else body = vueJeu(pid, p);
-  return bandeauCompteur(false) + body + overlayChoix(pid);
+  const surprise = p.termine && p.surprise ? `<div class="overlay"><div class="in" style="text-align:center;padding-top:8vh">
+    <div style="font-size:4rem">🎁</div><div class="logo" style="font-size:2rem">Surprise…</div>
+    <p>En vidant tes poches, tu découvres :</p>
+    ${(R.metiers.find(x => x.id === p.metier)?.objets || []).filter(o => o.cache).map(o => `<div class="card" style="text-align:left">${objTxt(o)}</div>`).join("")}
+    <p class="mute">Personne d'autre ne le sait. À toi de voir si tu en parles, à qui, et quand.</p>
+    <button class="big acc" data-a="surpriseOk">Je le garde pour moi</button></div></div>` : "";
+  return bandeauCompteur(false) + body + overlayChoix(pid) + surprise;
 }
 
 function vueChoixMetier(pid) {
@@ -681,7 +687,7 @@ function vueChoixMetier(pid) {
     return `<div class="card ${prisPar ? "mort" : ""}"><div class="row between"><h2 style="margin:0">${esc(m.nom)}</h2>${prisPar ? `<span class="pill ko">Déjà pris</span>` : ""}</div>
       <p>${esc(m.presentation)}</p>
       ${m.signature.nom ? `<h3>Signature — ${esc(m.signature.nom)}</h3><p>${esc(m.signature.effet)}</p>` : ""}
-      ${m.objets.length ? `<h3>Objets de départ</h3>${m.objets.map(o => `<div class="it"><span class="n">${objTxt(o)}</span></div>`).join("")}` : ""}
+      ${m.objets.some(o => !o.cache) ? `<h3>Objets de départ</h3>${m.objets.filter(o => !o.cache).map(o => `<div class="it"><span class="n">${objTxt(o)}</span></div>`).join("")}` : ""}
       ${prisPar ? "" : btnSure("Choisir ce métier", "prendreMetier", { id: m.id }, "met" + m.id, "big acc")}</div>`; }).join("")}
   <button class="big" data-a="deco">Changer de joueur</button>`;
 }
@@ -694,7 +700,7 @@ function vueCreation(pid, p) {
   if (e === 0) return `${tete}<p class="mute">Ton métier</p><h1>${esc(m.nom)}</h1>
     <div class="card"><p>${esc(m.presentation)}</p>
     ${m.signature.nom ? `<h3>Signature — ${esc(m.signature.nom)}</h3><p>${esc(m.signature.effet)}</p><p class="mute">${esc(R.signatureRegle)}</p>` : ""}
-    <h3>Objets de départ</h3>${m.objets.map(o => `<div class="it"><span class="n">${objTxt(o)}</span></div>`).join("") || `<p class="mute">Aucun.</p>`}
+    <h3>Objets de départ</h3>${m.objets.filter(o => !o.cache).map(o => `<div class="it"><span class="n">${objTxt(o)}</span></div>`).join("") || `<p class="mute">Aucun.</p>`}
     <p class="mute mini">Ton inventaire a ${R.inventaire.base} place${R.inventaire.base > 1 ? "s" : ""}${R.inventaire.bonusSac ? `. Un sac trouvé en route en ajoute ${R.inventaire.bonusSac}` : ""}.</p></div>
     <button class="big acc" data-a="etape" data-n="1">C'est parti</button>`;
   if (e === 1) return `${tete}<h1>Ton secret</h1><div class="card secret">${esc(m.secret || "Pas de secret pour ce métier.")}</div>
@@ -1064,8 +1070,8 @@ function mjRegles() {
       <label>Présentation</label>${zone(`metiers.${i}.presentation`, m.presentation)}
       <div class="row"><div class="grow"><label>Signature : nom</label>${champ(`metiers.${i}.signature.nom`, m.signature.nom)}</div></div>
       <label>Signature : effet</label>${zone(`metiers.${i}.signature.effet`, m.signature.effet)}
-      <label>Objets de départ (nom · précision · quantité)</label>
-      ${m.objets.map((o, j) => `<div class="row" style="margin:4px 0">${champ(`metiers.${i}.objets.${j}.n`, o.n, "Objet")}${champ(`metiers.${i}.objets.${j}.p`, o.p || "", "Précision")}<input type="number" style="width:90px" data-c="rset" data-num="1" data-path="metiers.${i}.objets.${j}.q" value="${o.q ?? ""}" placeholder="Qté">${x("rDel", { path: `metiers.${i}.objets`, i: j })}</div>`).join("")}
+      <label>Objets de départ (nom · précision · quantité · caché = découvert à la fin de la création)</label>
+      ${m.objets.map((o, j) => `<div class="row" style="margin:4px 0">${champ(`metiers.${i}.objets.${j}.n`, o.n, "Objet")}${champ(`metiers.${i}.objets.${j}.p`, o.p || "", "Précision")}<input type="number" style="width:90px" data-c="rset" data-num="1" data-path="metiers.${i}.objets.${j}.q" value="${o.q ?? ""}" placeholder="Qté"><label style="margin:0;display:flex;gap:6px;align-items:center;color:var(--txt)" title="Caché : n'apparaît pas au choix du métier, le joueur le découvre à la fin de sa création"><input type="checkbox" style="width:auto" data-c="rsetb" data-path="metiers.${i}.objets.${j}.cache" ${o.cache ? "checked" : ""}> caché</label>${x("rDel", { path: `metiers.${i}.objets`, i: j })}</div>`).join("")}
       <button class="sm" data-a="rAdd" data-path="metiers.${i}.objets">＋ Objet</button>
       <label>Piste d'histoire</label>${zone(`metiers.${i}.piste`, m.piste)}
       <label>Secret (vu par ce joueur seul)</label>${zone(`metiers.${i}.secret`, m.secret)}
@@ -1152,7 +1158,7 @@ A.prendreMetier = async d => {
   const m = metierById(d.id); if (!m) return;
   const r = await S.db.tx(sp(`metiers/${m.id}`), cur => (cur == null || cur === pid) ? pid : undefined);
   if (!r.committed || r.value !== pid) return toast(`« ${m.nom} » vient d'être pris par un autre joueur.`);
-  const inv = {}; m.objets.forEach((o, i) => { inv[uid() + i] = nz({ n: o.n, p: o.p, q: o.q }); });
+  const inv = {}; m.objets.filter(o => !o.cache).forEach((o, i) => { inv[uid() + i] = nz({ n: o.n, p: o.p, q: o.q }); });
   await S.db.update(sp(`p/${pid}`), { metier: m.id, inv, vie: R.vie.depart, energie: R.energie.depart, etape: 0 });
   window.scrollTo(0, 0);
 };
@@ -1194,7 +1200,16 @@ A.chance = async () => {
   await S.db.update(sp(`p/${pid}`), { chance: v, chanceMax: v });
   S.ui.chanceAnim = null; vibrer(25);
 };
-A.fin = async () => { await S.db.update(sp(`p/${moiPid()}`), { termine: true }); S.ui.tab = "fiche"; window.scrollTo(0, 0); };
+A.fin = async () => {
+  const pid = moiPid(), m = metierById(perso(pid).metier);
+  const caches = (m?.objets || []).filter(o => o.cache);
+  const up = { termine: true };
+  caches.forEach((o, i) => { up[`inv/${uid()}c${i}`] = nz({ n: o.n, p: o.p, q: o.q }); });
+  if (caches.length) up.surprise = caches.map(o => o.n).join(" · ");
+  await S.db.update(sp(`p/${pid}`), up); S.ui.tab = "fiche"; window.scrollTo(0, 0);
+  if (caches.length) { confettis(40); vibrer([30, 40, 30]); }
+};
+A.surpriseOk = async () => { await S.db.set(sp(`p/${moiPid()}/surprise`), null); S.ui.tab = "sac"; };
 
 /* dés */
 function resoudre(brut, bonus, seuil) {
@@ -1411,6 +1426,7 @@ const C = {};
 C.attrSel = (d, el) => { S.ui.attr = el.value; render(); };
 C.invGive = async (d, el) => { const to = el.value; if (!to) return; await deplacer(d.pid, d.k, to); toast(`Objet ${S.moi?.role === "mj" ? "déplacé vers" : "donné à"} ${prenom(to)}.`); };
 C.saveHist = (d, el) => { if (perso(moiPid()).metier) S.db.set(sp(`p/${moiPid()}/histoire`), el.value); };
+C.rsetb = (d, el) => { const premier = !S.ui.rd; ecrirePath(brouillon(), d.path, el.checked ? true : null); if (premier) document.querySelectorAll('[data-a="rSave"]').forEach(b => { b.disabled = false; }); };
 C.rset = (d, el) => {
   const v = d.num ? (el.value === "" ? null : Number(el.value)) : el.value;
   const premier = !S.ui.rd;
