@@ -314,6 +314,12 @@ button.ic{min-width:36px;padding:0 8px}
 .seuils button b{font-family:"Oswald",system-ui;font-size:1.3rem;line-height:1.1}
 .seuils button small{font-size:.66em;color:var(--mute);line-height:1.1;text-align:center}
 .seuils button.on small{color:#ffc9a3}
+.attrs-pick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.attrs-pick button{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:44px;padding:0 12px;text-align:left}
+.attrs-pick button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attrs-pick button b{font-family:"Oswald",system-ui;font-size:1.1rem;color:var(--acc)}
+.attrs-pick button.zero{opacity:.6}.attrs-pick button.zero b{color:var(--mute)}
+.attrs-pick button.on{opacity:1}.attrs-pick button.on b{color:#ffd0ad}
 .attrs-j{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
 .attrs-j>div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);color:var(--mute)}
 .attrs-j>div.fort{color:var(--txt)}.attrs-j>div.fort b{color:var(--acc)}
@@ -635,7 +641,7 @@ function restore(k) {
     if (!el || el.dataset.fresh) continue;
     if ("c" in o) el.checked = o.c; else if (el.tagName !== "SELECT" || [...el.options].some(op => op.value === o.v)) el.value = o.v;
   }
-  if (k.act) { const el = document.getElementById(k.act.id); if (el) { el.focus({ preventScroll: true }); try { el.setSelectionRange(k.act.s, k.act.e); } catch (e) {} } }
+  if (k.act) { const el = document.getElementById(k.act.id); if (el && el.tagName !== "SELECT") { el.focus({ preventScroll: true }); try { el.setSelectionRange(k.act.s, k.act.e); } catch (e) {} } }
 }
 
 let NAV = "", NAVprec = null;
@@ -839,10 +845,10 @@ function ongletDes(pid, p) {
   const ch = p.chance || 0;
   const s = R.seuils.find(x => x.v === S.ui.seuil);
   return `<div class="card"><h3>🎲 d${DES.action} — est-ce que ça marche ?</h3>
-    <label for="attrSel"><span class="etp">1</span> L'attribut que le MJ demande</label>
-    <select id="attrSel" data-c="attrSel"><option value="">Aucun (+0)</option>
-      ${R.attributs.map(f => `<optgroup label="${esc(f.famille)}">${f.liste.map(a => `<option value="${a.id}" ${S.ui.attr === a.id ? "selected" : ""}>${esc(a.nom)} (+${p.attr?.[a.id] || 0})</option>`).join("")}</optgroup>`).join("")}
-    </select>
+    <label><span class="etp">1</span> L'attribut que le MJ demande</label>
+    <div class="attrs-pick">${ATTRS.map(a => { const v = p.attr?.[a.id] || 0;
+      return `<button class="${S.ui.attr === a.id ? "on" : ""} ${v ? "" : "zero"}" data-a="attrPick" data-v="${a.id}"><span>${esc(a.nom)}</span><b>+${v}</b></button>`; }).join("")}</div>
+    <p class="mute mini" style="margin:6px 0 0">${S.ui.attr ? `Choisi : <b style="color:var(--txt)">${esc(attrById(S.ui.attr)?.nom || "")}</b> · touche-le à nouveau pour l'enlever.` : "Aucun attribut choisi : le jet se fera à +0."}</p>
     <label><span class="etp">2</span> Le seuil que le MJ annonce</label>
     <div class="seuils">${R.seuils.map(x => `<button class="${S.ui.seuil === x.v ? "on" : ""}" data-a="seuil" data-v="${x.v}"><b>${x.v}</b><small>${esc(x.nom)}</small></button>`).join("")}</div>
     <button class="big acc" style="margin-top:12px" data-a="d20" ${S.ui.rolling ? "disabled" : ""}>${S.ui.rolling ? "Ça roule…" : `🎲 Lancer le d${DES.action}`}</button>
@@ -1311,6 +1317,7 @@ function resoudre(brut, bonus, seuil) {
 }
 A.tab = d => { S.ui.tab = d.t; window.scrollTo(0, 0); };
 A.seuil = d => { S.ui.seuil = +d.v; };
+A.attrPick = d => { S.ui.attr = S.ui.attr === d.v ? "" : d.v; };
 A.d20 = async () => {
   if (S.ui.rolling) return;
   const pid = moiPid(), p = perso(pid);
