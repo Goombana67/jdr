@@ -3,7 +3,7 @@
    colle ta clé apiKey UNE SEULE FOIS, à la place de COLLE-ICI.
    Tant que apiKey vaut "COLLE-ICI", l'appli tourne en mode démo. */
 window.FIREBASE_CONFIG = {
-  apiKey: "COLLE-ICI",
+  apiKey: "AIzaSyBfsOTIsWsMCqzfbkmYF1QBIzCylsWYjAM",
   authDomain: "jdr-long.firebaseapp.com",
   databaseURL: "https://jdr-long-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "jdr-long",
