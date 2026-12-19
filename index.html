@@ -1103,7 +1103,26 @@ function mjMsg() {
       return `<button class="big ${sel === j.id ? "on" : ""}" data-a="mjEcrire" data-pid="${j.id}">${esc(nomAff(j.id))}${u ? ` <span class="pill warn">${u} nouveau${u > 1 ? "x" : ""}</span>` : ""}</button>`; }).join("")}</div>
     <div>${sel ? `<div class="card"><h3>Avec ${esc(nomAff(sel))}</h3>${filMessages(sel, true)}</div>
       <label for="mjMsgIn">Message secret pour ${esc(prenom(sel))}</label><textarea id="mjMsgIn" style="min-height:80px"></textarea>
-      <button class="big acc" data-a="mjMsgSend">Envoyer en secret</button>` : `<div class="card mute">Choisis un joueur.</div>`}</div></div>`;
+      <button class="big acc" data-a="mjMsgSend">Envoyer en secret</button>` : `<div class="card mute">Choisis un joueur.</div>`}</div></div>${mjMsgPrep()}`;
+}
+
+function mjMsgPrep() {
+  const js = joueurs();
+  const dest = d => d === "tous" ? "Chaque joueur" : nomAff(d);
+  const ms = ents(S.sess?.msgPrep).sort((x, y) => (!!x[1].envoye - !!y[1].envoye) || ((x[1].t || 0) - (y[1].t || 0)));
+  const ed = S.ui.mpEdit || { pid: "", txt: "" };
+  const fr = S.ui.fresh ? ' data-fresh="1"' : "";
+  return `<div class="grid g2" style="margin-top:14px"><div class="card"><h3>Messages secrets préparés</h3>
+    <p class="mute mini" style="margin-top:-4px">Invisibles pour les joueurs tant que tu ne les envoies pas. Une fois envoyé, le message arrive dans les messages secrets du joueur, comme si tu venais de l'écrire.</p>
+    ${ms.map(([k, m]) => `<div class="list-player" style="${m.envoye ? "opacity:.55" : ""}"><b>→ ${esc(dest(m.pid))}</b>${m.envoye ? ` <span class="pill ok">envoyé à ${heure(m.envoye)}</span>` : ""}
+      <div class="mute mini" style="white-space:pre-wrap">${esc(m.txt)}</div>
+      <div class="row" style="margin-top:6px"><button class="sm ${m.envoye ? "" : "acc"}" data-a="mpSend" data-k="${k}">${m.envoye ? "Renvoyer" : "Envoyer"}</button><button class="sm" data-a="mpEdit" data-k="${k}">Modifier</button>${btnSure("Supprimer", "mpDel", { k }, "mpDel" + k)}</div></div>`).join("") || `<p class="mute">Aucun pour l'instant.</p>`}
+  </div>
+  <div class="card"><h3>${ed.k ? "Modifier le message préparé" : "Préparer un message secret"}</h3>
+    <label for="mpP">Pour qui ?</label><select id="mpP"${fr}><option value="">Choisis…</option>${js.map(j => `<option value="${j.id}" ${ed.pid === j.id ? "selected" : ""}>${esc(nomAff(j.id))}</option>`).join("")}<option value="tous" ${ed.pid === "tous" ? "selected" : ""}>Chaque joueur (le même texte, en secret)</option></select>
+    <label for="mpX">Texte</label><textarea id="mpX" style="min-height:100px" maxlength="1500"${fr}>${esc(ed.txt || "")}</textarea>
+    <div class="row" style="margin-top:8px"><button class="sm acc" data-a="mpSave">${ed.k ? "Enregistrer les modifications" : "Enregistrer"}</button>${ed.k ? `<button class="sm" data-a="mpNew">Annuler</button>` : ""}</div>
+  </div></div>`;
 }
 
 function mjAnnonce() {
@@ -1429,6 +1448,27 @@ function marquerLusMJ(pid) {
   if (Object.keys(up).length) S.db.update(sp(`msg/${pid}`), up);
 }
 A.mjEcrire = d => { S.ui.mt = "msg"; S.ui.msgPid = d.pid; marquerLusMJ(d.pid); };
+A.mpSave = async () => {
+  const pid = val("mpP"), txt = val("mpX");
+  if (!pid) return toast("Choisis le destinataire.");
+  if (!txt) return toast("Écris le texte du message.");
+  const k = S.ui.mpEdit?.k || uid();
+  const ancien = S.sess?.msgPrep?.[k];
+  await S.db.set(sp(`msgPrep/${k}`), { pid, txt, t: ancien?.t || Date.now() });
+  S.ui.mpEdit = null; S.ui.fresh = true; toast("Message préparé.");
+};
+A.mpNew = () => { S.ui.mpEdit = null; S.ui.fresh = true; };
+A.mpEdit = d => { const m = S.sess?.msgPrep?.[d.k]; if (!m) return; S.ui.mpEdit = { k: d.k, pid: m.pid, txt: m.txt }; S.ui.fresh = true; };
+A.mpDel = d => S.db.remove(sp(`msgPrep/${d.k}`));
+A.mpSend = async d => {
+  const m = S.sess?.msgPrep?.[d.k]; if (!m) return;
+  const ids = m.pid === "tous" ? joueurs().map(j => j.id) : [m.pid];
+  if (!ids.length || (m.pid !== "tous" && !S.sess?.info?.joueurs?.[m.pid])) return toast("Ce joueur n'existe plus dans la session.");
+  const t = Date.now();
+  for (const pid of ids) await S.db.push(sp(`msg/${pid}`), { de: "mj", txt: m.txt, t, lu: false });
+  await S.db.set(sp(`msgPrep/${d.k}/envoye`), t);
+  toast(m.pid === "tous" ? "Envoyé en secret à chaque joueur." : `Message envoyé à ${prenom(m.pid)}.`);
+};
 A.mjMsgSend = async () => {
   const pid = S.ui.msgPid; const el = document.getElementById("mjMsgIn"); const txt = (el?.value || "").trim(); if (!pid || !txt) return;
   el.value = ""; await S.db.push(sp(`msg/${pid}`), { de: "mj", txt, t: Date.now(), lu: false }); toast(`Message envoyé à ${prenom(pid)}.`);
