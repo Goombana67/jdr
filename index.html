@@ -132,7 +132,13 @@ const REGLAGES = {
 html{background:var(--bg)}
 body{margin:0;min-height:100vh;color:var(--txt);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   background:radial-gradient(1100px 520px at 50% -160px,rgba(255,122,47,.18),transparent 70%),radial-gradient(700px 420px at 110% 110%,rgba(74,163,223,.10),transparent 70%),var(--bg);background-attachment:fixed}
-#app{max-width:640px;margin:0 auto;padding:14px 14px 108px}
+#app{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 108px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:30;pointer-events:none}
+.topbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;margin:calc(-14px - env(safe-area-inset-top)) -14px 12px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:rgba(12,14,17,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar .retour{flex:0 0 auto;min-height:38px;padding:4px 12px;border-radius:10px;font-size:.92em;box-shadow:none}
+.topbar .tt{flex:1;min-width:0;line-height:1.2}
+.topbar .tt b{display:block;font-family:"Oswald",system-ui,sans-serif;font-size:1.05rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .tt span{display:block;font-size:.8em;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #app.large{max-width:1300px}
 #app.entre{animation:entre .25s ease-out}
 @keyframes entre{from{opacity:.25}to{opacity:1}}
@@ -221,7 +227,7 @@ body.secoue #app{animation:secoue .5s}
 @keyframes secoue{0%,100%{transform:none}20%{transform:translateX(-9px) rotate(-1deg)}40%{transform:translateX(8px) rotate(1deg)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
 .flashko{position:fixed;inset:0;pointer-events:none;z-index:55;background:radial-gradient(circle,rgba(229,72,77,0) 30%,rgba(229,72,77,.45));animation:fondu .7s ease-out forwards}
 @keyframes fondu{from{opacity:1}to{opacity:0}}
-#bulles{position:fixed;top:10px;right:10px;left:10px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+#bulles{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;left:10px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
 .bulle{display:flex;align-items:center;gap:10px;background:rgba(27,32,38,.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:14px;padding:8px 14px 8px 10px;box-shadow:0 10px 26px rgba(0,0,0,.5);font-size:.92em;max-width:320px;animation:entreBulle .35s cubic-bezier(.2,1.4,.4,1)}
 .bulle.reussi,.bulle.exploit{border-left-color:var(--ok)}.bulle.peu{border-left-color:var(--warn)}.bulle.rate,.bulle.pepin{border-left-color:var(--ko)}
 .bulle.sort{animation:sortBulle .45s ease-in forwards}
@@ -241,7 +247,7 @@ button.tab.on{background:linear-gradient(135deg,#ffa057,#ff7a2f 45%,#e8452c);col
 @keyframes pulse{50%{transform:scale(1.35);opacity:.7}}
 .banner{background:linear-gradient(135deg,rgba(255,122,47,.22),rgba(232,69,44,.12));border:1px solid rgba(255,122,47,.6);border-radius:14px;padding:10px 14px;margin:8px 0;font-weight:700;text-align:center}
 .banner.ko{background:linear-gradient(135deg,rgba(229,72,77,.25),rgba(229,72,77,.1));border-color:var(--ko)}
-.overlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 0,rgba(255,122,47,.18),transparent 60%),rgba(8,9,11,.96);z-index:20;overflow:auto;padding:22px 14px calc(30px + env(safe-area-inset-bottom));animation:entre .3s ease-out}
+.overlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 0,rgba(255,122,47,.18),transparent 60%),rgba(8,9,11,.96);z-index:20;overflow:auto;padding:calc(22px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom));animation:entre .3s ease-out}
 .overlay .in{max-width:560px;margin:0 auto}
 .grid{display:grid;gap:12px}
 @media(min-width:900px){.grid.g2{grid-template-columns:1fr 1fr}.cols{display:grid;grid-template-columns:260px 1fr;gap:14px}}
@@ -259,7 +265,7 @@ button.tab.on{background:linear-gradient(135deg,#ffa057,#ff7a2f 45%,#e8452c);col
 .msg.lui{background:var(--card2)}
 .msg.moi{background:linear-gradient(135deg,rgba(255,122,47,.28),rgba(232,69,44,.18));margin-left:auto}
 .msg.ferme{cursor:pointer;border:1px dashed var(--acc);animation:pulse 2s ease-in-out infinite}
-.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:rgba(37,43,51,.96);backdrop-filter:blur(8px);border:1px solid var(--acc);padding:10px 16px;border-radius:14px;z-index:40;max-width:92%;box-shadow:0 10px 26px rgba(0,0,0,.5);animation:entreBulle .3s ease-out}
+.toast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(37,43,51,.96);backdrop-filter:blur(8px);border:1px solid var(--acc);padding:10px 16px;border-radius:14px;z-index:40;max-width:92%;box-shadow:0 10px 26px rgba(0,0,0,.5);animation:entreBulle .3s ease-out}
 .demo{background:rgba(74,163,223,.12);border:1px solid rgba(74,163,223,.5);border-radius:12px;padding:8px 12px;font-size:.86em;margin-bottom:8px}
 .secret{background:#0b0d10;border:1px dashed rgba(255,122,47,.45);border-radius:12px;padding:10px 12px;white-space:pre-wrap}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 10px;font-size:.88em}
@@ -312,7 +318,7 @@ button.ic{min-width:36px;padding:0 8px}
 .seuils{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px}
 .seuils button{display:flex;flex-direction:column;align-items:center;padding:6px 2px;min-height:56px}
 .seuils button b{font-family:"Oswald",system-ui;font-size:1.3rem;line-height:1.1}
-.seuils button small{font-size:.66em;color:var(--mute);line-height:1.1;text-align:center}
+.seuils button small{font-size:.62em;hyphens:auto;-webkit-hyphens:auto;color:var(--mute);line-height:1.1;text-align:center}
 .seuils button.on small{color:#ffc9a3}
 .attrs-pick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .attrs-pick button{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:44px;padding:0 12px;text-align:left}
@@ -657,7 +663,7 @@ function render() {
   else if (!S.moi) h = vueSession();
   else if (S.moi.role === "mj") h = vueMJ();
   else h = vueJoueur();
-  if (S.ready && !S.conn) h = `<div class="banner ko">Hors ligne — reconnexion…</div>` + h;
+  if (S.ready && !S.conn) { const hl = `<div class="banner ko">Hors ligne — reconnexion…</div>`; const i = h.startsWith(`<div class="topbar">`) ? h.indexOf("</div></div>") + 12 : 0; h = h.slice(0, i) + hl + h.slice(i); }
   if (S.ui.toast) h += `<div class="toast">${esc(S.ui.toast.t)}</div>`;
   const pp = S.moi?.pid ? perso(S.moi.pid) : {};
   const cle = [S.sid, S.moi?.role, !!S.ui.login, S.ui.view, S.ui.tab, S.ui.mt, pp.etape, !!pp.metier, !!pp.termine, S.sess === undefined].join("|");
@@ -749,7 +755,9 @@ function vueJoueur() {
     ${(R.metiers.find(x => x.id === p.metier)?.objets || []).filter(o => o.cache).map(o => `<div class="card" style="text-align:left">${objTxt(o)}</div>`).join("")}
     <p class="mute">Personne d'autre ne le sait. À toi de voir si tu en parles, à qui, et quand.</p>
     <button class="big acc" data-a="surpriseOk">Je le garde pour moi</button></div></div>` : "";
-  return bandeauCompteur(false) + body + overlayChoix(pid) + surprise;
+  const qui = p.nom ? `${p.nom} · ${prenom(pid)}` : prenom(pid);
+  const barre = `<div class="topbar"><button class="retour" data-a="accueil">‹ Sessions</button><div class="tt"><b>${esc(S.sess.info?.nom || "")}</b><span>${esc(qui)}</span></div></div>`;
+  return barre + bandeauCompteur(false) + body + overlayChoix(pid) + surprise;
 }
 
 function vueChoixMetier(pid) {
@@ -978,7 +986,7 @@ function vueMJ() {
   const actif = !!S.sess?.choix?.actif;
   const t = S.ui.mt;
   const tabs = [["table", "🧭 Table"], ["des", "🎲 Dés"], ["msg", "✉️ Messages" + (unread ? `<span class="dot"></span>` : "")], ["choix", "🤫 Choix secrets" + (actif ? `<span class="dot"></span>` : "")], ["regles", "📜 Règles" + (S.ui.rd ? `<span class="dot"></span>` : "")], ["session", "⚙️ Session"]];
-  let h = `${demoBandeau()}<div class="row between"><h1><span class="badge-mj">MJ</span> ${esc(S.sess.info?.nom || "")}</h1><button class="sm" data-a="deco">Quitter la vue MJ</button></div>
+  let h = `${demoBandeau()}<div class="row between"><h1><span class="badge-mj">MJ</span> ${esc(S.sess.info?.nom || "")}</h1><div class="row"><button class="sm" data-a="accueil">‹ Sessions</button><button class="sm" data-a="deco">Quitter la vue MJ</button></div></div>
   <div class="tabs">${tabs.map(([k, l]) => `<button class="tab ${t === k ? "on" : ""}" data-a="mjTab" data-t="${k}">${l}</button>`).join("")}</div>
   ${bandeauCompteur(true)}`;
   if (t === "table") h += mjTable();
