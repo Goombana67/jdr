@@ -153,8 +153,9 @@ p{margin:.5em 0}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.nowrap{flex-wrap:nowrap}.grow{flex:1 1 140px}.between{justify-content:space-between}
 .g{color:var(--ok)}.c-reussi,.c-exploit{color:#8fe3a9}.c-peu{color:#ffd483}.c-rate,.c-pepin{color:#ff9f9a}
 
-#app{max-width:620px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
-#app.large{max-width:none;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+:root{--sb:env(safe-area-inset-bottom);--sg:max(16px,env(safe-area-inset-left));--sd:max(16px,env(safe-area-inset-right));--barre:calc(66px + var(--sb))}  /* --barre : hauteur prise en bas par les onglets */
+#app{max-width:620px;margin:0 auto;padding:0 var(--sd) calc(var(--barre) + 30px) var(--sg)}
+#app.large{max-width:none}
 #app.entre>.vue,#app.entre>main{animation:entre .28s ease-out}
 @keyframes entre{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
@@ -199,7 +200,8 @@ label.coche{display:flex;gap:10px;align-items:center;color:var(--txt);margin:10p
 /* décor illustré */
 .decor{position:relative;margin:0 calc(50% - 50vw);overflow:hidden}
 .decor,.affiche,.themes button{background:linear-gradient(var(--ciel1),var(--ciel2) 45%,var(--ciel3) 80%)}
-.decor p{max-width:230px}
+.decor p{max-width:250px;text-shadow:0 1px 8px var(--ciel1)}
+.decor.grand::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 420px 190px at max(150px,calc(50% - 190px)) calc(70px + env(safe-area-inset-top)),color-mix(in srgb,var(--ciel1) 92%,transparent) 35%,transparent)}
 .decor.moyen .tx.b{position:absolute;inset:auto 0 0;padding:50px 16px 10px;background:linear-gradient(transparent,var(--bg) 90%)}
 .decor svg.sc{position:absolute;inset:0;width:100%;height:100%;display:block}
 .decor .tx{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px 0}
@@ -213,6 +215,7 @@ label.coche{display:flex;gap:10px;align-items:center;color:var(--txt);margin:10p
 
 /* barre du haut et onglets */
 .haut{position:sticky;top:0;z-index:8;margin:0 -16px 14px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:var(--bg2)}
+.haut,.mjh{box-shadow:0 0 0 100vmax var(--bg2);clip-path:inset(0 -100vmax)}   /* la barre va d'un bord à l'autre de l'écran */
 .haut .l1{display:flex;align-items:center;gap:10px}
 .haut .retour{min-height:40px;padding:4px 14px 4px 8px;font-size:.94rem;border-radius:12px;display:flex;align-items:center;gap:2px;flex:none}
 .haut .qui{flex:1;line-height:1.15}.haut .qui b{display:block;font-size:1.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -223,10 +226,12 @@ label.coche{display:flex;gap:10px;align-items:center;color:var(--txt);margin:10p
 .p-vie{color:var(--vie)}.p-en{color:var(--en)}.p-ch{color:var(--ch)}
 .cpt{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--acc);color:var(--surAcc);font-weight:750;border-radius:14px;padding:8px 14px;margin:0 0 12px}
 .cpt .t{font-size:1.4rem;line-height:1}
-.nav{position:fixed;inset:auto 0 0;z-index:15;display:flex;background:var(--bg2);padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:4px}
-.nav button{position:relative;flex:1;background:none;color:var(--mute);font-size:.82rem;font-weight:650;padding:6px 2px 4px;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:14px;line-height:1.1}
+.nav{position:fixed;inset:auto 0 0;z-index:15;display:flex;background:var(--bg2);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + var(--sb)) max(6px,env(safe-area-inset-left));gap:2px;justify-content:center}
+.nav button{position:relative;flex:1 1 0;max-width:170px;background:none;color:var(--mute);font-size:.82rem;font-weight:650;padding:6px 2px 4px;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:14px;line-height:1.1}
 .nav .i{width:25px;height:25px}
 .nav button.on{color:var(--acc);background:var(--voile)}
+.nav .plusnav,.nav .nc{display:none}
+.menu{display:grid;gap:8px}.menu button{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;min-height:66px;background:var(--card);line-height:1.25}.menu button>span:first-of-type{flex:1}.menu .i{width:28px;height:28px;color:var(--acc)}.menu small{display:block;color:var(--mute);font-weight:500}.menu button.on{outline:2px solid var(--acc)}
 
 /* dés du joueur */
 .etp{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font-weight:700}.etp .mute{font-weight:500;font-size:.88rem}
@@ -283,7 +288,8 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:4px}details[ope
 .bul.moi,.convmj .bul.moi{margin-left:auto;background:color-mix(in srgb,var(--acc) 26%,var(--bg));border-radius:18px 18px 5px 18px}
 .bul small{display:block;color:var(--mute);font-size:.78rem;margin-bottom:2px}
 button.bul.clos{background:var(--acc);color:var(--surAcc);display:flex;gap:10px;align-items:center;font-weight:750}
-.saisie{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:flex-end;background:var(--bg);padding:10px 0}
+.filj{min-height:calc(100dvh - 400px)}
+.saisie{position:sticky;bottom:var(--barre);display:flex;gap:8px;align-items:flex-end;background:var(--bg);padding:10px 0}
 .saisie textarea{min-height:48px;height:48px;resize:none;border-radius:16px}.saisie button{width:52px;height:48px;padding:0;display:grid;place-items:center}
 .creux{text-align:center;color:var(--mute);padding:38px 20px}.creux .i{width:44px;height:44px;opacity:.6;display:block;margin:0 auto 10px}
 
@@ -298,7 +304,7 @@ button.bul.clos{background:var(--acc);color:var(--surAcc);display:flex;gap:10px;
 
 /* création */
 .avance{display:flex;gap:5px;margin:0 0 16px}.avance i{flex:1;height:6px;border-radius:3px;background:var(--card2)}.avance i.f{background:var(--acc)}
-.pied{position:fixed;inset:auto 0 0;z-index:9;background:var(--bg2);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.pied{position:fixed;inset:auto 0 0;z-index:9;background:var(--bg2);padding:10px var(--sd) calc(10px + var(--sb)) var(--sg)}
 .pied>div{max-width:588px;margin:0 auto;display:flex;gap:10px}.pied button{margin:0}
 .pied .ret{width:60px;flex:none}
 .reste{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:5;background:var(--acc);color:var(--surAcc);border-radius:14px;padding:8px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.reste .t{font-size:1.5rem;line-height:1.1}
@@ -322,7 +328,7 @@ button.bul.clos{background:var(--acc);color:var(--surAcc);display:flex;gap:10px;
 .demande .duod{display:flex;justify-content:center;gap:34px;margin:18px 0 10px}
 
 /* plein écran : choix secret, annonce, surprise */
-.ecran{position:fixed;inset:0;z-index:24;overflow:auto;background:var(--bg);padding:calc(28px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));display:flex}
+.ecran{position:fixed;inset:0;z-index:24;overflow:auto;background:var(--bg);padding:calc(28px + env(safe-area-inset-top)) var(--sd) calc(28px + var(--sb)) var(--sg);display:flex}
 .ecran.neuf{animation:fondu .25s}
 .ecran .in{width:100%;max-width:540px;margin:auto}
 .ecran h1{font-size:2.2rem}
@@ -357,11 +363,11 @@ button.bul.clos{background:var(--acc);color:var(--surAcc);display:flex;gap:10px;
 #bulles{position:fixed;top:calc(100px + env(safe-area-inset-top));right:10px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
 .bulle{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:16px;padding:8px 16px 8px 10px;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:.94rem;line-height:1.25;max-width:320px;animation:arrive .3s ease-out}
 .sort{animation:part .4s ease-in forwards!important}@keyframes arrive{from{transform:translateX(50px);opacity:0}}@keyframes part{to{transform:translateX(50px);opacity:0}}
-#popmj{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));right:14px;z-index:46;display:flex;flex-direction:column-reverse;gap:10px;width:300px;max-width:calc(100vw - 28px)}
+#popmj{position:fixed;bottom:calc(var(--barre) + 18px);right:max(14px,env(safe-area-inset-right));z-index:46;display:flex;flex-direction:column-reverse;gap:10px;width:300px;max-width:calc(100vw - 28px)}
 .popj{background:var(--card2);border-radius:20px;padding:12px 14px;box-shadow:0 12px 34px rgba(0,0,0,.55);cursor:pointer;animation:arrive .3s ease-out;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center}
 .popj .die{width:56px;height:56px}.popj .t{font-size:2.1rem;line-height:1}.popj .r{text-align:right;font-weight:750;line-height:1.15}.popj .bas{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}.popj .bas button{flex:1}
 body:has(.fond) #popmj{z-index:20}
-#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:var(--txt);color:var(--bg);font-weight:650;padding:11px 18px;border-radius:14px;width:max-content;max-width:88vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:fondu .2s}
+#toast{position:fixed;left:50%;bottom:calc(var(--barre) + 26px);transform:translateX(-50%);z-index:50;background:var(--txt);color:var(--bg);font-weight:650;padding:11px 18px;border-radius:14px;width:max-content;max-width:88vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:fondu .2s}
 .effet{position:fixed;left:0;right:0;top:32%;z-index:48;text-align:center;pointer-events:none;font-size:5rem;font-weight:800;animation:envol 1.7s ease-out forwards;display:flex;align-items:center;justify-content:center;gap:10px}
 .effet .i{width:76px;height:76px}@keyframes envol{0%{transform:scale(.4);opacity:0}18%{transform:scale(1.15);opacity:1}30%{transform:none}70%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
 .eclair{position:fixed;inset:0;z-index:47;pointer-events:none;box-shadow:inset 0 0 0 14px var(--k);animation:eteint .9s ease-out forwards}@keyframes eteint{to{opacity:0}}
@@ -372,7 +378,6 @@ body:has(.fond) #popmj{z-index:20}
 .mjh .nomS{flex:1 1 120px;font-size:1.35rem;font-weight:700;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mjh button{min-height:42px}
 .cptmj{display:flex;align-items:center;background:var(--card2);border-radius:14px;padding-left:4px}.cptmj button{background:none;padding:0 10px}.cptmj .val{font-size:1.35rem;min-width:34px;text-align:center;font-weight:700}.cptmj .nomc{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mjnav button{min-width:58px}
 .mjt{display:grid;gap:16px;align-items:start}
 .cartes{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
 .cmj{background:var(--card);border-radius:20px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
@@ -401,15 +406,52 @@ button.secretb{background:#3b3170;color:#e6e0ff}
 .sous{background:var(--card2);border-radius:16px;padding:12px 14px;margin:10px 0}
 .reg-l{margin:6px 0}
 @media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.cartes{grid-template-columns:1fr 1fr}.decor.grand{height:380px}.decor h1{font-size:3.6rem}.joueurs{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+.g2j .seuilt{margin-top:14px}
+@media(min-width:1500px){.cartes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+@media(min-width:600px) and (max-width:999px) and (min-height:501px){:root{--barre:calc(78px + var(--sb))}.nav{gap:4px}
+  .mjh{flex-wrap:nowrap;gap:8px}.mjh>*{flex-shrink:0}.mjh .nomS{flex:1 1 60px}.mjh>.sm:not(.acc) .i{display:none}}
+/* téléphone tenu droit : le MJ garde 4 onglets sous le pouce, le reste passe dans « Plus » */
+@media(max-width:599px){
+  .nav .loin,.nav .nl{display:none}.nav .plusnav{display:flex}.nav .nc{display:block}
+  .mjh{gap:7px}.mjh .lib{display:none}.mjh .retour{padding:0;width:42px;justify-content:center}.mjh .nomS{flex-basis:calc(100% - 130px)}
+  .mjh>.sm{flex:1 1 auto;padding:4px 7px;font-size:.88rem;white-space:nowrap}.mjh>.sm:not(.acc) .i{display:none}.mjh .cptmj{flex:1 1 100%}.mjh .cptmj .nomc{flex:1;max-width:none;text-align:left}
+  .cmj .tc b{font-size:1.08rem}
+}
+@media(max-width:360px){.nav button{font-size:.76rem}.tabl{font-size:.8rem}.tabl th,.tabl td{padding-left:2px;padding-right:2px}.mjh>.sm{font-size:.82rem;padding:4px 5px}.mjh>.sm .i{display:none}.cmj .tc [data-type=fichemj].ico{display:none}}
+
+/* grand écran, ou téléphone couché : les onglets passent à gauche et le contenu prend toute la largeur */
+@media(min-width:1000px),(min-width:560px) and (max-height:500px){
+  :root{--rail:calc(92px + env(safe-area-inset-left));--barre:0px}
+  .nav{inset:0 auto 0 0;width:var(--rail);flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 8px calc(10px + var(--sb)) calc(8px + env(safe-area-inset-left));justify-content:flex-start;gap:6px;overflow-y:auto}
+  .nav button{flex:0 0 auto;max-width:none;min-height:66px;justify-content:center}
+  #app.large,#app.jeu{padding-left:calc(var(--rail) + 18px);padding-right:max(18px,env(safe-area-inset-right));padding-bottom:calc(24px + var(--sb))}
+  #app.jeu{max-width:calc(1120px + var(--rail))}#app.jeu.etroit{max-width:calc(800px + var(--rail))}
+  .haut{display:flex;align-items:center;gap:20px}.haut .l1{flex:1}.jeu .hud{width:auto;flex:none;gap:22px;padding:4px 8px}
+  .jeu .g2j{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;align-items:start}.jeu .g2j .seuilt{margin-top:0}.jeu .jetsj>.card:only-child{grid-column:1/-1}
+  .jeu .g2j>div>.card:first-child{margin-top:4px}
+  .filj{min-height:calc(100dvh - 260px)}
+}
 @media(min-width:1000px){
-  #app.large{padding:0 18px 24px 110px}#app.large .mjh{margin:0 -18px 14px;padding-left:18px;padding-right:18px}
-  .nav.mjnav{inset:0 auto 0 0;width:92px;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 8px 10px calc(8px + env(safe-area-inset-left));justify-content:flex-start;gap:6px}
-  .mjnav button{flex:0 0 auto;min-height:66px;justify-content:center}
   .mjt{grid-template-columns:minmax(0,1fr) 272px}.g3{grid-template-columns:230px minmax(0,1fr) 340px}.g3 .convs{grid-template-columns:1fr}
-  #popmj{bottom:16px}
+  .jeu .places{grid-template-columns:1fr 1fr}
 }
 @media(min-width:1000px) and (max-width:1130px){.mjt{grid-template-columns:minmax(0,1fr) 236px}.cmj .tc [data-type=fichemj].ico{display:none}}
-@media(max-width:560px){.mjh .acc{flex:1 1 100%}}
+@media(min-width:560px) and (max-height:500px){   /* téléphone couché : tout se resserre en hauteur */
+  :root{--rail:calc(72px + env(safe-area-inset-left))}
+  .nav{padding:calc(4px + env(safe-area-inset-top)) 4px calc(4px + var(--sb)) calc(4px + env(safe-area-inset-left));gap:2px;justify-content:space-around}
+  .nav button{min-height:0;flex:1 1 0;padding:2px;font-size:.76rem}.nav .loin,.nav .nl{display:none}.nav .plusnav{display:flex}.nav .nc{display:block}
+  .mjh .lib,.jeu .haut .lib{display:none}.mjh .retour,.jeu .haut .retour{padding:0;width:42px;justify-content:center}
+  .mjh>.sm{padding:4px 10px;font-size:.88rem;white-space:nowrap}.mjh>.sm:not(.acc) .i{display:none}.mjh .nomS{flex-basis:60px;font-size:1.2rem}.mjh{gap:7px;flex-wrap:nowrap}.mjh>*{flex-shrink:0}.mjh .nomS{flex-shrink:1}.cmj .tc [data-type=fichemj].ico{display:none}
+  .haut,.mjh{margin-bottom:10px}.hmsg{font-size:1.4rem}.filj{min-height:calc(100dvh - 190px)}
+  .decor.grand,.decor.moyen{height:180px}.decor h1{font-size:2.2rem}.joueurs{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  .attrs button{min-height:48px}.fond{align-items:center;padding:8px var(--sd) 8px var(--sg)}.feuille{max-height:calc(100dvh - 16px);border-radius:22px}
+  #scene.fini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;gap:4px 24px;padding-top:10px;padding-bottom:10px}
+  #scene{--c:min(60dvh,34vw)}#scene.fini canvas{grid-column:1;grid-row:1/-1;justify-self:center;align-self:center}
+  #scene.fini .sur{grid-row:2}#scene.fini .res{grid-row:3;min-height:0}#scene.fini .bts{grid-row:4;margin-top:8px}#scene.fini>div{grid-column:2;justify-self:center}
+  #scene .tot{font-size:4.2rem}
+  .code{max-width:640px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:center;padding-top:calc(8px + env(safe-area-inset-top))}.code>*{grid-column:1}.code .pave{grid-column:2;grid-row:1/9;gap:7px}.code .pave button{height:56px}.code .av.xl{display:none}.code .pts4{margin:8px 0}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
@@ -452,6 +494,7 @@ const ICO = {
   coeur: '<path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0112 6.5a4.8 4.8 0 019 2.3C21 15 12 20.5 12 20.5z"/>',
   eclair: '<path d="M13.5 2L4.5 13.5h6L9.5 22l10-12.5h-6.5z"/>',
   trefle: '<path d="M12 12c-5 1-8-1-7.5-4S9 4.5 12 12c-1-5 1-8 4-7.5S19.5 9 12 12c5-1 8 1 7.5 4S15 19.5 12 12c1 5-1 8-4 7.5S4.5 15 12 12z"/>',
+  points: '<circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/>',
   gauche: '<path d="M15 5l-7 7 7 7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', plus: '<path d="M12 5v14M5 12h14"/>', ok: '<path d="M5 13l4.5 4.5L19 7"/>',
   oeil: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   oeilno: '<path d="M4 4l16 16M9.5 5.3A10 10 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3 3.8M6 7a16 16 0 00-4 5s3.5 7 10 7a10 10 0 004-.8"/>',
@@ -951,7 +994,7 @@ function render() {
   appliquerTheme(ses);
   const pp = S.moi?.pid ? perso(S.moi.pid) : {};
   const cle = [S.sid, S.moi?.role, !!S.ui.login, S.ui.view, S.ui.tab, S.ui.mt, pp.etape, !!pp.metier, !!pp.termine, S.sess === undefined].join("|");
-  const large = S.moi?.role === "mj" && !S.ui.login && S.sess ? "large" : "";
+  const large = !S.sess || S.ui.login || !NAV ? "" : S.moi?.role === "mj" ? "large" : "jeu" + (S.ui.tab === "sac" || S.ui.tab === "msg" ? " etroit" : "");
   const nu = sansNeuf(h);
   if (nu !== Hprec || cle !== S.cleVue) {   // rien de changé à l'écran : on ne touche à rien (animations et saisie préservées)
     const k = capture();
@@ -990,7 +1033,7 @@ function vueAccueil() {
 const choixTheme = (act, actuel) => { Object.keys(THEMES).forEach(chargerPolice); return `<div class="themes">${Object.entries(THEMES).map(([k, t]) => `<button class="${theme(actuel) === k ? "on" : ""}" data-theme="${k}" data-a="${act}" data-v="${k}" aria-pressed="${theme(actuel) === k}">${decor(k)}<span class="t">${t.nom}</span></button>`).join("")}</div>`; };
 function vueNouvelleSession() {
   const ses = sessionsTriees();
-  return `<div class="haut"><div class="l1"><button class="retour" data-a="accueil">${ic("gauche")}Sessions</button><div class="qui"><b class="t">Nouvelle session</b></div></div></div>
+  return `<div class="haut"><div class="l1"><button class="retour" data-a="accueil" aria-label="Sessions">${ic("gauche")}<span class="lib">Sessions</span></button><div class="qui"><b class="t">Nouvelle session</b></div></div></div>
   <div class="vue"><!--reseau-->
     <label for="nsNom">Nom de la session</label><input id="nsNom" maxlength="50" placeholder="Donjon du samedi">
     <label>Ambiance</label>${choixTheme("nsTheme", S.ui.nsTheme)}
@@ -1032,7 +1075,7 @@ function vueLogin() {
 function vueJoueur() {
   const pid = moiPid(), p = perso(pid), jeu = p.metier && p.termine;
   const c = S.sess?.cpt;
-  const barre = `<div class="haut"><div class="l1"><button class="retour" data-a="accueil">${ic("gauche")}Sessions</button><div class="qui"><b class="t">${esc(nomCourt(pid))}</b><span>${esc(S.sess.info?.nom || "")}${p.nom ? " · " + esc(prenom(pid)) : ""}</span></div>${S.demo ? `<span class="pill">Démo</span>` : ""}</div>
+  const barre = `<div class="haut"><div class="l1"><button class="retour" data-a="accueil" aria-label="Sessions">${ic("gauche")}<span class="lib">Sessions</span></button><div class="qui"><b class="t">${esc(nomCourt(pid))}</b><span>${esc(S.sess.info?.nom || "")}${p.nom ? " · " + esc(prenom(pid)) : ""}</span></div>${S.demo ? `<span class="pill">Démo</span>` : ""}</div>
     ${jeu ? `<button class="hud" data-a="tab" data-t="fiche" aria-label="Voir ma fiche">${estMort(p) ? `<span class="pill ko">${ic("crane")}Mort</span>` : ""}${pips("coeur", vieDe(p), R.vie.max, "p-vie")}${pips("eclair", enDe(p), R.energie.max, "p-en")}<span class="pips p-ch" aria-label="${p.chance || 0} de Chance">${ic("trefle", "plein")}${p.chance || 0}</span></button>` : ""}</div>`;
   const cpt = c?.nom && c.vis ? `<div class="cpt">${esc(c.nom)}<span class="t">${c.val ?? 0}${c.max ? " / " + c.max : ""}</span></div>` : "";
   const body = !p.metier ? vueChoixMetier(pid) : !p.termine ? vueCreation(pid, p) : vueJeu(pid, p);
@@ -1101,7 +1144,11 @@ function vueJeu(pid, p) {
   NAV = navBarre("nav", "tab", t, [["des", "d20", "Dés"], ["fiche", "fiche", "Fiche"], ["sac", "sac", "Sac", trop ? "!" : 0], ["msg", "msg", "Messages", nonLus]]);
   return t === "des" ? ongletDes(pid, p) : t === "fiche" ? ongletFiche(pid, p) : t === "sac" ? ongletSac(pid, p) : ongletMsg(pid);
 }
-const navBarre = (cls, act, t, l) => `<nav class="${cls}">${l.map(([k, i, n, d]) => `<button class="${t === k ? "on" : ""}" data-a="${act}" data-t="${k}"${t === k ? ' aria-current="page"' : ""}>${ic(i)}${n}${d ? `<span class="dot">${d === true ? "" : d}</span>` : ""}</button>`).join("")}</nav>`;
+/* un onglet : [clé, icône, nom, pastille, nom court pour les petits écrans, 1 s'il passe dans « Plus » sur téléphone] */
+const pastille = d => d ? `<span class="dot">${d === true ? "" : d}</span>` : "";
+const navBarre = (cls, act, t, l) => { const plus = l.filter(x => x[5]);
+  return `<nav class="${cls}">${l.map(([k, i, n, d, court, loin]) => `<button class="${t === k ? "on" : ""}${loin ? " loin" : ""}" data-a="${act}" data-t="${k}" aria-label="${n}"${t === k ? ' aria-current="page"' : ""}>${ic(i)}${court ? `<span class="nl">${n}</span><span class="nc">${court}</span>` : n}${pastille(d)}</button>`).join("")}${plus.length
+    ? `<button class="plusnav${plus.some(x => x[0] === t) ? " on" : ""}" data-a="ouvrir2" data-type="plus" data-t="plus">${ic("points")}Plus${pastille(plus.find(x => x[3])?.[3])}</button>` : ""}</nav>`; };
 
 const boutonsSeuils = (act, on) => `<div class="seuils">${R.seuils.map(x => `<button class="${on === x.v ? "on" : ""}" data-a="${act}" data-v="${x.v}"><b>${x.v}</b><small>${esc(x.nom)}</small></button>`).join("")}</div>`;
 const boutonsAttrs = (act, on, p) => `<div class="attrs">${ATTRS.map(a => { const v = p ? p.attr?.[a.id] || 0 : null;
@@ -1110,17 +1157,17 @@ const boutonsAttrs = (act, on, p) => `<div class="attrs">${ATTRS.map(a => { cons
 function ongletDes(pid, p) {
   const mort = estMort(p), a = mort ? null : attrById(S.ui.attr), m = metierById(p.metier), L = S.ui.last, ch = p.chance || 0, sig = m?.signature.nom && !mort;
   const dem = S.sess?.demandes?.[pid];
-  return `${dem ? `<button class="big acc" data-a="demRouvrir">Le MJ attend ton jet</button>` : ""}
+  return `<div class="g2j"><div>${dem ? `<button class="big acc" data-a="demRouvrir">Le MJ attend ton jet</button>` : ""}
   ${mort ? `<div class="note">${ic("crane")} Ton personnage est mort, mais tu joues encore : lance les dés pour les adversaires.</div>`
     : ATTRS.length ? `<p class="etp">Attribut <span class="mute">celui que le MJ demande</span></p>${boutonsAttrs("attrPick", S.ui.attr, p)}` : ""}
-  <p class="etp" style="margin-top:14px">Seuil <span class="mute">celui que le MJ annonce</span></p>${boutonsSeuils("seuil", S.ui.seuil)}
+  </div><div><p class="etp seuilt">Seuil <span class="mute">celui que le MJ annonce</span></p>${boutonsSeuils("seuil", S.ui.seuil)}
   <button class="big acc lancer" data-a="d20">${ic("d20")}<span>Lancer le d${DES.action}<br><small>${a ? `${esc(a.nom)} +${p.attr?.[a.id] || 0}` : "sans attribut"} · seuil ${S.ui.seuil}</small></span></button>
   <div class="duo"><button data-a="deLibre" data-f="${DES.combien}">${ic("de")}<span>Lancer le d${DES.combien}<small>combien ?</small></span></button>
     ${sig ? `<button data-a="ouvrirSig">${ic("etoile", "plein")}<span>${esc(m.signature.nom)}<small>−${R.signatureCout} énergie</small></span></button>` : ""}</div>
   ${R.des.length ? `<div class="libres">${R.des.map(f => `<button data-a="deLibre" data-f="${f}">d${f}</button>`).join("")}</div>` : ""}
-  ${L ? `<div class="card"><h3>Ton dernier jet</h3><div class="row nowrap">${de(DES.action, L.brut, L.res)}<div class="grow"><b class="c-${L.res}">${L.brut + L.bonus} · ${LAB[L.res]}</b><div class="mute mini">${detailJet(L)}</div></div>
+  </div></div><div class="g2j jetsj">${L ? `<div class="card"><h3>Ton dernier jet</h3><div class="row nowrap">${de(DES.action, L.brut, L.res)}<div class="grow"><b class="c-${L.res}">${L.brut + L.bonus} · ${LAB[L.res]}</b><div class="mute mini">${detailJet(L)}</div></div>
     ${ch > 0 && L.res !== "exploit" ? `<button class="sm" data-a="relance">${ic("trefle", "plein")} Relancer</button>` : ""}</div></div>` : ""}
-  <div class="card"><h3>Jets de la table</h3>${fil(8)}</div>`;
+  <div class="card"><h3>Jets de la table</h3>${fil(8)}</div></div>`;
 }
 const detailJet = L => `${L.relance ? `Relance : ${L.b1} et ${L.b2}, on garde ${L.brut}` : `d${DES.action} : ${L.brut}`}${L.attrNom ? ` + ${esc(L.attrNom)} ${L.bonus}` : ""} · seuil ${L.seuil}`;
 
@@ -1144,15 +1191,15 @@ function ongletFiche(pid, p) {
   const m = metierById(p.metier), pk = S.ui.peek, ch = p.chance || 0;
   const etat = estMort(p) ? `<div class="note ko">${ic("crane")} Ton personnage est mort. Tu restes à la table : tu joues les adversaires et les PNJ avec le MJ.</div>`
     : aTerre(p) ? `<div class="note ko">À terre ! Sans soins avant la fin de la scène, ou au prochain coup, c'est fini.</div>` : "";
-  return `<div class="tete">${avatarJ(pid, "xl")}<div><h1>${esc(nomCourt(pid))}</h1><p class="mute" style="margin:2px 0 0">${esc(m?.nom || "")} · ${ch} relance${ch > 1 ? "s" : ""} sur ${p.chanceMax ?? 0}</p></div></div>${etat}
+  return `<div class="g2j"><div><div class="tete">${avatarJ(pid, "xl")}<div><h1>${esc(nomCourt(pid))}</h1><p class="mute" style="margin:2px 0 0">${esc(m?.nom || "")} · ${ch} relance${ch > 1 ? "s" : ""} sur ${p.chanceMax ?? 0}</p></div></div>${etat}
   <div class="devoile">
     <button data-a="peekT" data-k="statut" aria-live="polite">${pk.statut ? `<span>${p.infecte ? "Infecté" : "Rien à signaler"}</span><small>se cache tout seul</small>` : `<span>${ic("oeil")} Mon statut</span><small>touche pour voir</small>`}</button>
     <button data-a="peek" data-k="secret" aria-expanded="${!!pk.secret}"><span>${ic(pk.secret ? "oeilno" : "cadenas")} Mon secret</span><small>${pk.secret ? "touche pour cacher" : "touche pour lire"}</small></button></div>
   ${pk.secret ? `<div class="puits" style="margin-top:10px">${esc(m?.secret || "Aucun secret.")}</div>` : ""}
   ${m?.signature.nom ? `<div class="card"><h3>${ic("etoile", "plein")}${esc(m.signature.nom)}</h3><p style="margin-top:0">${esc(m.signature.effet)}</p><p class="mute mini">${esc(R.signatureRegle)}</p>${estMort(p) ? "" : `<button class="sm acc" data-a="ouvrirSig">Utiliser ma signature</button>`}</div>` : ""}
   <div class="card"><h3>Compétences</h3><div class="liste">${compsDe(p).map(id => { const c = compById(id); return c ? `<div><b>${esc(c.nom)}</b><br><span class="mute">${esc(c.desc)}</span></div>` : ""; }).join("") || `<p class="mute">Aucune.</p>`}</div></div>
-  <div class="card"><h3>Attributs</h3>${jauges(p)}</div>
-  ${p.histoire ? `<details class="card" data-k="hist" ${S.ui.rOpen.hist ? "open" : ""}><summary>Mon histoire</summary><div style="white-space:pre-wrap">${esc(p.histoire)}</div></details>` : ""}
+  </div><div><div class="card"><h3>Attributs</h3>${jauges(p)}</div>
+  ${p.histoire ? `<details class="card" data-k="hist" ${S.ui.rOpen.hist ? "open" : ""}><summary>Mon histoire</summary><div style="white-space:pre-wrap">${esc(p.histoire)}</div></details>` : ""}</div></div>
   <button class="big nu" data-a="deco">Changer de joueur</button>`;
 }
 
@@ -1179,8 +1226,8 @@ function filMessages(pid, vueMJ) {
 const nbMsg = pid => ents(S.sess?.msg?.[pid]).length;
 const saisie = (id, act, ph) => `<div class="saisie"><textarea id="${id}" rows="1" placeholder="${ph}" aria-label="${ph}"></textarea><button class="acc" data-a="${act}" aria-label="Envoyer">${ic("envoi")}</button></div>`;
 function ongletMsg(pid) {
-  return `<h1>Messages secrets</h1><p class="mute mini" style="margin-top:-4px">${ic("cadenas")} Entre toi et le MJ, personne d'autre.</p>
-  <div data-bas="j${pid}-${nbMsg(pid)}" style="min-height:calc(100dvh - 400px)">${filMessages(pid, false)}</div>${saisie("msgIn", "msgSend", "Écrire au MJ")}`;
+  return `<h1 class="hmsg">Messages secrets</h1><p class="mute mini" style="margin-top:-4px">${ic("cadenas")} Entre toi et le MJ, personne d'autre.</p>
+  <div data-bas="j${pid}-${nbMsg(pid)}" class="filj">${filMessages(pid, false)}</div>${saisie("msgIn", "msgSend", "Écrire au MJ")}`;
 }
 
 /* ---------- plein écran côté joueur ---------- */
@@ -1307,14 +1354,17 @@ F.fprep = ({ k }) => { const ed = (k && S.sess?.msgPrep?.[k]) || {};
 
 /* ---------- vue MJ ---------- */
 const nonLusMJ = pid => ents(S.sess?.msg?.[pid]).filter(([, m]) => m.de === "j" && !m.lu).length;
+const ongletsPlus = () => [["annonce", "Message général", "S'affiche sur tous les téléphones", S.sess?.annonces?.actif ? "1" : 0],
+  ["regles", "Règles", "Attributs, compétences, métiers, seuils", S.ui.rd ? "!" : 0], ["session", "Session", "Lien à envoyer, joueurs, ambiance"]];
+F.plus = () => ({ titre: "Plus", corps: `<div class="menu">${ongletsPlus().map(([k, n, d, p]) => `<button class="${S.ui.mt === k ? "on" : ""}" data-a="mjTab" data-t="${k}">${ic(k)}<span>${n}<small>${d}</small></span>${p ? `<span class="pill ko">${p === "!" ? "à enregistrer" : "affiché"}</span>` : ""}</button>`).join("")}</div>` });
 function vueMJ() {
   const t = S.ui.mt, c = S.sess?.cpt, unread = joueurs().reduce((s, j) => s + nonLusMJ(j.id), 0);
-  NAV = navBarre("nav mjnav", "mjTab", t, [["table", "table", "Table"], ["des", "d20", "Dés"], ["msg", "msg", "Messages", unread], ["choix", "choix", "Choix secrets", S.sess?.choix?.actif ? "1" : 0], ["annonce", "annonce", "Message général", S.sess?.annonces?.actif ? "1" : 0], ["regles", "regles", "Règles", S.ui.rd ? "!" : 0], ["session", "session", "Session"]]);
+  NAV = navBarre("nav mjnav", "mjTab", t, [["table", "table", "Table"], ["des", "d20", "Dés"], ["msg", "msg", "Messages", unread], ["choix", "choix", "Choix secrets", S.sess?.choix?.actif ? "1" : 0, "Choix"], ...ongletsPlus().map(([k, n, , d]) => [k, k, n, d, "", 1])]);
   const cpt = c?.nom ? `<div class="cptmj"><button class="nomc" data-a="ouvrir2" data-type="compteur">${esc(c.nom)}</button><button data-a="cpt" data-d="-1" aria-label="Moins">−</button><span class="val t">${c.val ?? 0}${c.max ? "/" + c.max : ""}</span><button data-a="cpt" data-d="1" aria-label="Plus">+</button><button data-a="cptVis" aria-label="${c.vis ? "Visible par les joueurs" : "Caché aux joueurs"}">${ic(c.vis ? "oeil" : "oeilno")}</button></div>`
     : `<button class="sm" data-a="ouvrir2" data-type="compteur">${ic("cpt")} Compteur</button>`;
   const enJeu = joueurs().some(j => perso(j.id).termine);
   const h = t === "table" ? mjTable() : t === "des" ? mjDes() : t === "msg" ? mjMsg() : t === "choix" ? mjChoix() : t === "annonce" ? mjAnnonce() : t === "regles" ? mjRegles() : mjSession();
-  return `<header class="mjh"><button class="retour" data-a="accueil">${ic("gauche")}Sessions</button><div class="nomS t">${esc(S.sess.info?.nom || "")}</div>${S.demo ? `<span class="pill">Démo</span>` : ""}${cpt}${enJeu ? `<button class="sm" data-a="ouvrir2" data-type="groupe">${ic("groupe")} Groupe</button><button class="acc sm" data-a="demander">${ic("d20")} Demander un jet</button>` : ""}</header>
+  return `<header class="mjh"><button class="retour" data-a="accueil" aria-label="Sessions">${ic("gauche")}<span class="lib">Sessions</span></button><div class="nomS t">${esc(S.sess.info?.nom || "")}</div>${S.demo ? `<span class="pill">Démo</span>` : ""}${cpt}${enJeu ? `<button class="sm" data-a="ouvrir2" data-type="groupe">${ic("groupe")} Groupe</button><button class="acc sm" data-a="demander">${ic("d20")} Demander un jet</button>` : ""}</header>
   <main><!--reseau-->${h}</main>${feuille()}`;
 }
 
@@ -1594,7 +1644,7 @@ A.csOk = async () => {
 A.ovClose = d => { S.ui.hideOv = d.k; };
 
 /* MJ */
-A.mjTab = d => { S.ui.mt = d.t; S.basVu = null; window.scrollTo(0, 0); if (d.t === "msg" && S.ui.msgPid) marquerLusMJ(S.ui.msgPid); };
+A.mjTab = d => { S.ui.mt = d.t; S.ui.sheet = null; S.basVu = null; window.scrollTo(0, 0); if (d.t === "msg" && S.ui.msgPid) marquerLusMJ(S.ui.msgPid); };
 A.mjStat = async d => {
   const p = perso(d.pid); const cur = d.s === "vie" ? vieDe(p) : d.s === "energie" ? enDe(p) : (p.chance || 0);
   const max = d.s === "vie" ? R.vie.max : d.s === "energie" ? R.energie.max : 9;
@@ -1931,6 +1981,12 @@ A.sesTheme = async d => { await S.db.update("", { [`s/${S.sid}/info/theme`]: d.v
 function signalerModif() { document.querySelectorAll('[data-a="rSave"],[data-a="rCancel"]').forEach(b => { b.disabled = false; }); const n = document.getElementById("rNote"); if (n) n.hidden = false; }
 A.rCancel = () => { document.activeElement?.blur?.(); S.ui.rd = null; Hprec = null; };
 A.rDe = d => { const b = brouillon(), f = +d.f, l = b.des || []; b.des = l.includes(f) ? l.filter(n => n !== f) : [...l, f].sort((p, q) => p - q); };
+
+/* à l'ordinateur, Entrée envoie le message (Maj + Entrée pour aller à la ligne) */
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || e.shiftKey || e.isComposing || !e.target.closest?.(".saisie") || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  e.preventDefault(); e.target.closest(".saisie").querySelector("[data-a]").click();
+});
 
 /* ---------- écoute des touches ---------- */
 document.addEventListener("click", async e => {
