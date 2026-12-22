@@ -289,7 +289,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:4px}details[ope
 .socle>button{position:absolute;right:10px;top:10px}
 .pose{height:190px!important;margin:0 0 12px}
 button.pose{text-align:left}button.pose>.bonh{left:4%;transform:none}.pose .qui{position:absolute;inset:auto 0 0;padding:46px 16px 12px 46%;background:linear-gradient(transparent,var(--bg) 92%);line-height:1.2}.pose .qui b{display:block;font-size:1.7rem;line-height:1.05;overflow-wrap:anywhere}.pose .qui small{font-weight:600}.pose>.pill{position:absolute;right:10px;top:10px}
-.familles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}.familles button{padding:6px 1px;font-size:.84rem;background:var(--card)}.familles button.on{background:var(--acc);color:var(--surAcc)}
+.familles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}.familles button{padding:6px 1px;font-size:.84rem;background:var(--card)}.familles button.on{background:var(--acc);color:var(--surAcc)}
 .tons{display:flex;flex-wrap:wrap;gap:10px;margin:4px 4px 14px}.tons button{width:34px;height:34px;min-height:0;border-radius:50%;padding:0;background:var(--c);box-shadow:0 0 0 3px var(--bg2),0 0 0 4.5px var(--card2)}.tons button.on{background:var(--c);box-shadow:0 0 0 3px var(--bg2),0 0 0 6px var(--acc)}
 .pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
 .pieces button{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:6px 3px 8px;font-size:.82rem;line-height:1.15;background:var(--card);overflow:hidden;border-radius:16px}.pieces .bonh{width:100%;height:84px;pointer-events:none}
@@ -797,8 +797,8 @@ function popJet(k, j) {
 
 /* ---------- petit personnage ----------
    Un personnage est un petit objet, rangé dans la fiche (p/<joueur>/look) :
-   p peau, v expression, f barbe, d détail, h coiffure, c couleur des cheveux, t tenue, j couleur de la tenue (0 : celle du joueur), k couvre-chef, m en main.
-   t, k et m sont des noms de pièces (« blouson-en-cuir »), les autres des numéros dans leur liste : on ne change ni l'ordre ni les noms, on ajoute à la fin. Purement décoratif : aucun lien avec les règles ni l'inventaire. */
+   p peau, v expression, f barbe, d détail, h coiffure, c couleur des cheveux, t tenue, j couleur de la tenue (0 : celle du joueur), k couvre-chef.
+   t et k sont des noms de pièces (« blouson-en-cuir »), les autres des numéros dans leur liste : on ne change ni l'ordre ni les noms, on ajoute à la fin. Purement décoratif : aucun lien avec les règles ni l'inventaire. */
 const Allure = (() => {
 const PEAUX = ["#ffe6d3", "#f9d0ab", "#eab88a", "#d59a68", "#b57848", "#96603a", "#7a4a2c", "#5a3823"];
 const CHEVEUX = ["#241c1a", "#4a2e20", "#7c4b2a", "#b5743a", "#ecc56a", "#c4492b", "#c9cdd2", "#e86fa3", "#4f8fe0", "#4fae72"];
@@ -953,87 +953,29 @@ const TETES = {
   "oreilles-de-chat": ["Oreilles de chat", J => `<path fill="none" stroke="#2b2f3a" stroke-width="7" d="M55 88Q50 34 100 34t45 54"/><g fill="#1c1a2b" stroke="${J}" stroke-width="4" stroke-linejoin="round"><path d="M62 50L58 14l28 20zM138 50l4-36-28 20z"/></g><g fill="${J}"><rect x="45" y="80" width="16" height="28" rx="7"/><rect x="139" y="80" width="16" height="28" rx="7"/></g>`, 0],
 };
 
-/* en main : dessiné autour de la main droite (0,0), vers le haut */
-const machette = () => `<path fill="#d5dde4" d="M-5-10l-3-58q8-12 16-16l4 74z"/><path fill="#a6b3c0" d="M4-10l2-72 2-2 4 74z"/><path fill="#3a2a20" d="M-5-10h12v24q-6 4-12 0z"/>`;
-const guitare = (c, r = 20) => `<g transform="translate(2 4) rotate(12)"><path fill="#5a3521" d="M-3.5-92h7v70h-7z"/><path fill="#3a2115" d="M-6-104H6v16H-6z"/><circle cy="4" r="${r}" fill="${c}"/><circle cy="-18" r="${r * .72}" fill="${c}"/><circle cy="-6" r="6.5" fill="#2b1a10"/><path stroke="#f4ecd8" stroke-width="1.2" d="M-1.5-90v104M1.5-90v104"/><path fill="#2b1a10" d="M-8 12H8v4H-8z"/></g>`;
-const MAINS = {
-  "batte": ["Batte", () => `<path fill="#c88d4d" d="M-4 14l1-34-4-44q-1-14 7-14t7 14l-4 44 1 34z"/><path fill="#3a2a20" d="M-4 14l.6-20h6.800L4 14z"/><circle cy="15" r="5" fill="#8a5a2c"/>`],
-  "pied-de-biche": ["Pied-de-biche", () => `<path fill="none" stroke="#d2473c" stroke-width="7" stroke-linecap="round" d="M0 18v-78q0-14 15-12"/><path fill="none" stroke="#9c2a22" stroke-width="3" d="M14-76l4 8"/>`],
-  "lampe-torche": ["Lampe torche", () => `<path fill="#ffe9a0" opacity=".45" d="M-9-26l-18-60h54l-18 60z"/><path fill="#2f3638" d="M-6 14v-24l-4-9v-8h20v8l-4 9v24z"/><path fill="#ffe9a0" d="M-10-31h20v5h-20z"/><circle cy="-4" r="2.5" fill="#e5533f"/>`],
-  "poele": ["Poêle", () => `<path stroke="#3a2a20" stroke-width="7" stroke-linecap="round" d="M0 12v-34"/><circle cy="-44" r="24" fill="#2e3437"/><circle cy="-44" r="17" fill="#4b5458"/><path fill="none" stroke="#7d888c" stroke-width="3" stroke-linecap="round" d="M-10-50q4-7 11-7"/>`],
-  "hache": ["Hache", () => `<path fill="#9a6a3c" d="M-3.5 18l1-92h6l1 92z"/><path fill="#c9402f" d="M2-76q18-8 26 2-2 18-6 26-10-8-20-6z"/><path fill="#d5dde4" d="M24-78q10 14 0 32l-4-2q6-14 0-28z"/>`],
-  "talkie-walkie": ["Talkie-walkie", J => `<path stroke="#2f3638" stroke-width="5" stroke-linecap="round" d="M-6-34v-30"/><rect x="-12" y="-36" width="24" height="46" rx="5" fill="#2f3638"/><path fill="${J}" d="M-8-31H8v10H-8z"/><path stroke="#7d888c" stroke-width="2.5" d="M-7-14H7M-7-8H7M-7-2H7"/>`],
-  "epee": ["Épée", J => `<path fill="#e4ebf2" d="M-6-14v-62l6-13 6 13v62z"/><path fill="#a6b3c0" d="M0-89l6 13v62H0z"/><path fill="#e0ae3c" d="M-17-16h34v7h-34z"/><path fill="#5b3a22" d="M-4-9h8v20h-8z"/><circle cy="14" r="5" fill="${J}"/>`],
-  "baton-magique": ["Bâton magique", J => `<path fill="none" stroke="#7b5230" stroke-width="7" stroke-linecap="round" d="M0 52v-112"/><path fill="none" stroke="#7b5230" stroke-width="5" stroke-linecap="round" d="M0-58q-16-6-13-22M0-58q16-6 13-22"/><circle cy="-80" r="17" fill="${J}" opacity=".3"/><circle cy="-80" r="10" fill="${J}"/><circle cx="-3" cy="-83" r="3" fill="#fff"/>`],
-  "arc": ["Arc", () => `<path stroke="#f4ecd8" stroke-width="1.8" d="M-6-60v118"/><path fill="none" stroke="#8a5a2c" stroke-width="6" stroke-linecap="round" d="M-6-60Q22-38 4 0q18 32-10 58"/>`],
-  "bouclier": ["Bouclier", J => `<path fill="#e6edf4" d="M-25-26q25 6 50-4v28q0 28-25 40-25-12-25-40z"/><path fill="${J}" d="M-19-19q19 4 38-3v21q0 22-19 32-19-10-19-32z"/><path fill="#fff" opacity=".85" d="M-3-14h6v14h12v6H3v18h-6V6h-12V0h12z"/>`],
-  "luth": ["Luth", () => guitare("#c98a45", 22)],
-  "potion": ["Potion", J => `<circle cy="-18" r="22" fill="${J}" opacity=".22"/><path fill="#dff3ff" fill-opacity=".55" d="M-5-40H5v12q14 6 14 20 0 16-19 16T-19-8q0-14 14-20z"/><path fill="${J}" d="M-17-12h34Q18 6 0 6t-17-18z"/><path fill="#8a5a2c" d="M-6-48H6v9H-6z"/><g fill="#fff" opacity=".8"><circle cx="-6" cy="-6" r="2.5"/><circle cx="5" cy="-2" r="2"/></g>`],
-  "lame-d-energie": ["Lame d'énergie", J => `<path stroke="${J}" stroke-width="15" stroke-linecap="round" opacity=".35" d="M0-22v-58"/><path stroke="${J}" stroke-width="8" stroke-linecap="round" d="M0-22v-58"/><path stroke="#fff" stroke-width="3.5" stroke-linecap="round" d="M0-22v-58"/><path fill="#9aa5c4" d="M-5-16H5v32H-5z"/><path fill="#26315e" d="M-5-6H5v4H-5zM-5 2H5v4H-5z"/>`],
-  "pistolet-laser": ["Pistolet laser", J => `<g transform="rotate(-14)"><path fill="#cfd8ea" d="M-7 12l2-24-8-4v-14h36l6 5v6l-6 4H7L5 12z"/><path fill="${J}" d="M-6-25h20v5H-6z"/><circle cx="31" cy="-22" r="4" fill="${J}"/></g>`],
-  "scanner": ["Scanner", J => `<path stroke="#cfd8ea" stroke-width="3" d="M8-30v-14"/><circle cx="8" cy="-46" r="4" fill="${J}"/><path fill="#cfd8ea" d="M-13-30h26q4 0 4 4v38q0 4-4 4h-26q-4 0-4-4v-38q0-4 4-4z"/><path fill="#0d1a3a" d="M-11-24h22v18h-22z"/><path fill="none" stroke="#6ff0d8" stroke-width="2.5" d="M-10-14h5l3-6 4 11 3-5h5"/>`],
-  "cle-geante": ["Clé géante", () => `<path fill="#cfd8ea" d="M-5 16v-54q-12-6-12-20 0-12 9-18v18l8 6 8-6v-18q9 6 9 18 0 14-12 20v54q-5 5-10 0z"/><path fill="#8b97bd" d="M0-46l8-6v-18q9 6 9 18 0 14-12 20v54q-2 2-5 2z"/>`],
-  "plante-d-ailleurs": ["Plante d'ailleurs", J => `<path fill="none" stroke="#5fb86b" stroke-width="4" stroke-linecap="round" d="M0-16q-2-22-14-32M0-16q0-24 4-40M0-16q6-14 18-20"/><g fill="${J}"><circle cx="-15" cy="-51" r="8"/><circle cx="5" cy="-60" r="9"/><circle cx="20" cy="-38" r="7"/></g><g fill="#fff"><circle cx="-15" cy="-51" r="3"/><circle cx="5" cy="-60" r="3.5"/><circle cx="20" cy="-38" r="2.5"/></g><path fill="#e6ebf4" d="M-14-18h28l-4 26h-20z"/>`],
-  "loupe": ["Loupe", () => `<path stroke="#5a3521" stroke-width="7" stroke-linecap="round" d="M0 14v-34"/><circle cy="-42" r="20" fill="#dff3ff" fill-opacity=".45" stroke="#d6ab4a" stroke-width="5"/><path fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" d="M-10-48q4-7 11-7"/>`],
-  "lanterne": ["Lanterne", () => `<circle cy="22" r="30" fill="#ffdf8a" opacity=".25"/><path fill="none" stroke="#2b2622" stroke-width="3" d="M-9 8Q0-10 9 8"/><path fill="#2b2622" d="M-12 6h24v6h-24zM-13 34h26v6h-26z"/><path fill="#ffdf8a" d="M-10 12h20v22h-20z"/><path fill="#f08a34" d="M0 15q7 8 0 16-7-8 0-16z"/>`],
-  "carnet": ["Carnet", J => `<g transform="translate(2 -10) rotate(-8)"><path fill="${J}" d="M-15-22h30v38h-30z"/><path fill="#f6f0df" d="M-11-19h26v32h-26z"/><path stroke="#8b8370" stroke-width="2" d="M-6-11h16M-6-4h16M-6 3h10"/><path stroke="#e0a93a" stroke-width="4" stroke-linecap="round" d="M10 8L24-18"/></g>`],
-  "canne": ["Canne", () => `<path fill="none" stroke="#3a241a" stroke-width="6" stroke-linecap="round" d="M0-6v64"/><path fill="none" stroke="#e0ae3c" stroke-width="6" stroke-linecap="round" d="M0-6q0-14-14-12"/><path fill="#e0ae3c" d="M-3 52h6v7h-6z"/>`],
-  "parapluie": ["Parapluie", J => `<path stroke="#3a241a" stroke-width="4" d="M0 14v-84"/><path fill="none" stroke="#3a241a" stroke-width="4" stroke-linecap="round" d="M0 14q0 10 9 8"/><path fill="${J}" d="M-38-54Q-32-92 0-94t38 40q-9-8-19 0-9-8-19 0-10-8-19 0-10-8-19 0z"/><path fill="none" stroke="#000" stroke-opacity=".2" stroke-width="2" d="M0-94q-16 14-19 40M0-94q16 14 19 40M0-94v40"/>`],
-  "vieille-cle": ["Vieille clé", () => `<g fill="none" stroke="#d6ab4a" stroke-width="6"><circle cy="-46" r="12"/><path d="M0-34V12M0-2h12M0 9h12"/></g>`],
-  "sabre": ["Sabre", () => `<path fill="#e4ebf2" d="M-5-10Q-8-54 16-84 22-46 6-10z"/><path fill="#a6b3c0" d="M1-10Q4-54 16-84 22-46 6-10z"/><path fill="none" stroke="#f2c14e" stroke-width="5" d="M-10-10h21q6 18-10 23"/><path fill="#4c2f1d" d="M-4-8h8v20h-8z"/>`],
-  "longue-vue": ["Longue-vue", () => `<g transform="rotate(30)"><path fill="#7b4a27" d="M-7-20H7v32H-7z"/><path fill="#d9a441" d="M-9-44H9v26H-9zM-8 10H8v6H-8z"/><path fill="#8b5a30" d="M-10-62h20v20h-20z"/><path fill="#cdeeff" d="M-10-66h20v5h-20z"/></g>`],
-  "carte-au-tresor": ["Carte au trésor", () => `<g transform="translate(4 -14) rotate(8)"><path fill="#ecd7a1" d="M-22-20q11-6 22 0t22 0v38q-11 6-22 0t-22 0z"/><path fill="none" stroke="#8a6a3a" stroke-width="2.5" stroke-dasharray="4 4" d="M-15 10q6-18 14-10t10-6"/><path stroke="#d2402f" stroke-width="4" stroke-linecap="round" d="M9-12l8 8M17-12l-8 8"/></g>`],
-  "boussole": ["Boussole", () => `<circle cy="-22" r="22" fill="#d9a441"/><circle cy="-22" r="17" fill="#fbf6e8"/><path fill="#e5533f" d="M-4-20L6-37l0 17z" transform="rotate(20 0 -22)"/><path fill="#33404f" d="M4-24L-6-7V-24z" transform="rotate(20 0 -22)"/><circle cy="-22" r="2.5" fill="#33404f"/><path fill="#d9a441" d="M-4-50h8v7h-8z"/>`],
-  "crochet": ["Crochet", () => `<path fill="#5a3521" d="M-13-10h26l-4 20h-18z"/><path fill="none" stroke="#cdd5dd" stroke-width="7" stroke-linecap="round" d="M0-12v-12q18-4 18-20t-17-16q-12 0-14 12"/>`],
-  "telephone": ["Téléphone", J => `<g transform="rotate(-6)"><rect x="-13" y="-42" width="26" height="48" rx="5" fill="#1f2530"/><rect x="-10" y="-38" width="20" height="38" rx="2" fill="#bfe4ff"/><path fill="${J}" d="M-10-14h20v14h-20z"/><circle cx="-3" cy="-26" r="4" fill="#fff"/></g>`],
-  "cafe-a-emporter": ["Café à emporter", J => `<path fill="#fbf7ee" d="M-12-34h24l-4 40H-8z"/><path fill="${J}" d="M-11-22h22l-2 16H-9z"/><path fill="#5a3a26" d="M-14-41h28v8h-28z"/><path fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" d="M-5-48q-5-6 0-11t0-11M6-48q-5-6 0-11t0-11"/>`],
-  "guitare": ["Guitare", J => guitare(J)],
-  "appareil-photo": ["Appareil photo", J => `<path fill="#2b2f3a" d="M-20-30h10l4-7H8l4 7h8q4 0 4 4V0q0 4-4 4h-40q-4 0-4-4v-26q0-4 4-4z"/><path fill="${J}" d="M-24-24h48v6h-48z"/><circle cy="-12" r="11" fill="#cfd6e0"/><circle cy="-12" r="7" fill="#23364f"/><circle cx="-2" cy="-14" r="2.5" fill="#fff"/>`],
-  "skateboard": ["Skateboard", J => `<g transform="translate(6 -8) rotate(12)"><rect x="-9" y="-52" width="18" height="96" rx="9" fill="${J}"/><path fill="#fff" opacity=".7" d="M-9-16H9v6H-9zM-9-6H9v3H-9z"/><g fill="#f4f1ea"><circle cx="13" cy="-34" r="5"/><circle cx="13" cy="26" r="5"/></g></g>`],
-  "ballon": ["Ballon", J => `<g transform="translate(4 -18)"><circle r="21" fill="#fbf7ee"/><path fill="${J}" d="M0-9l9 6-3 10H-6L-9-3zM-6-20H6l-2 6h-8zM14-14l6 8-5 3-5-6zM-14-14l-6 8 5 3 5-6zM-14 15l6 4 1-6-5-3zM14 15l-6 4-1-6 5-3z"/></g>`],
-  "machette": ["Machette", machette],
-  "noix-de-coco": ["Noix de coco", () => `<g transform="translate(2 -14)"><circle r="19" fill="#7a4d2c"/><ellipse cy="-9" rx="15" ry="8" fill="#fbf7ee"/><ellipse cy="-9" rx="10" ry="5" fill="#d7eef5"/><path stroke="#e5533f" stroke-width="4" stroke-linecap="round" d="M2-10l10-24"/></g>`],
-  "lance-en-bois": ["Lance en bois", J => `<path stroke="#8a5a2c" stroke-width="6" stroke-linecap="round" d="M0 54V-62"/><path fill="#cdd5dd" d="M0-92l9 26-9 8-9-8z"/><path stroke="${J}" stroke-width="7" d="M-4-58h8M-4-50h8"/>`],
-  "torche": ["Torche", () => `<circle cy="-60" r="28" fill="#ffb03a" opacity=".25"/><path fill="#7b5230" d="M-4 26l-3-68H7L4 26z"/><path fill="#5a3a22" d="M-9-48H9v12H-9z"/><path fill="#ff8a1f" d="M0-92q18 18 13 34-3 10-13 10t-13-10q-4-14 6-20 2 6 5 6 4-8 2-20z"/><path fill="#ffe26b" d="M1-70q9 10 6 17-2 5-7 5t-7-5q-1-7 8-17z"/>`],
-  "bouteille-a-la-mer": ["Bouteille à la mer", () => `<g transform="translate(2 -12) rotate(14)"><path fill="#9fe0c4" fill-opacity=".75" d="M-5-44H5v14q9 5 9 14v24q0 5-5 5H-9q-5 0-5-5v-24q0-9 9-14z"/><path fill="#fbf0d2" d="M-7-18H7v24H-7z"/><path stroke="#b99a5c" stroke-width="2" d="M-4-11h8M-4-5h8M-4 1h5"/><path fill="#a9713c" d="M-5-53H5v10H-5z"/></g>`],
-  "valise": ["Valise", J => `<path fill="none" stroke="#33333c" stroke-width="5" d="M-9 14V4H9v10"/><rect x="-25" y="13" width="50" height="38" rx="6" fill="${J}"/><path fill="#000" opacity=".2" d="M-15 13h6v38h-6zM9 13h6v38H9z"/><path fill="#fff" opacity=".9" d="M-5 26l10-5 1 3-6 5 7 3-1 3-11-3z"/>`],
-  "revolver": ["Revolver", () => `<g transform="rotate(-12)"><path fill="#7a4526" d="M-8 14l3-22H6L4 14q-6 4-12 0z"/><path fill="#aeb8c2" d="M-8-22H42v8H14l-2 8H-6z"/><rect x="0" y="-20" width="14" height="11" rx="3" fill="#7f8b99"/><path fill="#aeb8c2" d="M-10-28l6 6h-6z"/></g>`],
-  "lasso": ["Lasso", () => `<path fill="none" stroke="#d9b06a" stroke-width="5" d="M0 0q2-26 14-34"/><ellipse cx="14" cy="-56" rx="26" ry="20" fill="none" stroke="#d9b06a" stroke-width="5"/><path fill="none" stroke="#a87f3e" stroke-width="1.8" stroke-dasharray="4 5" d="M-10-56q0-18 24-18t24 18"/>`],
-  "pioche": ["Pioche", () => `<path fill="#9a6a3c" d="M-3.5 40l1-108h6l1 108z"/><path fill="#7f8b99" d="M-34-58Q-20-80 2-80t34 22q-18-12-34-12t-36 12z"/>`],
-  "cartes-a-jouer": ["Cartes à jouer", () => `<g stroke="#c9bfa8" stroke-width="1.5" fill="#fffaf0"><rect x="-12" y="-42" width="22" height="34" rx="3" transform="rotate(-24 0 -6)"/><rect x="-11" y="-44" width="22" height="34" rx="3"/><rect x="-10" y="-42" width="22" height="34" rx="3" transform="rotate(24 0 -6)"/></g><path fill="#d2402f" d="M14-34q-5-6-8 0-1 5 6 10 8-3 8-8 0-6-6-2z"/><path fill="#d2402f" d="M0-34l5 7-5 7-5-7z"/>`],
-  "banjo": ["Banjo", () => `<g transform="translate(2 2) rotate(12)"><path fill="#5a3521" d="M-3.5-92h7v76h-7z"/><path fill="#3a2115" d="M-6-104H6v16H-6z"/><circle r="22" fill="#b9793f"/><circle r="17" fill="#fbf3df"/><path stroke="#8a7a5d" stroke-width="1.2" d="M-1.5-90V12M1.5-90V12"/><path fill="#5a3521" d="M-7 8H7v3H-7z"/></g>`],
-  "fer-a-cheval": ["Fer à cheval", () => `<path fill="none" stroke="#8d99a6" stroke-width="9" stroke-linecap="round" d="M-13-2q-10-40 13-42t13 42"/><g fill="#4b5560"><circle cx="-15" cy="-18" r="1.8"/><circle cx="-10" cy="-34" r="1.8"/><circle cx="10" cy="-34" r="1.8"/><circle cx="15" cy="-18" r="1.8"/></g>`],
-  "badge": ["Badge", J => `<path fill="#3a241a" d="M-16-40h32v44h-32z"/><path fill="#f0c75a" d="M0-37l12 5v14q0 10-12 16-12-6-12-16v-14z"/><path fill="${J}" d="M0-30l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z"/>`],
-  "fourche": ["Fourche", () => `<path stroke="#8a5a2c" stroke-width="6" stroke-linecap="round" d="M0 54v-100"/><path fill="none" stroke="#8d99a6" stroke-width="5" stroke-linecap="round" d="M-14-84v22q0 14 14 14t14-14v-22M0-84v36"/>`],
-  "chope": ["Chope", () => `<path fill="none" stroke="#7a4d2c" stroke-width="6" d="M13-26h7q7 0 7 7v6q0 7-7 7h-7"/><path fill="#a9713c" d="M-15-34h30V8h-30z"/><path stroke="#7a4d2c" stroke-width="4" d="M-15-24h30M-15-2h30"/><path fill="#fffaf0" d="M-18-36q0-9 9-8 3-7 10-4 7-4 11 3 8 0 7 9-4 8-10 3-4 6-10 1-6 5-10 0-7 3-7-4z"/>`],
-  "livre": ["Livre", J => `<g transform="rotate(-10)"><path fill="${J}" d="M-18-36h34v44h-34z"/><path fill="#f6f0df" d="M-14-33h28v38h-28z"/><path fill="${J}" d="M-18-38h30v42h-30z"/><path fill="#fff" opacity=".85" d="M-11-28H5v4h-16zM-11-20H1v3h-12z"/></g>`],
-  "bouteille-de-rhum": ["Bouteille de rhum", () => `<path fill="#3f7a4c" d="M-5-52H5v16q9 5 9 15V4q0 5-5 5H-9q-5 0-5-5v-25q0-10 9-15z"/><path fill="#f3e6c4" d="M-12-22h24v18h-24z"/><path stroke="#a33a2c" stroke-width="3" d="M-6-17L6-9M6-17l-12 8"/><path fill="#a9713c" d="M-4-60h8v10h-8z"/>`],
-  "cristal": ["Cristal", J => `<circle cy="-34" r="28" fill="${J}" opacity=".22"/><path fill="${J}" d="M-14-36L0-64l14 28L0-6z"/><path fill="#fff" opacity=".45" d="M-14-36L0-64v58z"/><path fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5" d="M-14-36l14 7 14-7"/>`],
-};
-
 /* ---------- la garde-robe ----------
    Une époque donne le gros des vêtements et des objets, partagés par tous ses types de campagne ; chaque type ajoute les siens, montrés en premier.
-   t tenues, k couvre-chefs et m objets en main. */
+   t tenues et k couvre-chefs. */
 const EPOQUES_G = {
-  moderne: { t: "t-shirt-et-jean veste-en-jean sweat-a-capuche doudoune survetement salopette robe-d-ete costume-de-bureau pull-raye chemise-a-carreaux debardeur-et-short tenue-de-gala robe-longue", k: "casquette bonnet bob beret casque-audio casque-de-velo", m: "telephone cafe-a-emporter lampe-torche appareil-photo guitare skateboard ballon valise livre" },
-  medieval: { t: "tunique habits-de-paysan armure cape-de-voyage robe-de-cour cuir-de-voleur", k: "heaume capuche couronne couronne-de-fleurs chapeau-a-plume", m: "epee arc bouclier torche luth chope livre" },
-  passe: { t: "", k: "", m: "lanterne" },
-  futur: { t: "combinaison uniforme-d-officier armure-legere tenue-de-pilote blouse-de-labo robe-stellaire", k: "visiere casque-audio beret-d-officier", m: "lame-d-energie pistolet-laser scanner cle-geante" },
+  moderne: { t: "t-shirt-et-jean veste-en-jean sweat-a-capuche doudoune survetement salopette robe-d-ete costume-de-bureau pull-raye chemise-a-carreaux debardeur-et-short tenue-de-gala robe-longue", k: "casquette bonnet bob beret casque-audio casque-de-velo" },
+  medieval: { t: "tunique habits-de-paysan armure cape-de-voyage robe-de-cour cuir-de-voleur", k: "heaume capuche couronne couronne-de-fleurs chapeau-a-plume" },
+  passe: { t: "", k: "" },
+  futur: { t: "combinaison uniforme-d-officier armure-legere tenue-de-pilote blouse-de-labo robe-stellaire", k: "visiere casque-audio beret-d-officier" },
 };
 const TYPES_G = {
-  ville: { t: "blouson-en-cuir tenue-de-chantier blouse-de-labo robe-et-veste-en-jean pilote-de-ligne", k: "casque-de-moto casque-de-chantier chapeau-de-paille", m: "parapluie" },
-  apocalypse: { t: "blouson-en-cuir gilet-a-poches treillis robe-et-veste-en-jean", k: "masque-a-gaz foulard-sur-le-nez casque-de-chantier casque-de-moto", m: "batte pied-de-biche poele hache machette talkie-walkie" },
-  ile: { t: "habits-dechires chemise-a-fleurs gilet-de-sauvetage pilote-de-ligne equipage-de-cabine tenue-de-feuilles tenue-d-explorateur", k: "bandeau-en-tissu couronne-de-feuilles chapeau-de-paille casquette-de-pilote noix-de-coco masque-de-plongee", m: "machette lance-en-bois torche noix-de-coco bouteille-a-la-mer boussole talkie-walkie" },
-  polar: { t: "impermeable gilet-d-intervention blouson-en-cuir costume", k: "feutre cagoule casque-de-moto", m: "badge loupe carnet talkie-walkie parapluie" },
-  medieval: { t: "robe-de-moine tabard-de-heraut", k: "coiffe-de-lin chapeau-de-paille", m: "fourche hache" },
-  fantasy: { t: "robe-de-mage tenue-d-elfe fourrures-de-barbare armure-noire", k: "chapeau-pointu casque-a-cornes oreilles-d-elfe", m: "baton-magique potion hache" },
-  enquete: { t: "impermeable costume gilet-et-bretelles robe-de-soiree robe-victorienne agent-de-police cape-de-detective redingote tenue-de-gala robe-longue tenue-d-explorateur", k: "feutre casquette-gavroche chapeau-melon haut-de-forme bibi-a-voilette monocle", m: "loupe carnet canne parapluie vieille-cle livre" },
-  pirates: { t: "mariniere manteau-de-capitaine chemise-et-gilet veste-sans-manches corset-et-jupe long-manteau-noir canonnier tenue-d-amiral cuir-de-voleur", k: "tricorne bandana bandeau-sur-l-oeil bicorne chapeau-de-paille foulard-sur-le-nez", m: "sabre longue-vue carte-au-tresor boussole crochet bouteille-de-rhum" },
-  western: { t: "cow-boy sherif poncho robe-de-saloon hors-la-loi chercheur-d-or vaquero robe-de-ferme tenue-de-colon chemise-a-carreaux", k: "chapeau-de-cow-boy chapeau-noir foulard-sur-le-nez chapeau-melon casque-de-mineur chapeau-a-fleurs", m: "revolver lasso pioche cartes-a-jouer banjo fer-a-cheval" },
-  espace: { t: "contrebandier", k: "casque-bulle antennes casque-de-pilote", m: "plante-d-ailleurs cristal" },
-  cyber: { t: "veste-a-neons manteau-high-tech blouson-en-cuir sweat-a-capuche kimono-a-motifs protections-de-rue robe-longue contrebandier", k: "oreilles-de-chat capuche foulard-sur-le-nez casque-de-moto", m: "telephone skateboard guitare" },
+  ville: { t: "blouson-en-cuir tenue-de-chantier blouse-de-labo robe-et-veste-en-jean pilote-de-ligne", k: "casque-de-moto casque-de-chantier chapeau-de-paille" },
+  apocalypse: { t: "blouson-en-cuir gilet-a-poches treillis robe-et-veste-en-jean", k: "masque-a-gaz foulard-sur-le-nez casque-de-chantier casque-de-moto" },
+  ile: { t: "habits-dechires chemise-a-fleurs gilet-de-sauvetage pilote-de-ligne equipage-de-cabine tenue-de-feuilles tenue-d-explorateur", k: "bandeau-en-tissu couronne-de-feuilles chapeau-de-paille casquette-de-pilote noix-de-coco masque-de-plongee" },
+  polar: { t: "impermeable gilet-d-intervention blouson-en-cuir costume", k: "feutre cagoule casque-de-moto" },
+  medieval: { t: "robe-de-moine tabard-de-heraut", k: "coiffe-de-lin chapeau-de-paille" },
+  fantasy: { t: "robe-de-mage tenue-d-elfe fourrures-de-barbare armure-noire", k: "chapeau-pointu casque-a-cornes oreilles-d-elfe" },
+  enquete: { t: "impermeable costume gilet-et-bretelles robe-de-soiree robe-victorienne agent-de-police cape-de-detective redingote tenue-de-gala robe-longue tenue-d-explorateur", k: "feutre casquette-gavroche chapeau-melon haut-de-forme bibi-a-voilette monocle" },
+  pirates: { t: "mariniere manteau-de-capitaine chemise-et-gilet veste-sans-manches corset-et-jupe long-manteau-noir canonnier tenue-d-amiral cuir-de-voleur", k: "tricorne bandana bandeau-sur-l-oeil bicorne chapeau-de-paille foulard-sur-le-nez" },
+  western: { t: "cow-boy sherif poncho robe-de-saloon hors-la-loi chercheur-d-or vaquero robe-de-ferme tenue-de-colon chemise-a-carreaux", k: "chapeau-de-cow-boy chapeau-noir foulard-sur-le-nez chapeau-melon casque-de-mineur chapeau-a-fleurs" },
+  espace: { t: "contrebandier", k: "casque-bulle antennes casque-de-pilote" },
+  cyber: { t: "veste-a-neons manteau-high-tech blouson-en-cuir sweat-a-capuche kimono-a-motifs protections-de-rue robe-longue contrebandier", k: "oreilles-de-chat capuche foulard-sur-le-nez casque-de-moto" },
 };
-const PIECES = { t: TENUES, k: TETES, m: MAINS };
+const PIECES = { t: TENUES, k: TETES };
 /* les clés proposées pour un type : ses pièces, puis celles de son époque ; "" veut dire « rien » (sauf pour la tenue) */
 const garde = {};
 function cles(k, amb) {
@@ -1098,20 +1040,20 @@ const choisi = (l, i) => l[i] || l[0], RIEN = ["Rien", () => "", 0];
 let numCoupe = 0;
 function dessin(a, amb, coul, tete) {
   const J = TEINTES_T[a.j] || coul, P = choisi(PEAUX, a.p), C = choisi(CHEVEUX, a.c), [ar, av] = choisi(CHEV, a.h), k = TETES[a.k] || RIEN, id = "coupe" + ++numCoupe;
-  const tenue = TENUES[a.t] || TENUES[cles("t", amb)[0]], main = tete || !MAINS[a.m] ? "" : MAINS[a.m][1](J);
+  const tenue = TENUES[a.t] || TENUES[cles("t", amb)[0]];
   const sous = s => k[2] && s ? `<g clip-path="url(#${id})">${s}</g>` : s, barbe = (BARBE[a.f] || BARBE[0])(C), pleine = a.f >= 2;   // la barbe passe sous la bouche, la moustache dessus
   return `${k[2] ? `<clipPath id="${id}"><path d="M-10 60h220v200H-10z"/></clipPath>` : ""}${sous(ar ? ar(C) : "")}${tenue[1](J, P)}
-    <path fill="${P}" d="M91 118h18v14q-9 7-18 0z"/><circle cx="54" cy="187" r="9.5" fill="${P}"/>${main ? `<g transform="translate(152 184) rotate(10)">${main}</g>` : ""}<circle cx="151" cy="184" r="9.5" fill="${P}"/>
+    <path fill="${P}" d="M91 118h18v14q-9 7-18 0z"/><circle cx="54" cy="187" r="9.5" fill="${P}"/><circle cx="151" cy="184" r="9.5" fill="${P}"/>
     <g fill="${P}"><circle cx="57" cy="94" r="9"/><circle cx="143" cy="94" r="9"/><path d="M58 82q0-42 42-42t42 42v8q0 38-42 38T58 90z"/></g><path fill="#000" opacity=".07" d="M122 46q20 10 20 40v4q0 38-42 38 30-8 32-42 1-26-10-40z"/>
     ${pleine ? barbe : ""}${visage(a.v, C)}${pleine ? "" : barbe}${choisi(DETAIL, a.d)(J)}${sous(av(C))}${k[1](J, P)}`;
 }
 /* chaque dessin n'est écrit qu'une fois dans la page, dans #dessins, puis réutilisé par <use> : l'écran se redessine sans clignoter */
-const VUS = new Map(), CHAMPS = ["p", "v", "f", "d", "h", "c", "t", "j", "k", "m"];
-/* cadre : "" en pied, "tete" portrait, "main" gros plan sur l'objet */
-const CADRES = { "": "-12 -12 224 260", tete: "34 4 132 132", main: "72 74 134 134" };
+const VUS = new Map(), CHAMPS = ["p", "v", "f", "d", "h", "c", "t", "j", "k"];
+/* cadre : "" en pied, "tete" portrait */
+const CADRES = { "": "-12 -12 224 260", tete: "34 4 132 132" };
 function svg(a, amb, coul, cadre = "") {
   const tete = cadre === "tete";
-  const cle = [a.t ? "" : amb, coul, tete, ...CHAMPS.map(k => tete && k === "m" ? "" : a[k] || 0)].join();
+  const cle = [a.t ? "" : amb, coul, tete, ...CHAMPS.map(k => a[k] || 0)].join();
   let id = VUS.get(cle);
   if (!id) {
     id = "bh" + ++numCoupe; VUS.set(cle, id);
@@ -1124,13 +1066,13 @@ function svg(a, amb, coul, cadre = "") {
 const NUMEROS = { v: VISAGES, h: COIFFURES, f: BARBES, d: DETAILS };
 const choix = (k, amb) => NUMEROS[k] ? NUMEROS[k].map((n, i) => [i, n]) : cles(k, amb).map(c => [c, c ? PIECES[k][c][0] : "Rien"]);
 const TONS = { v: ["p", PEAUX, "Peau"], h: ["c", CHEVEUX, "Couleur des cheveux"], f: ["c", CHEVEUX, "Couleur de la barbe"], t: ["j", TEINTES_T, "Couleur de la tenue"] };
-const FAMILLES = [["v", "Visage"], ["h", "Cheveux"], ["f", "Barbe"], ["d", "Détail"], ["t", "Tenue"], ["k", "Tête"], ["m", "En main"]];
+const FAMILLES = [["v", "Visage"], ["h", "Cheveux"], ["f", "Barbe"], ["d", "Détail"], ["t", "Tenue"], ["k", "Tête"]];
 /* au hasard, mais sans tout mettre à la fois */
 function hasard(amb) {
   const n = x => Math.floor(Math.random() * x), peut = (p, x) => Math.random() < p ? 1 + n(x - 1) : 0;
   const piece = (k, p) => { const l = cles(k, amb).filter(Boolean); return Math.random() < p ? l[n(l.length)] : ""; };
   return { p: n(PEAUX.length), v: n(VISAGES.length), f: peut(.3, BARBES.length), d: peut(.45, DETAILS.length), h: n(COIFFURES.length), c: n(Math.random() < .8 ? 7 : CHEVEUX.length), j: peut(.3, TEINTES_T.length),
-    t: piece("t", 1), k: piece("k", .6), m: piece("m", .85) };
+    t: piece("t", 1), k: piece("k", .6) };
 }
 /* vide la réserve quand elle devient trop grosse ; vrai s'il faut tout redessiner */
 const nettoyer = () => { if (VUS.size < 900) return false; VUS.clear(); document.getElementById("dessins")?.remove(); return true; };
@@ -1437,7 +1379,7 @@ function photo(mj = false) {
 }
 /* l'atelier : le dessin en grand, les familles, puis les choix de la famille ouverte */
 function atelier(pid) {
-  const amb = ambiance(), a = S.ui.look || (S.ui.look = perso(pid).look ? { ...perso(pid).look } : Allure.hasard(amb)), f = S.ui.lookF || "v", ton = Allure.TONS[f], cadre = { t: "", m: "main" }[f] ?? "tete", c = couleurDe(pid);
+  const amb = ambiance(), a = S.ui.look || (S.ui.look = perso(pid).look ? { ...perso(pid).look } : Allure.hasard(amb)), f = S.ui.lookF || "v", ton = Allure.TONS[f], cadre = f === "t" ? "" : "tete", c = couleurDe(pid);
   return `<div class="atelier"><div class="socle">${decor(amb)}${enPied(pid, a)}<button class="acc sm" data-a="lookHasard">${ic("d20")} Au hasard</button></div><div>
   <div class="familles" role="group" aria-label="Que veux-tu changer ?">${Allure.FAMILLES.map(([k, n]) => `<button class="${f === k ? "on" : ""}" data-a="lookF" data-k="${k}" aria-pressed="${f === k}">${n}</button>`).join("")}</div>
   ${ton ? `<div class="tons" role="group" aria-label="${ton[2]}">${ton[1].map((x, i) => `<button class="${(a[ton[0]] || 0) === i ? "on" : ""}" data-a="lookSet" data-k="${ton[0]}" data-v="${i}" style="--c:${x || c}" aria-pressed="${(a[ton[0]] || 0) === i}" aria-label="${ton[2]} ${i + 1}${x ? "" : ", ta couleur de joueur"}"></button>`).join("")}</div>` : ""}
