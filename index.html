@@ -19,9 +19,9 @@
    RÉGLAGES DE L'APPLI
    Les règles de chaque session (attributs, compétences, métiers…) se
    modifient DANS L'APPLI, onglet « Règles » de la vue MJ.
-   Le bloc « modele » ci-dessous sert seulement de modèle « Apocalypse
-   zombie » : la session créée d'office et les nouvelles sessions qui
-   partent de ce modèle en reçoivent une copie.
+   Les blocs « modele » (Apocalypse zombie) et « autresModeles » ci-dessous
+   sont seulement les règles de départ proposées à la création : chaque
+   session en reçoit une copie.
    ===================================================================== */
 const REGLAGES = {
 
@@ -123,6 +123,213 @@ const REGLAGES = {
         piste: "Tu étais en pleine livraison quand la ville a basculé. Ton appli affiche toujours « commande en cours ».",
         secret: "Ta dernière commande est ce sac isotherme scellé. Le client t'a donné 500 € de pourboire pour que tu ne l'ouvres jamais et que tu le livres à une adresse précise. Ton objectif : le livrer… ou découvrir enfin ce qu'il y a dedans." },
     ],
+  },
+
+  /* --- Les autres règles de départ --------------------------------------
+     Même moteur que « Apocalypse zombie » (d20 + attribut, 5 ❤️, 5 ⚡, Chance,
+     2 compétences, une signature) : ce qui n'est pas écrit ici vient de « modele ». */
+  autresModeles: {
+    classique: {
+      nom: "Classique",
+      resume: "Le plus simple, pour toutes les époques : 8 attributs et des métiers passe-partout.",
+      regles: {
+        pointsAttributs: 10,
+        objetsRapides: [
+          { n: "Bandage", p: "+1 ❤️, une utilisation" },
+          { n: "Trousse de soins", p: "+2 ❤️, une utilisation" },
+          { n: "Repas", p: "+1 ⚡" },
+          { n: "Boisson", p: "+1 ⚡" },
+          { n: "Argent", q: 10 },
+          { n: "Munitions", q: 3 },
+        ],
+        attributs: [
+          { famille: "Corps", liste: [
+            { id: "force",      nom: "Force",      desc: "porter, forcer, repousser, encaisser un coup" },
+            { id: "agilite",    nom: "Agilité",    desc: "courir, grimper, esquiver, conduire" } ] },
+          { famille: "Combat", liste: [
+            { id: "melee",      nom: "Mêlée",      desc: "se battre au contact, avec ou sans arme" },
+            { id: "tir",        nom: "Tir",        desc: "toucher à distance : lancer, arc, arme à feu" } ] },
+          { famille: "Tête", liste: [
+            { id: "intellect",  nom: "Intellect",  desc: "comprendre, se souvenir, réparer, soigner" },
+            { id: "perception", nom: "Perception", desc: "repérer, fouiller, sentir le danger" } ] },
+          { famille: "Contact", liste: [
+            { id: "eloquence",  nom: "Éloquence",  desc: "convaincre, négocier, mentir, calmer" },
+            { id: "discretion", nom: "Discrétion", desc: "se cacher, passer sans bruit, voler" } ] },
+        ],
+        competences: [
+          { id: "serrurier",   nom: "Serrurier",              desc: "Ouvrir une serrure, un coffre ou des menottes." },
+          { id: "pickpocket",  nom: "Pickpocket",             desc: "Voler sans être remarqué." },
+          { id: "acrobate",    nom: "Acrobate",               desc: "Sauts, toits et corniches : passer là où les autres s'arrêtent." },
+          { id: "nageur",      nom: "Nageur",                 desc: "Nager loin, plonger, retenir son souffle." },
+          { id: "pilote",      nom: "Pilote",                 desc: "Mener tout ce qui avance : monture, bateau, véhicule." },
+          { id: "chirurgie",   nom: "Chirurgie de fortune",   desc: "Remettre debout un personnage à terre, même en pleine action." },
+          { id: "herboriste",  nom: "Herboriste",             desc: "Reconnaître les plantes, préparer un remède ou un somnifère." },
+          { id: "cuisinier",   nom: "Cuisinier",              desc: "Un vrai repas qui rend 1 ⚡ à tout le groupe pendant une pause." },
+          { id: "pisteur",     nom: "Pisteur",                desc: "Lire les traces (combien, quand, où)." },
+          { id: "dresseur",    nom: "Dresseur",               desc: "Calmer ou apprivoiser un animal." },
+          { id: "langues",     nom: "Langues",                desc: "Comprendre et parler une langue étrangère, ou lire un vieux texte." },
+          { id: "memoire",     nom: "Mémoire photographique", desc: "Retenir un plan, un code, un visage d'un coup d'œil." },
+          { id: "imitateur",   nom: "Imitateur",              desc: "Imiter une voix, un cri ou une écriture." },
+          { id: "deguisement", nom: "Déguisement",            desc: "Passer pour quelqu'un d'autre, tant qu'on ne regarde pas de trop près." },
+          { id: "detecteur",   nom: "Détecteur de mensonges", desc: "Une fois par scène, demander au MJ « Est-ce qu'il ment ? » et avoir une vraie réponse." },
+          { id: "artificier",  nom: "Artificier",             desc: "Allumer, faire sauter ou désamorcer." },
+          { id: "negociant",   nom: "Marchandage",            desc: "Acheter, vendre ou échanger au meilleur prix." },
+          { id: "sixiemesens", nom: "Sixième sens",           desc: "Une fois par scène, demander au MJ « Il y a un danger ici ? » et avoir une vraie réponse." },
+        ],
+        metiers: [
+          { id: "costaud", nom: "Costaud",
+            presentation: "Tu portes ce que les autres n'arrivent même pas à pousser. On t'appelle quand ça coince, rarement pour discuter.",
+            signature: { nom: "Passage en force", effet: "Tu soulèves, pousses ou défonces un obstacle à ta portée du premier coup." },
+            objets: [ { n: "Gros gourdin", p: "Mêlée" }, { n: "Corde", p: "10 mètres" } ],
+            piste: "Tu as travaillé de tes bras toute ta vie, jusqu'au jour où on t'a accusé d'un accident que tu n'avais pas causé. Tu es parti sans te retourner.",
+            secret: "Tu as une peur panique du vide, et tu préfères que personne ne le sache. Ton objectif : ne jamais laisser cette peur décider à ta place." },
+          { id: "soigneur", nom: "Soigneur",
+            presentation: "Tu gardes ton calme quand tout le monde crie. Tu as déjà recousu pire que ça, et avec moins de matériel.",
+            signature: { nom: "Premiers secours", effet: "Tu soignes 1 ❤️ sans matériel, même en pleine action. Avec un bandage ou une trousse, tu soignes +1 ❤️ de plus." },
+            objets: [ { n: "Petit couteau", p: "Mêlée" }, { n: "Trousse de soins", p: "+2 ❤️, une utilisation" } ],
+            piste: "Tu as tout appris auprès de quelqu'un de bien plus doué que toi. Depuis sa disparition, c'est toi qui portes sa trousse.",
+            secret: "Un jour, tu t'es trompé de remède, et quelqu'un ne s'en est pas remis. Tu n'en as jamais parlé. Ton objectif : retrouver sa famille et lui dire la vérité." },
+          { id: "eclaireur", nom: "Éclaireur",
+            presentation: "Tu marches toujours vingt pas devant. Tu vois les ennuis avant les autres, et tu connais déjà la sortie.",
+            signature: { nom: "Raccourci", effet: "Tu trouves un chemin sûr vers un lieu proche, et le groupe l'emprunte sans mauvaise rencontre." },
+            objets: [ { n: "Arme à distance", p: "Tir, selon l'époque" }, { n: "Carte de la région", p: "incomplète" } ],
+            piste: "Tu as guidé des voyageurs pendant des années. Le dernier groupe n'a pas suivi ton conseil, et tu es rentré seul.",
+            secret: "Un endroit de ta carte est marqué d'une croix. Tu ne sais pas qui l'a tracée ni ce qu'elle indique. Ton objectif : découvrir ce qui s'y trouve." },
+          { id: "bricoleur", nom: "Bricoleur",
+            presentation: "Tu ne jettes rien et tu répares tout. Ce n'est pas toujours joli, mais ça marche, en général.",
+            signature: { nom: "Bidouille", effet: "Un mécanisme en panne ou bloqué (serrure, moteur, piège, machine…) marche le temps d'une scène." },
+            objets: [ { n: "Marteau", p: "Mêlée" }, { n: "Boîte à outils" } ],
+            piste: "Ton atelier a brûlé avec tout ce qu'il contenait. Il te reste ta boîte à outils et une idée que personne n'a voulu financer.",
+            secret: "Tu travailles depuis des années sur une invention, et il te manque une seule pièce. Ton objectif : la trouver, sans que personne te vole l'idée." },
+          { id: "beauparleur", nom: "Beau parleur",
+            presentation: "Tu as un avis sur tout, un ami partout et une dette quelque part. Tu t'en sors toujours en parlant.",
+            signature: { nom: "Baratin", effet: "Quelqu'un qui accepte de t'écouter croit ce que tu lui racontes, le temps d'une scène." },
+            objets: [ { n: "Dague cachée", p: "Mêlée" }, { n: "Lettre officielle", p: "fausse, mais bien imitée" } ],
+            piste: "Tu as changé de nom deux fois et de ville bien plus souvent. Cette fois, tu voudrais bien rester.",
+            secret: "Tu dois une grosse somme à des gens qui n'oublient pas. Ton objectif : les rembourser avant qu'ils te retrouvent." },
+          { id: "erudit", nom: "Érudit",
+            presentation: "Tu as lu tout ce qui existe sur le sujet, et sur les autres aussi. Sur le terrain, en revanche, c'est assez nouveau.",
+            signature: { nom: "Je l'ai lu quelque part", effet: "Tu poses au MJ une question sur un lieu, un objet ou une créature, et il te donne une vraie réponse utile." },
+            objets: [ { n: "Canne", p: "Mêlée" }, { n: "Carnet de notes" } ],
+            piste: "Tu as passé ta vie dans les livres. Puis tu es tombé sur une page arrachée, et tu as fait ton sac le soir même.",
+            secret: "La page arrachée parle de ta propre famille. Ton objectif : comprendre pourquoi, avant d'en parler à qui que ce soit." },
+          { id: "combattant", nom: "Combattant",
+            presentation: "Tu as appris à te battre pour de vrai, pas pour le spectacle. Tu préfères quand on n'en arrive pas là.",
+            signature: { nom: "Coup sûr", effet: "Une attaque au contact touche à coup sûr." },
+            objets: [ { n: "Arme de métier", p: "Mêlée, selon l'époque" }, { n: "Flasque", p: "+1 ⚡, une gorgée" } ],
+            piste: "Tu as servi sous les ordres de quelqu'un que tu admirais. Un matin, tu as refusé d'obéir, et tu es parti.",
+            secret: "Tu as promis de protéger quelqu'un, et tu as perdu sa trace. Ton objectif : retrouver cette personne." },
+          { id: "filou", nom: "Filou",
+            presentation: "Tu as les doigts agiles et la mémoire courte. Si quelque chose a disparu, tu n'y es pour rien, évidemment.",
+            signature: { nom: "Ni vu ni connu", effet: "Tu prends, poses ou caches un petit objet sous le nez de n'importe qui." },
+            objets: [ { n: "Couteau de lancer", p: "Tir" }, { n: "Crochets de serrurier" } ],
+            piste: "Tu as grandi dans la rue, avec une bande qui était ta seule famille. Il ne reste plus que toi.",
+            secret: "Tu gardes sur toi un bijou volé qui ne se vend pas : tout le monde le reconnaîtrait. Ton objectif : le rendre à son propriétaire sans te faire prendre." },
+        ],
+      },
+    },
+    survie: {
+      nom: "Crash et survie",
+      resume: "De nos jours, loin de tout : crash, naufrage, île ou montagne. L'Énergie, c'est la faim, la soif et le froid.",
+      regles: {
+        pointsAttributs: 10,
+        objetsRapides: [
+          { n: "Bandage", p: "+1 ❤️, une utilisation" },
+          { n: "Trousse de secours", p: "+2 ❤️, une utilisation" },
+          { n: "Eau potable", p: "+1 ⚡" },
+          { n: "Nourriture", p: "+1 ⚡" },
+          { n: "Bois", q: 1 },
+          { n: "Fusée de détresse", p: "Tir", q: 1 },
+        ],
+        attributs: [
+          { famille: "Corps", liste: [
+            { id: "force",       nom: "Force",        desc: "porter, forcer, dégager, repousser" },
+            { id: "resistance",  nom: "Résistance",   desc: "encaisser douleur, froid, faim, soif, poison" } ] },
+          { famille: "Mouvement", liste: [
+            { id: "agilite",     nom: "Agilité",      desc: "courir, grimper, nager, esquiver" },
+            { id: "discretion",  nom: "Discrétion",   desc: "se cacher, passer sans bruit, approcher un animal" } ] },
+          { famille: "Combat", liste: [
+            { id: "melee",       nom: "Mêlée",        desc: "se battre au contact : bâton, couteau, mains nues" },
+            { id: "tir",         nom: "Tir",          desc: "toucher à distance : lancer, lance-pierre, arme à feu" } ] },
+          { famille: "Tête", liste: [
+            { id: "intellect",   nom: "Intellect",    desc: "comprendre, s'orienter, se souvenir, réparer un appareil" },
+            { id: "eloquence",   nom: "Éloquence",    desc: "convaincre, rassurer, négocier, mentir" } ] },
+          { famille: "Survie", liste: [
+            { id: "perception",  nom: "Perception",   desc: "repérer, fouiller, sentir le danger" },
+            { id: "savoirfaire", nom: "Savoir-faire", desc: "feu, abri, pêche, nœuds, soins, bricolage" } ] },
+        ],
+        competences: [
+          { id: "feu",         nom: "Maître du feu",          desc: "Allumer un feu avec presque rien, même par temps humide." },
+          { id: "batisseur",   nom: "Bâtisseur",              desc: "Construire un abri, un radeau ou une barricade qui tient." },
+          { id: "pecheur",     nom: "Pêcheur",                desc: "Trouver à manger dans l'eau, avec ou sans matériel." },
+          { id: "chasseur",    nom: "Chasseur",               desc: "Poser un piège et attraper du gibier." },
+          { id: "botaniste",   nom: "Botaniste",              desc: "Savoir quelle plante nourrit, soigne ou empoisonne." },
+          { id: "sourcier",    nom: "Chercheur d'eau",        desc: "Trouver de l'eau et la rendre potable." },
+          { id: "cuisinier",   nom: "Cuisinier",              desc: "Un vrai repas qui rend 1 ⚡ à tout le groupe pendant une pause." },
+          { id: "nageur",      nom: "Nageur",                 desc: "Nager loin, plonger, ramener quelqu'un au bord." },
+          { id: "grimpeur",    nom: "Grimpeur",               desc: "Falaise, arbre, paroi : monter et faire monter les autres." },
+          { id: "orientation", nom: "Sens de l'orientation",  desc: "Retrouver son chemin avec le soleil, les étoiles ou une carte abîmée." },
+          { id: "meteo",       nom: "Météo",                  desc: "Sentir venir l'orage, la marée ou le brouillard." },
+          { id: "pisteur",     nom: "Pisteur",                desc: "Lire les traces (combien, quand, où)." },
+          { id: "dresseur",    nom: "Dresseur",               desc: "Calmer ou apprivoiser un animal." },
+          { id: "radio",       nom: "Radio-amateur",          desc: "Réparer une radio, capter des fréquences, appeler à l'aide." },
+          { id: "electricien", nom: "Électricien",            desc: "Tirer du courant d'une batterie, remettre un appareil en marche." },
+          { id: "pilote",      nom: "Pilote",                 desc: "Tout ce qui a un moteur (bateau, 4x4, petit avion)." },
+          { id: "chirurgie",   nom: "Chirurgie de fortune",   desc: "Remettre debout un personnage à terre, même en pleine action." },
+          { id: "sixiemesens", nom: "Sixième sens",           desc: "Une fois par scène, demander au MJ « Il y a un danger ici ? » et avoir une vraie réponse." },
+        ],
+        metiers: [
+          { id: "equipage", nom: "Membre d'équipage",
+            presentation: "Tu as répété les consignes de sécurité des centaines de fois. Aujourd'hui, pour la première fois, tout le monde t'a écouté.",
+            signature: { nom: "Gardez votre calme", effet: "Une personne en colère ou un groupe paniqué se calme et t'écoute, le temps d'une scène." },
+            objets: [ { n: "Hache de secours", p: "Mêlée" }, { n: "Lampe torche" } ],
+            piste: "Tu devais être en congé. Tu as remplacé quelqu'un au dernier moment, et cette personne te doit une fière chandelle.",
+            secret: "Juste avant le départ, tu as remarqué un détail anormal, et tu ne l'as pas signalé. Tu es le seul à le savoir. Ton objectif : découvrir si c'est la cause de tout ça." },
+          { id: "medecin", nom: "Médecin",
+            presentation: "Tu partais en vacances pour ne plus entendre parler de malades. C'est raté.",
+            signature: { nom: "Premiers secours", effet: "Tu soignes 1 ❤️ sans matériel, même en pleine action. Avec un bandage ou une trousse, tu soignes +1 ❤️ de plus." },
+            objets: [ { n: "Grands ciseaux", p: "Mêlée" }, { n: "Trousse de secours", p: "+2 ❤️, une utilisation" } ],
+            piste: "C'étaient tes premiers congés depuis trois ans. Tu avais promis à tes proches de laisser ton téléphone éteint.",
+            secret: "Tu n'as plus le droit d'exercer depuis six mois, à cause d'une erreur au bloc. Ton objectif : prouver, d'abord à toi-même, que tu sais encore soigner." },
+          { id: "militaire", nom: "Militaire en permission",
+            presentation: "Tu rentrais chez toi pour dix jours de repos. Tu dors peu, tu manges vite et tu repères toujours les sorties.",
+            signature: { nom: "Réflexe", effet: "Tu évites un danger qui te vise, ou tu en écartes quelqu'un à ta portée." },
+            objets: [ { n: "Couteau de survie", p: "Mêlée" }, { n: "Ration", p: "+1 ⚡" } ],
+            piste: "Ta dernière mission s'est mal finie. Tu n'en parles pas, et tu espérais que personne ne te poserait la question.",
+            secret: "Tu n'es pas en permission : tu as quitté ta base sans autorisation, pour arriver à temps à la naissance de ton enfant. Ton objectif : rentrer et tenir ton bébé dans tes bras." },
+          { id: "mecanicien", nom: "Mécanicien",
+            presentation: "Tu démontes tout, tu remontes presque tout. Pour toi, une épave est surtout un magasin de pièces détachées.",
+            signature: { nom: "Bidouille", effet: "Un appareil ou une machine en panne (radio, moteur, batterie…) remarche le temps d'une scène." },
+            objets: [ { n: "Grosse clé à molette", p: "Mêlée" }, { n: "Rouleau de scotch", p: "très solide" } ],
+            piste: "Tu partais pour un nouveau travail, à l'autre bout du monde. Tu avais tout vendu pour payer le billet.",
+            secret: "Ton nouveau travail n'est pas très légal, et tu l'as accepté pour l'argent. Ton objectif : prévenir ta sœur avant qu'elle te rejoigne là-bas." },
+          { id: "randonneur", nom: "Randonneur",
+            presentation: "Tu as traversé trois pays à pied avec un sac plus lourd que toi. Dormir dehors, tu appelles ça un bon week-end.",
+            signature: { nom: "Bon chemin", effet: "Tu trouves un passage sûr vers un lieu proche, et le groupe l'emprunte sans mauvaise rencontre." },
+            objets: [ { n: "Bâton de marche", p: "Mêlée" }, { n: "Gourde", p: "+1 ⚡, une utilisation" } ],
+            piste: "Tu partais pour la randonnée de tes rêves, préparée depuis un an. Tu avais même imprimé les cartes. Elles étaient en soute.",
+            secret: "Ton frère a disparu dans cette région il y a deux ans, et tu venais le chercher. Ton objectif : trouver une trace de lui." },
+          { id: "professeur", nom: "Prof de sciences",
+            presentation: "Tu sais nommer chaque plante, chaque insecte et chaque nuage. Tes élèves trouvaient ça ennuyeux. Le groupe va adorer.",
+            signature: { nom: "Petite leçon", effet: "Plante, animal, roche ou météo : tu demandes au MJ si c'est dangereux ou utile, et il te donne une vraie réponse." },
+            objets: [ { n: "Loupe" }, { n: "Lance-pierre", p: "Tir, confisqué à un élève" } ],
+            piste: "Tu accompagnais un voyage scolaire. Les élèves ont pris le trajet d'avant, et tu suivais avec les bagages oubliés.",
+            secret: "Tu as démissionné hier, sans le dire à personne, pour tout recommencer ailleurs. Ton objectif : trouver ce que tu veux vraiment faire de ta vie." },
+          { id: "sportif", nom: "Sportif de haut niveau",
+            presentation: "Tu t'entraînes six heures par jour depuis l'enfance. Tu n'as jamais raté une compétition, jusqu'à aujourd'hui.",
+            signature: { nom: "Dernier effort", effet: "Une course, un saut, une nage ou une escalade passe du premier coup." },
+            objets: [ { n: "Batte de sport", p: "Mêlée" }, { n: "Barre énergétique", p: "+1 ⚡" } ],
+            piste: "Tu allais disputer la compétition de ta vie. Ton entraîneur devait te rejoindre sur place.",
+            secret: "Ton genou est abîmé, et ton médecin t'a interdit de forcer. Personne n'est au courant. Ton objectif : tenir le coup sans que ça se voie." },
+          { id: "chef", nom: "Chef cuisinier",
+            presentation: "Tu fais un festin avec trois ingrédients et une boîte de conserve. Tu râles beaucoup, mais on mange bien.",
+            signature: { nom: "Avec trois fois rien", effet: "Une fois par jour de jeu, tu trouves de quoi manger ou boire sur place : tous les autres regagnent 1 ⚡." },
+            objets: [ { n: "Couteau de cuisine", p: "Mêlée" }, { n: "Briquet" } ],
+            piste: "Tu partais ouvrir ton propre restaurant au bout du monde. Les clés sont dans ta poche.",
+            secret: "La recette qui t'a rendu célèbre n'est pas de toi : tu l'as prise à une amie. Ton objectif : la retrouver et lui rendre ce qui lui revient." },
+        ],
+      },
+    },
   },
 };
 /* ===================== FIN DES RÉGLAGES ===================== */
@@ -289,7 +496,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:4px}details[ope
 .socle>button{position:absolute;right:10px;top:10px}
 .pose{height:190px!important;margin:0 0 12px}
 button.pose{text-align:left}button.pose>.bonh{left:4%;transform:none}.pose .qui{position:absolute;inset:auto 0 0;padding:46px 16px 12px 46%;background:linear-gradient(transparent,var(--bg) 92%);line-height:1.2}.pose .qui b{display:block;font-size:1.7rem;line-height:1.05;overflow-wrap:anywhere}.pose .qui small{font-weight:600}.pose>.pill{position:absolute;right:10px;top:10px}
-.familles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}.familles button{padding:6px 1px;font-size:.84rem;background:var(--card)}.familles button.on{background:var(--acc);color:var(--surAcc)}
+.familles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}.familles.ep{grid-template-columns:repeat(4,minmax(0,1fr))}.familles button{padding:6px 1px;font-size:.84rem;background:var(--card)}.familles button.on{background:var(--acc);color:var(--surAcc)}
 .tons{display:flex;flex-wrap:wrap;gap:10px;margin:4px 4px 14px}.tons button{width:34px;height:34px;min-height:0;border-radius:50%;padding:0;background:var(--c);box-shadow:0 0 0 3px var(--bg2),0 0 0 4.5px var(--card2)}.tons button.on{background:var(--c);box-shadow:0 0 0 3px var(--bg2),0 0 0 6px var(--acc)}
 .pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
 .pieces button{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:6px 3px 8px;font-size:.82rem;line-height:1.15;background:var(--card);overflow:hidden;border-radius:16px}.pieces .bonh{width:100%;height:84px;pointer-events:none}
@@ -479,6 +686,12 @@ button.secretb{background:#3b3170;color:#e6e0ff}
   .code{max-width:640px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:center;padding-top:calc(8px + env(safe-area-inset-top))}.code>*{grid-column:1}.code .pave{grid-column:2;grid-row:1/9;gap:7px}.code .pave button{height:56px}.code .av.xl{display:none}.code .pts4{margin:8px 0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+/* règles de départ d'une nouvelle session */
+.modeles{display:grid;gap:8px;margin:0 0 10px}
+.modeles button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-align:left;padding:12px 14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.modeles button.on{color:var(--txt);box-shadow:inset 0 0 0 2.5px var(--acc);background:var(--voile)}
+.modeles b{font-size:1.02rem}.modeles small{grid-column:1/-1;color:var(--mute);font-weight:450;font-size:.88rem;line-height:1.35}
 </style>
 </head>
 <body>
@@ -543,7 +756,7 @@ const ICO = {
 };
 const ic = (n, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICO[n] || ICO.objet}</svg>`;
 const icObjet = o => { const t = sansAccent(`${o?.n || ""} ${o?.p || ""}`);
-  return /bandage|soin|trousse\b|medic|remede|seringue|potion|❤/.test(t) ? "soin" : /pistolet|fusil|balle|munition|carabine|laser/.test(t) ? "feu" : /tranchante|contondante|couteau|epee|hache|batte|scalpel|cutter|matraque|lame|dague/.test(t) ? "arme" : /cafe|soda|\bthe\b|biere|gourde|\beau\b|⚡/.test(t) ? "tasse" : /cle|badge/.test(t) ? "cle" : /\bsac\b/.test(t) ? "sac" : "objet"; };
+  return /bandage|soin|trousse\b|medic|remede|seringue|potion|❤/.test(t) ? "soin" : /pistolet|fusil|balle|munition|carabine|laser/.test(t) ? "feu" : /tranchante|contondante|couteau|epee|hache|batte|scalpel|cutter|matraque|lame|dague|\bmelee\b|\btir\b/.test(t) ? "arme" : /cafe|soda|\bthe\b|biere|gourde|\beau\b|⚡/.test(t) ? "tasse" : /cle|badge/.test(t) ? "cle" : /\bsac\b/.test(t) ? "sac" : "objet"; };
 
 /* ---------- visuel : décors des ambiances ---------- */
 /* une époque regroupe des types de campagne ; e : l'époque du type */
@@ -1089,12 +1302,9 @@ async function hash(s) {
 }
 
 /* ---------- règles d'une session ---------- */
-function regleVierge() {
-  const m = R0.modele;
-  return { signatureCout: m.signatureCout, des: [], vie: { ...m.vie }, energie: { ...m.energie }, signatureRegle: m.signatureRegle, seuils: clone(m.seuils), rateDePeu: m.rateDePeu,
-    inventaire: { ...m.inventaire }, objetsRapides: [], pointsAttributs: m.pointsAttributs, maxAttribut: m.maxAttribut,
-    attributs: [], competencesParJoueur: m.competencesParJoueur, competences: [], metiers: [] };
-}
+/* règles de départ : le modèle zombie, ou un autre modèle qui le complète */
+const MODELES = { zombie: { nom: R0.sessionDOffice, resume: "Celles de la première partie : 12 attributs, avec les armes en détail.", regles: {} }, ...R0.autresModeles };
+const reglesModele = k => clone({ ...R0.modele, ...MODELES[k].regles });
 function normRegles(r) {
   const d = R0.modele, s = r || d;  // une session sans règles enregistrées reçoit le modèle
   const obj = o => nz({ n: String(o?.n ?? "").trim(), p: String(o?.p ?? "").trim(), q: o?.q != null && o.q !== "" ? num(o.q, null) : null, cache: o?.cache ? true : null });
@@ -1196,7 +1406,7 @@ const ecrireMoi = (sid, m) => { const all = lireMois(); if (m) all[sid] = m; els
 const uiNeuve = () => ({ tab: "des", mt: "table", login: null, view: null, attr: "", seuil: null, last: null,
   look: null, lookF: "v", epoque: null,
   peek: {}, compSel: [], msgPid: null, cs: {}, showRep: false, confirm: null, hideOv: null, rd: null, rOpen: {},
-  sheet: null, demPT: null, nsTheme: R0.ambianceDOffice });
+  sheet: null, demPT: null, nsTheme: R0.ambianceDOffice, nsModele: null });
 
 const S = { miens: new Set(), db: null, demo: false, ready: false, err: null, conn: true, connRaw: true,
   index: {}, sid: null, sess: undefined, unsub: null, moi: null, pending: false, ui: uiNeuve() };
@@ -1405,20 +1615,19 @@ function vueAccueil() {
 const choixTheme = (act, actuel) => { Object.keys(THEMES).forEach(chargerPolice); const ep = S.ui.epoque || THEMES[theme(actuel)].e;
   return `<div class="familles ep" role="group" aria-label="Époque">${Object.entries(EPOQUES).map(([k, n]) => `<button class="${ep === k ? "on" : ""}" data-a="epoque" data-k="${k}" data-act="${act}" aria-pressed="${ep === k}">${n}</button>`).join("")}</div>
   <div class="themes">${Object.entries(THEMES).filter(([, t]) => t.e === ep).map(([k, t]) => `<button class="${theme(actuel) === k ? "on" : ""}" data-theme="${k}" data-a="${act}" data-v="${k}" aria-pressed="${theme(actuel) === k}">${decor(k)}<span class="t">${t.nom}</span></button>`).join("")}</div>`; };
+/* sans choix du MJ, les règles suivent le type de campagne */
+const modeleChoisi = () => S.ui.nsModele || ({ apocalypse: "zombie", ile: "survie" }[S.ui.nsTheme] || "classique");
 function vueNouvelleSession() {
-  const ses = sessionsTriees();
+  const mod = modeleChoisi();
   return `<div class="haut"><div class="l1"><button class="retour" data-a="accueil" aria-label="Sessions">${ic("gauche")}<span class="lib">Sessions</span></button><div class="qui"><b class="t">Nouvelle session</b></div></div></div>
   <div class="vue"><!--reseau-->
     <label for="nsNom">Nom de la session</label><input id="nsNom" maxlength="50" placeholder="Donjon du samedi">
     <label>Époque et type de campagne</label>${choixTheme("nsTheme", S.ui.nsTheme)}
     <label for="nsJ">Joueurs : un prénom par ligne, 8 au maximum</label><textarea id="nsJ">${esc(R0.prenomsParDefaut.join("\n"))}</textarea>
-    <label for="nsModele">Règles de départ</label>
-    <select id="nsModele">
-      <option value="zombie">Modèle « ${esc(R0.sessionDOffice)} »</option>
-      ${ses.map(([k, s]) => `<option value="copie:${k}">Copie des règles de « ${esc(s.nom)} »</option>`).join("")}
-      <option value="vierge">Vierge : attributs, compétences et métiers à créer</option>
-    </select>
-    <p class="mute mini">Tout se modifie ensuite dans la vue MJ. La première personne qui se connecte comme MJ choisit le code MJ.</p>
+    <label>Règles de départ</label>
+    <div class="modeles" role="group" aria-label="Règles de départ">${Object.entries(MODELES).map(([k, m]) => { const r = reglesModele(k);
+      return `<button class="${mod === k ? "on" : ""}" data-a="nsModele" data-k="${k}" aria-pressed="${mod === k}"><b>${esc(m.nom)}</b><span class="pill">Jusqu'à ${r.metiers.length} joueurs</span><small>${esc(m.resume)}</small></button>`; }).join("")}</div>
+    <p class="mute mini">Tout se modifie ensuite dans la vue MJ, métiers compris. La première personne qui se connecte comme MJ choisit le code MJ.</p>
     <button class="big acc" data-a="creerSession">Créer la session</button>
   </div>`;
 }
@@ -1919,12 +2128,9 @@ A.creerSession = async () => {
   const nom = val("nsNom"); if (!nom) return toast("Donne un nom à la session.");
   const noms = (document.getElementById("nsJ")?.value || "").split("\n").map(s => s.trim()).filter(Boolean);
   if (noms.length > 8) return toast("8 joueurs maximum.");
-  const mod = val("nsModele");
-  let regles;
-  if (mod === "vierge") regles = regleVierge();
-  else if (mod.startsWith("copie:")) regles = normRegles(await S.db.get(`s/${mod.slice(6)}/regles`));
-  else regles = clone(R0.modele);
+  const regles = reglesModele(modeleChoisi()), manque = noms.length - regles.metiers.length;
   const id = await creerSession(nom, noms, regles, S.ui.nsTheme);
+  if (manque > 0) toast(`${plur(noms.length, "joueur")} pour ${plur(regles.metiers.length, "métier")} : ajoutes-en ${manque} dans l'onglet Règles.`);
   S.ui.view = null; allerA(id);
 };
 A.retour = () => { S.ui.login = null; };
@@ -2146,8 +2352,9 @@ C.rset = (d, el) => {
 
 
 /* accès */
-A.nouvelle = () => { S.ui.view = "new"; window.scrollTo(0, 0); };
+A.nouvelle = () => { S.ui.view = "new"; S.ui.nsModele = null; window.scrollTo(0, 0); };
 A.nsTheme = d => { S.ui.nsTheme = d.v; };
+A.nsModele = d => { S.ui.nsModele = d.k; };
 A.choisirJoueur = d => { S.ui.login = { role: "joueur", pid: d.pid, code: "" }; window.scrollTo(0, 0); };
 A.choisirMJ = () => { S.ui.login = { role: "mj", code: "" }; window.scrollTo(0, 0); };
 A.pin = async d => {
