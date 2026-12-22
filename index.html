@@ -27,7 +27,7 @@ const REGLAGES = {
 
   nomAppli: "Table de JDR",                          // titre de l'accueil
   sessionDOffice: "Apocalypse zombie",                // créée automatiquement au premier lancement
-  ambianceDOffice: "apocalypse",                      // apocalypse, fantasy, espace, enquete ou pirates
+  ambianceDOffice: "apocalypse",                      // une clé de THEMES : ville, apocalypse, ile, polar, medieval, fantasy, pirates, western, enquete, espace ou cyber
   prenomsParDefaut: ["Loïc", "Mathias", "Florian", "Édouard"],
   des: { action: 20, combien: 5 },                   // d20 pour agir, d5 pour « combien ? » et la Chance
 
@@ -138,6 +138,13 @@ const REGLAGES = {
 [data-theme=enquete]{--bg:#161613;--bg2:#1f1f1b;--card:#292923;--card2:#37372f;--puits:#0e0e0c;--txt:#efe9d9;--mute:#b0ab9b;--acc:#e5533f;--acc2:#b03222;--surAcc:#fff4ee;--ciel1:#22282a;--ciel2:#4b5753;--ciel3:#9aa08c;--astre:#eee8d0;--loin:#4a544f;--mi:#2b302d;--titre:"Special Elite"}
 [data-theme=pirates]{--bg:#06262c;--bg2:#0a333a;--card:#0f4048;--card2:#17525b;--puits:#041b1f;--txt:#fbf3df;--mute:#a4c4c2;--acc:#ffd05a;--acc2:#e9a22a;--surAcc:#2a1a00;--ciel1:#0f5a68;--ciel2:#3f8f8f;--ciel3:#f4a06b;--astre:#fff1c9;--loin:#2c7a80;--mi:#0f4c55;--titre:"Carter One"}
 
+[data-theme=ville]{--bg:#141a28;--bg2:#1a2233;--card:#232d42;--card2:#2f3b55;--puits:#0d121d;--txt:#f2f5fb;--mute:#a9b4c9;--acc:#5fc6f5;--acc2:#2f93c9;--surAcc:#04202e;--ciel1:#2c4a8a;--ciel2:#7d6bb0;--ciel3:#ffab8f;--astre:#ffe9b8;--loin:#4a5590;--mi:#2a3359;--titre:"Outfit"}
+[data-theme=ile]{--bg:#0b211b;--bg2:#102c24;--card:#173b30;--card2:#214c3f;--puits:#071712;--txt:#f3f6e8;--mute:#a5c2b1;--acc:#a8df5a;--acc2:#74ad2f;--surAcc:#142404;--ciel1:#12688f;--ciel2:#3fa9bf;--ciel3:#ffdf9e;--astre:#fff3c4;--loin:#2b8f95;--mi:#1f6b4f;--titre:"Londrina Solid"}
+[data-theme=polar]{--bg:#10151d;--bg2:#161d28;--card:#1f2937;--card2:#2b3748;--puits:#0a0e14;--txt:#eef2f7;--mute:#a2afc0;--acc:#ffd23f;--acc2:#d39b10;--surAcc:#241a00;--ciel1:#111a2b;--ciel2:#263a57;--ciel3:#5b6f8f;--astre:#ffe6a3;--loin:#24344d;--mi:#182335;--titre:"Barlow Condensed"}
+[data-theme=medieval]{--bg:#1d1b13;--bg2:#27241a;--card:#332f22;--card2:#443f2e;--puits:#13110b;--txt:#f5eeda;--mute:#bdb295;--acc:#e0b25a;--acc2:#b07f28;--surAcc:#251800;--ciel1:#3f6f86;--ciel2:#8fae9f;--ciel3:#f3d598;--astre:#fff6d6;--loin:#7f9a6a;--mi:#4c6541;--titre:"Cinzel"}
+[data-theme=western]{--bg:#231510;--bg2:#2e1c15;--card:#3b261d;--card2:#4e3328;--puits:#180d09;--txt:#fbeedb;--mute:#c9ab97;--acc:#4cc9bb;--acc2:#23968a;--surAcc:#02221e;--ciel1:#6b2a2c;--ciel2:#c4553a;--ciel3:#f7b45f;--astre:#ffe9b8;--loin:#a3432f;--mi:#6b2b22;--titre:"Rye"}
+[data-theme=cyber]{--bg:#0f0a1f;--bg2:#160f2c;--card:#21173f;--card2:#2f2257;--puits:#090514;--txt:#f5efff;--mute:#b3a5d6;--acc:#ff4fa8;--acc2:#c41e78;--surAcc:#2b0016;--ciel1:#170b3b;--ciel2:#4a1a78;--ciel3:#d63d8f;--astre:#ffb36b;--loin:#2d1a66;--mi:#1a1040;--titre:"Oxanium"}
+
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;min-height:100dvh;color:var(--txt);background:var(--bg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;font-variant-numeric:lining-nums}
@@ -193,6 +200,7 @@ label.coche{display:flex;gap:10px;align-items:center;color:var(--txt);margin:10p
 .dot{position:absolute;top:4px;left:calc(50% + 8px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ko);color:#fff;font-size:.72rem;font-weight:800;line-height:18px;text-align:center}
 .demo{color:var(--mute);font-size:.86rem;padding:10px 0;text-align:center}
 .av{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;font-family:var(--titre),"Oswald",system-ui;font-weight:700;font-size:1.15rem;color:#14100c;background:var(--c);flex:none}
+.av.ph{overflow:hidden}.av.ph .bonh{width:100%;height:100%;display:block}
 .av.lg{width:48px;height:48px;font-size:1.5rem;border-radius:15px}.av.xl{width:68px;height:68px;font-size:2.1rem;border-radius:21px}.av.xs{width:26px;height:26px;font-size:.85rem;border-radius:8px}
 .mort{filter:grayscale(1);opacity:.6}
 .liste>*{padding:12px 0;border-top:1px solid var(--line)}.liste>*:first-child{border-top:0;padding-top:0}.liste>*:last-child{padding-bottom:0}
@@ -272,6 +280,23 @@ details>summary{cursor:pointer;font-weight:700;list-style:none;display:flex;alig
 details>summary::-webkit-details-marker{display:none}
 details>summary::after{content:"";width:9px;height:9px;border:solid var(--mute);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-5px 4px 0 auto;transition:transform .2s}
 details[open]>summary::after{transform:rotate(225deg);margin-top:4px}details[open]>summary{margin-bottom:10px}
+
+/* petit personnage */
+.bonh{display:block;overflow:visible}
+.socle,.photo{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(var(--ciel1),var(--ciel2) 45%,var(--ciel3) 80%)}
+.socle>.sc,.photo>.sc{position:absolute;inset:0;width:100%;height:100%}
+.socle{display:block;height:clamp(176px,29dvh,270px);width:100%;margin:12px 0;padding:0}.socle>.bonh{position:absolute;left:50%;bottom:3%;height:92%;transform:translateX(-50%);filter:drop-shadow(0 5px 8px rgba(0,0,0,.35))}
+.socle>button{position:absolute;right:10px;top:10px}
+.pose{height:190px!important;margin:0 0 12px}
+button.pose{text-align:left}button.pose>.bonh{left:4%;transform:none}.pose .qui{position:absolute;inset:auto 0 0;padding:46px 16px 12px 46%;background:linear-gradient(transparent,var(--bg) 92%);line-height:1.2}.pose .qui b{display:block;font-size:1.7rem;line-height:1.05;overflow-wrap:anywhere}.pose .qui small{font-weight:600}.pose>.pill{position:absolute;right:10px;top:10px}
+.familles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}.familles button{padding:6px 1px;font-size:.84rem;background:var(--card)}.familles button.on{background:var(--acc);color:var(--surAcc)}
+.tons{display:flex;flex-wrap:wrap;gap:10px;margin:4px 4px 14px}.tons button{width:34px;height:34px;min-height:0;border-radius:50%;padding:0;background:var(--c);box-shadow:0 0 0 3px var(--bg2),0 0 0 4.5px var(--card2)}.tons button.on{background:var(--c);box-shadow:0 0 0 3px var(--bg2),0 0 0 6px var(--acc)}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.pieces button{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:6px 3px 8px;font-size:.82rem;line-height:1.15;background:var(--card);overflow:hidden;border-radius:16px}.pieces .bonh{width:100%;height:84px;pointer-events:none}
+.pieces button.on{background:var(--card2);color:var(--txt);box-shadow:inset 0 0 0 3px var(--acc)}
+.valide{position:sticky;bottom:calc(-20px - var(--sb));margin:12px -16px calc(-20px - var(--sb));padding:4px 16px calc(12px + var(--sb));background:var(--bg2)}
+.photo{display:flex;align-items:flex-end;justify-content:center;padding:34px 8px 8px}.photo>div{position:relative;flex:0 1 120px;text-align:center}.photo .bonh{width:calc(100% + 14px);margin:0 -7px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.photo span{display:block;font-size:.74rem;font-weight:700;line-height:1.15;background:var(--bg);border-radius:8px;padding:3px 4px;margin:2px 2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.photo .mort{opacity:.4;filter:grayscale(1)}
 
 /* sac */
 .places{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}
@@ -418,7 +443,7 @@ button.secretb{background:#3b3170;color:#e6e0ff}
   .mjh>.sm{flex:1 1 auto;padding:4px 7px;font-size:.88rem;white-space:nowrap}.mjh>.sm:not(.acc) .i{display:none}.mjh .cptmj{flex:1 1 100%}.mjh .cptmj .nomc{flex:1;max-width:none;text-align:left}
   .cmj .tc b{font-size:1.08rem}
 }
-@media(max-width:360px){.nav button{font-size:.76rem}.tabl{font-size:.8rem}.tabl th,.tabl td{padding-left:2px;padding-right:2px}.mjh>.sm{font-size:.82rem;padding:4px 5px}.mjh>.sm .i{display:none}.cmj .tc [data-type=fichemj].ico{display:none}}
+@media(max-width:360px){.familles button{font-size:.7rem}.nav button{font-size:.76rem}.tabl{font-size:.8rem}.tabl th,.tabl td{padding-left:2px;padding-right:2px}.mjh>.sm{font-size:.82rem;padding:4px 5px}.mjh>.sm .i{display:none}.cmj .tc [data-type=fichemj].ico{display:none}}
 
 /* grand écran, ou téléphone couché : les onglets passent à gauche et le contenu prend toute la largeur */
 @media(min-width:1000px),(min-width:560px) and (max-height:500px){
@@ -445,6 +470,7 @@ button.secretb{background:#3b3170;color:#e6e0ff}
   .mjh>.sm{padding:4px 10px;font-size:.88rem;white-space:nowrap}.mjh>.sm:not(.acc) .i{display:none}.mjh .nomS{flex-basis:60px;font-size:1.2rem}.mjh{gap:7px;flex-wrap:nowrap}.mjh>*{flex-shrink:0}.mjh .nomS{flex-shrink:1}.cmj .tc [data-type=fichemj].ico{display:none}
   .haut,.mjh{margin-bottom:10px}.hmsg{font-size:1.4rem}.filj{min-height:calc(100dvh - 190px)}
   .decor.grand,.decor.moyen{height:180px}.decor h1{font-size:2.2rem}.joueurs{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  .atelier{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;align-items:start}.atelier .socle{position:sticky;top:62px;height:calc(100dvh - 160px);margin:0}.feuille .atelier .socle{top:0}
   .attrs button{min-height:48px}.fond{align-items:center;padding:8px var(--sd) 8px var(--sg)}.feuille{max-height:calc(100dvh - 16px);border-radius:22px}
   #scene.fini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;gap:4px 24px;padding-top:10px;padding-bottom:10px}
   #scene{--c:min(60dvh,34vw)}#scene.fini canvas{grid-column:1;grid-row:1/-1;justify-self:center;align-self:center}
@@ -520,19 +546,60 @@ const icObjet = o => { const t = sansAccent(`${o?.n || ""} ${o?.p || ""}`);
   return /bandage|soin|trousse\b|medic|remede|seringue|potion|❤/.test(t) ? "soin" : /pistolet|fusil|balle|munition|carabine|laser/.test(t) ? "feu" : /tranchante|contondante|couteau|epee|hache|batte|scalpel|cutter|matraque|lame|dague/.test(t) ? "arme" : /cafe|soda|\bthe\b|biere|gourde|\beau\b|⚡/.test(t) ? "tasse" : /cle|badge/.test(t) ? "cle" : /\bsac\b/.test(t) ? "sac" : "objet"; };
 
 /* ---------- visuel : décors des ambiances ---------- */
+/* une époque regroupe des types de campagne ; e : l'époque du type */
+const EPOQUES = { moderne: "Moderne", medieval: "Médiéval", passe: "Autrefois", futur: "Futur" };
 const THEMES = {
-  apocalypse: { nom: "Apocalypse", police: "Oswald:wght@500;700" },
-  fantasy: { nom: "Médiéval", police: "Grenze:wght@600;700" },
-  espace: { nom: "Espace", police: "Chakra+Petch:wght@600;700" },
-  enquete: { nom: "Enquête", police: "Special+Elite" },
-  pirates: { nom: "Pirates", police: "Carter+One" },
+  ville: { nom: "Monde actuel", e: "moderne", police: "Outfit:wght@600;800" },
+  apocalypse: { nom: "Apocalypse", e: "moderne", police: "Oswald:wght@500;700" },
+  ile: { nom: "Crash et survie", e: "moderne", police: "Londrina+Solid:wght@400;900" },
+  polar: { nom: "Enquête", e: "moderne", police: "Barlow+Condensed:wght@600;700" },
+  medieval: { nom: "Médiéval", e: "medieval", police: "Cinzel:wght@600;800" },
+  fantasy: { nom: "Héroïque fantaisie", e: "medieval", police: "Grenze:wght@600;700" },
+  pirates: { nom: "Pirates", e: "passe", police: "Carter+One" },
+  western: { nom: "Western", e: "passe", police: "Rye" },
+  enquete: { nom: "Mystère", e: "passe", police: "Special+Elite" },
+  espace: { nom: "Espace", e: "futur", police: "Chakra+Petch:wght@600;700" },
+  cyber: { nom: "Cyberpunk", e: "futur", police: "Oxanium:wght@600;800" },
 };
 const etoiles = (n, h) => Array.from({ length: n }, (_, i) => `<circle cx="${(i * 197 + 31) % 800}" cy="${(i * 89 + 17) % h}" r="${i % 4 ? 1 : 1.8}"/>`).join("");
 const carres = l => l.map(([x, y, w = 7, h = 10]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join("");
 const rodeur = (x, y, s, m = 1) => `<g transform="translate(${x} ${y}) scale(${s * m} ${s})"><circle cx="5" cy="-54" r="6.5"/><path d="M-8 2l3-25-1-20q6-8 13-4l3 6 19-3v4.5l-18 5 0 10 7 26.5h-7l-7-20-5 20z"/></g>`;
 const sapin = (x, y, s) => `<path d="M${x} ${y - 90 * s}l${16 * s} ${32 * s}h${-7 * s}l${15 * s} ${28 * s}h${-9 * s}l${16 * s} ${30 * s}h${-62 * s}l${16 * s} ${-30 * s}h${-9 * s}l${15 * s} ${-28 * s}h${-7 * s}z"/>`;
 const branche = (x, m) => `<g transform="translate(${x} 340) scale(${m} 1)" fill="none" stroke="var(--bg)" stroke-linecap="round"><path stroke-width="15" d="M0 20Q8-60-6-130"/><path stroke-width="7" d="M-4-110Q10-170 50-200M-3-95Q-40-140-44-190M2-60Q50-90 84-86"/><path stroke-width="3.5" d="M22-168Q20-205 34-232M42-194Q70-196 92-214M-34-150Q-66-158-86-186M50-84Q66-112 92-120M-6-130Q-14-180-4-214"/></g>`;
+const immeubles = l => l.map(([x, y, w]) => `<path d="M${x} ${y}h${w}v${360 - y}h-${w}z"/>`).join("");
+/* fenêtres allumées, réparties toujours de la même façon */
+const fenetres = (l, pas = 14) => l.map(([x, y, w], n) => Array.from({ length: Math.floor((w - 8) / pas) * 7 }, (_, i) => { const c = i % Math.floor((w - 8) / pas), r = Math.floor(i / Math.floor((w - 8) / pas));
+  return (i * 7 + n * 5) % 3 ? "" : `<rect x="${x + 7 + c * pas}" y="${y + 12 + r * 17}" width="6" height="9"/>`; }).join("")).join("");
+const palmier = (x, y, s, m = 1) => `<g transform="translate(${x} ${y}) scale(${s * m} ${s})"><path d="M-6 4Q8-60-4-150l8-2Q22-60 10 4z"/><path d="M0-148q-50-34-86 6 44-18 82 0-44 0-62 42 36-32 68-34-10 20 0 48 14-28 6-48 36 6 50 40 2-40-46-46 40-16 74 8-28-42-80-18z"/></g>`;
+const cactus = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M-7 4v-66q0-8 7-8t7 8v24h8q5 0 5-5v-14q0-5 5-5t5 5v16q0 13-13 13H7V4zM-7-22h-9q-13 0-13-13v-12q0-5 5-5t5 5v10q0 5 5 5h7z"/>`;
 const DECORS = {
+  ville: () => { const a = [[20, 190, 70], [110, 130, 60], [190, 170, 80], [300, 90, 56], [380, 150, 74], [640, 120, 64], [720, 170, 80]], b = [[-10, 240, 90], [90, 210, 76], [180, 250, 90], [290, 200, 80], [390, 236, 90], [600, 210, 84], [700, 240, 110]];
+    return `<g fill="#fff" opacity=".55"><path d="M60 70q8-20 30-14 10-22 34-12 22-4 24 16 16 2 14 14H56q-6 0 4-4zM610 60q6-16 24-10 10-16 28-8 18-2 18 14 12 2 10 10h-80q-6 0 0-6z"/></g><circle cx="540" cy="150" r="82" fill="var(--astre)" opacity=".2"/><circle cx="540" cy="150" r="48" fill="var(--astre)"/>
+    <g fill="var(--loin)">${immeubles(a)}<path d="M326 90V52h4v38z"/></g><g fill="var(--astre)" opacity=".5">${fenetres(a)}</g>
+    <g fill="var(--mi)">${immeubles(b)}</g><g fill="var(--astre)" opacity=".85">${fenetres(b)}</g>
+    <g fill="var(--bg)"><path d="M0 326h800v34H0z"/><path d="M500 330V214q0-14 14-14h16v6h-14q-8 0-8 10v114zM526 200h20l4 10h-28z"/><path d="M150 334v-14q0-6 8-7l22-3 16-14h44l20 14 18 4q6 2 6 8v12z"/><circle cx="176" cy="334" r="10"/><circle cx="256" cy="334" r="10"/><path d="M640 330l3-60q-22-8-18-30 4-22 24-22t24 22q4 22-18 30l3 60z"/></g><g fill="var(--astre)"><path d="M524 210h24l8 12h-40z" opacity=".5"/><path d="M190 308l12-9h16v9zM224 299h12l14 9h-26z" opacity=".7"/></g>`; },
+  ile: () => `<circle cx="560" cy="120" r="86" fill="var(--astre)" opacity=".22"/><circle cx="560" cy="120" r="50" fill="var(--astre)"/><g fill="#fff" opacity=".6"><path d="M80 90q8-20 30-14 10-22 34-12 22-4 24 16 16 2 14 14H76q-6 0 4-4z"/></g>
+    <path fill="var(--loin)" d="M0 260q50-10 90-60t90-20 70 60 50 26h500v94H0z"/><path fill="#fff" opacity=".25" d="M330 268h180v4H330zM560 280h150v4H560zM420 292h120v4H420z"/>
+    <path fill="#e9d29a" d="M0 306q120-24 300-12t500-10v76H0z"/><path fill="#c9ab6c" d="M0 334q200-16 420-6t380-4v36H0z"/>
+    <g fill="#5c6b78"><path d="M330 322q-6-46 40-54l126-14 14 10-4 16 12 8-10 14 8 12-10 12z"/><path d="M344 276l-46-74 28-4 58 66z"/></g><path fill="#dfe7ec" d="M330 322q-6-46 40-54l126-14 14 10-4 16 6 4q-90 2-178 24z"/><path fill="var(--acc2)" d="M344 276l-46-74 28-4 20 24-14 6 26 40zM332 304q80-22 176-24l4 4q-100 6-182 28z"/><g fill="#26343f">${[392, 412, 432, 452, 472].map(x => `<rect x="${x}" y="${284 - (x - 392) * .12}" width="9" height="11" rx="4"/>`).join("")}</g>
+    <path fill="#59636b" opacity=".45" d="M500 250q-14-24 8-38 16-14 4-36 26 14 14 40 18 10 6 36z"/><path fill="#e8edf0" d="M590 330l60-22 34 6-70 20z"/>
+    <g fill="var(--bg)">${palmier(120, 340, 1.05)}${palmier(200, 344, .7, -1)}${palmier(706, 342, 1.1, -1)}<path d="M0 360v-34q30-20 54-4 10-24 34-8 24-8 34 14 26-4 34 18l4 14zM800 360v-40q-26-16-46 2-20-14-34 8-22-2-28 18l-2 12z"/></g>`,
+  polar: () => { const a = [[10, 120, 80], [110, 160, 70], [200, 90, 76], [300, 150, 70], [560, 110, 80], [660, 150, 60], [730, 90, 80]], b = [[-10, 210, 110], [120, 230, 80], [620, 220, 80], [710, 200, 100]];
+    return `<circle cx="470" cy="96" r="70" fill="var(--astre)" opacity=".14"/><circle cx="470" cy="96" r="36" fill="var(--astre)" opacity=".9"/><g fill="var(--loin)">${immeubles(a)}</g><g fill="var(--astre)" opacity=".5">${fenetres(a)}</g><g fill="var(--mi)">${immeubles(b)}</g><g fill="var(--astre)" opacity=".8">${fenetres(b)}</g>
+    <g stroke="#fff" stroke-opacity=".16" stroke-width="2">${Array.from({ length: 46 }, (_, i) => `<path d="M${(i * 137) % 820} ${(i * 71) % 300}l-7 22"/>`).join("")}</g>
+    <path fill="var(--astre)" opacity=".16" d="M266 176l-70 160h170l-84-160z"/><g fill="var(--bg)"><path d="M0 330h800v30H0z"/><path d="M286 332V176h-30v-6h36v162zM248 166h22l6 12h-34z"/><path d="M404 334v-16q0-6 8-8l26-4 18-18h54l20 18 20 4q8 2 8 9v15z"/><circle cx="434" cy="334" r="11"/><circle cx="530" cy="334" r="11"/><path d="M322 332l5-40q-3-22 13-24-6-12 4-16 14-2 13 12 13 6 12 28l3 40h-14l-4-28-6 28zM332 252q12-8 24-1l5 5h-34z"/></g><g><path fill="#4aa3ff" d="M472 288v-8h14v8z"/><path fill="#ff4b52" d="M486 288v-8h14v8z"/><circle cx="479" cy="282" r="26" fill="#4aa3ff" opacity=".2"/><circle cx="496" cy="282" r="26" fill="#ff4b52" opacity=".2"/></g>
+    <path stroke="var(--acc)" stroke-width="7" d="M560 304l240-18"/><path stroke="var(--bg)" stroke-width="7" stroke-dasharray="10 14" d="M560 304l240-18"/><path fill="var(--bg)" d="M558 294h6v40h-6z"/>`; },
+  medieval: () => `<circle cx="600" cy="120" r="80" fill="var(--astre)" opacity=".25"/><circle cx="600" cy="120" r="44" fill="var(--astre)"/><path fill="var(--loin)" d="M0 260q110-60 220-30t200-20 200 10 180-20v160H0z"/>
+    <path fill="var(--mi)" d="M330 262V150h-8v-16h12v8h10v-8h10v8h10v-8h12v16h-6v40h60v-14h-6v-14h10v8h9v-8h9v8h9v-8h10v14h-6v14h40v-46h-8v-16h12v8h10v-8h10v8h10v-8h12v16h-8v112z"/><path fill="var(--bg)" d="M414 262v-24q0-16 16-16t16 16v24z"/><path fill="var(--acc)" d="M348 134v-34h2l26 9-26 9v16zM506 146v-34h2l26 9-26 9v16z"/>
+    <path fill="var(--mi)" d="M0 300q160-50 330-40t300-4 170 10v94H0z"/><g fill="#cfa95c"><path d="M0 330q90-26 210-20l-30 30H0zM560 318q120-20 240-6v30H600z"/></g>
+    <g fill="var(--bg)"><path d="M0 360v-22q200-18 420-8t380-6v36z"/><path d="M90 336v-44h-8l46-42 46 42h-8v44zM196 338v-34h-8l34-32 34 32h-8v34zM640 336v-46h-8l44-40 44 40h-8v46z"/><path d="M596 336l6-84h16l6 84zM610 252l-4-6 40-44 6 6zM610 252l4-6-44-40-6 6zM608 250l4 4-40 46-6-6zM612 250l-4 4 44 40 6-6z"/>${sapin(30, 340, .9)}${sapin(300, 342, .7)}${sapin(760, 340, 1)}</g><g fill="var(--astre)">${carres([[118, 300, 10, 12], [140, 300, 10, 12], [216, 312, 9, 11], [668, 300, 10, 12], [690, 300, 10, 12]])}</g>`,
+  western: () => `<circle cx="540" cy="190" r="112" fill="var(--astre)" opacity=".2"/><circle cx="540" cy="190" r="70" fill="var(--astre)"/><path fill="var(--loin)" d="M0 300v-60h40l14-90h90l12 60h50l10 50h160l20-40h40l16-70h70l14 70h40l12 40h90l16-90h80l10 90h36v80H0z"/><path fill="var(--mi)" d="M0 360v-60q200-24 420-10t380-8v78z"/>
+    <g fill="var(--bg)"><path d="M0 360v-26q200-12 420-4t380-6v36z"/><path d="M170 334v-72h-8v-8h12v-30h70v14h58v-10h62v26h8v8h-8v72z"/><path d="M106 336l10-110h14l10 110h-6l-3-34h-16l-3 34z"/></g><g transform="translate(123 214)" fill="var(--bg)">${Array.from({ length: 8 }, (_, i) => `<path transform="rotate(${i * 45})" d="M-3-6h6l5-32H-8z"/>`).join("")}</g>
+    <g fill="var(--astre)">${carres([[184, 240, 12, 14], [206, 240, 12, 14], [186, 284, 16, 24], [252, 264, 14, 18], [276, 264, 14, 18], [318, 256, 14, 18], [340, 256, 14, 18]])}</g><path fill="var(--mi)" d="M218 334v-36h22v36z"/><g fill="var(--bg)">${cactus(440, 336, 1)}${cactus(640, 338, 1.5)}${cactus(740, 336, .9)}${cactus(48, 336, 1.1)}</g>`,
+  cyber: () => { const a = [[0, 110, 60], [80, 60, 54], [160, 120, 70], [250, 40, 60], [330, 100, 60], [410, 130, 60], [590, 50, 60], [670, 110, 60], [740, 70, 70]], b = [[-10, 190, 90], [100, 160, 70], [190, 210, 90], [300, 180, 66], [620, 170, 70], [710, 200, 100]];
+    return `<circle cx="520" cy="150" r="96" fill="var(--astre)" opacity=".25"/><circle cx="520" cy="150" r="64" fill="var(--astre)"/><g fill="var(--ciel2)"><path d="M440 158h160v5H440zM440 172h160v7H440zM440 188h160v9H440z"/></g><g fill="var(--loin)">${immeubles(a)}<path d="M278 40V8h4v32zM616 50V16h4v34z"/></g><g fill="#5ff0ff" opacity=".55">${fenetres(a)}</g><g fill="var(--mi)">${immeubles(b)}</g><g fill="var(--acc)" opacity=".85">${fenetres(b)}</g>
+    <g fill="none" stroke-width="4"><path stroke="#5ff0ff" d="M112 184h30v56h-30z"/><path stroke="var(--acc)" d="M640 196h34v44h-34zM648 208h18M648 218h18M648 228h10"/><path stroke="#ffe45f" d="M212 236h48v18h-48z"/></g><path fill="#5ff0ff" d="M120 194h14v5h-14zM124 204h6v26h-6z"/>
+    <g fill="var(--bg)"><path d="M0 328h800v32H0z"/><path d="M340 120q4-10 18-10h34q12 0 20 10l10 4v6h-84z"/><path d="M400 330l4-56q-12-6-8-20 4-12 14-12t14 12q4 14-6 20l12 22 2 34h-10l-6-28-4 28z"/></g><path fill="var(--acc)" d="M344 128h20v4h-20z"/><path fill="#5ff0ff" d="M402 128h18v4h-18zM0 328h800v3H0z"/><path fill="#5ff0ff" d="M405 250h16v5h-16z"/>`; },
   apocalypse: () => `<g fill="var(--astre)"><circle cx="545" cy="128" r="84" opacity=".13"/><circle cx="545" cy="128" r="46"/></g>
     <path fill="var(--loin)" d="M0 360V262h50l22-34 22 34h40v-24h36v24h26l28-42 28 42h62v-62h10v-42l5-14 5 14v-14l12-96 12 96v14l5-14 5 14v42h52v62h30l26-38 26 38h48v-34h34v34h44l24-34 24 34h74v98z"/>
     <path fill="none" stroke="var(--mi)" stroke-width="5" d="M668 300V96M596 108h170M668 96l-20 12h40zM612 108v44M668 96l92 12"/>
@@ -575,6 +642,7 @@ function appliquerTheme(t) {
 
 /* ---------- visuel : avatars, petits dés, effets ---------- */
 const COULEURS = ["#ff9b54", "#6cc3ff", "#8fdc7c", "#e59bff", "#ffd75e", "#ff8fa3", "#5fe0cd", "#c9b8ff"];
+const couleurJ = n => COULEURS[n % COULEURS.length];
 const avatar = (nom, cls = "", n = 0) => `<span class="av ${cls}" style="--c:${COULEURS[n % COULEURS.length]}">${esc(String(nom || "?").trim().charAt(0).toUpperCase() || "?")}</span>`;
 function svgDe(f, n) {
   const t = (y, s) => `<text x="60" y="${y}" font-size="${String(n).length > 2 ? s * .75 : s}">${n ?? ""}</text>`;
@@ -727,6 +795,348 @@ function popJet(k, j) {
   if (j.res === "exploit") confettis(40);
 }
 
+/* ---------- petit personnage ----------
+   Un personnage est un petit objet, rangé dans la fiche (p/<joueur>/look) :
+   p peau, v expression, f barbe, d détail, h coiffure, c couleur des cheveux, t tenue, j couleur de la tenue (0 : celle du joueur), k couvre-chef, m en main.
+   t, k et m sont des noms de pièces (« blouson-en-cuir »), les autres des numéros dans leur liste : on ne change ni l'ordre ni les noms, on ajoute à la fin. Purement décoratif : aucun lien avec les règles ni l'inventaire. */
+const Allure = (() => {
+const PEAUX = ["#ffe6d3", "#f9d0ab", "#eab88a", "#d59a68", "#b57848", "#96603a", "#7a4a2c", "#5a3823"];
+const CHEVEUX = ["#241c1a", "#4a2e20", "#7c4b2a", "#b5743a", "#ecc56a", "#c4492b", "#c9cdd2", "#e86fa3", "#4f8fe0", "#4fae72"];
+const TEINTES_T = ["", "#e0524a", "#f08b3c", "#f0c244", "#5cb867", "#36a69b", "#4b86d9", "#8d68c9", "#e47fae", "#efe9dc", "#5b626b", "#33333c"];
+const VISAGES = ["Souriant", "Sérieux", "Clin d'œil", "Malicieux", "Joyeux", "Surpris", "Fatigué", "Fâché"];
+const BARBES = ["Aucune", "Moustache", "Bouc", "Barbe courte", "Grande barbe", "Favoris"];
+const DETAILS = ["Rien", "Taches de rousseur", "Lunettes rondes", "Lunettes carrées", "Lunettes de soleil", "Cicatrice", "Pansement", "Boucles d'oreilles", "Maquillage", "Peintures"];
+const COIFFURES = ["Court", "Mèche", "Long", "Carré", "Bouclé", "Afro", "Chignon", "Queue-de-cheval", "Tresses", "Crête", "Rasé", "Chauve"];
+
+/* pièces de base */
+const jambes = (bas, bottes) => `<path fill="${bas}" d="M75 184h23v44H75zM102 184h23v44h-23z"/><path fill="${bottes}" d="M70 242v-9q0-9 9-9h19v18zM102 242v-18h19q9 0 9 9v9z"/>`;
+const bras = c => `<g fill="none" stroke="${c}" stroke-width="19" stroke-linecap="round"><path d="M77 146Q60 160 55 180"/><path d="M123 146Q142 158 149 176"/></g>`;
+const torse = c => `<path fill="${c}" d="M68 148q0-17 17-17h30q17 0 17 17v44q0 4-4 4H72q-4 0-4-4z"/>`;
+const long = (c, bas = 228) => `<path fill="${c}" d="M68 148q0-17 17-17h30q17 0 17 17l8 ${bas - 152}q0 4-4 4H64q-4 0-4-4z"/>`;
+const ceinture = (c, b = "#e8c25a", y = 180) => `<path fill="${c}" d="M67 ${y}h66v9H67z"/><path fill="none" stroke="${b}" stroke-width="2.5" d="M94 ${y - .5}h12v10H94z"/>`;
+const boutons = (x, ys, c) => ys.map(y => `<circle cx="${x}" cy="${y}" r="2.4" fill="${c}"/>`).join("");
+const manches = (P, c) => `${bras(P)}<g fill="none" stroke="${c}" stroke-width="22" stroke-linecap="round"><path d="M77 147Q70 152 66 158"/><path d="M123 147Q131 151 136 157"/></g>`;   // manches courtes
+const jupe = (c, bas = 212) => `<path fill="${c}" d="M70 174h60l10 ${bas - 176}q-40 11-80 0z"/>`;
+const short = c => `<path fill="${c}" d="M72 184h27v26H72zM101 184h27v26h-27z"/>`;
+const echarpe = J => `<path fill="${J}" d="M76 130q24 12 48 0 6 10-2 15-22 9-44 0-8-5-2-15zM80 142l14 5-3 26-13-3z"/>`;
+
+const TENUES = {
+  "blouson-en-cuir": ["Blouson en cuir", J => jambes("#3f556e", "#2a2422") + bras("#6a4431") + torse("#6a4431") + `<path stroke="#3a241a" stroke-width="2.5" fill="none" d="M100 142v54M78 178h12M110 178h12"/>` + echarpe(J)],
+  "sweat-a-capuche": ["Sweat à capuche", J => jambes("#454a55", "#e8e3d8") + `<path fill="${J}" d="M70 128h60q8 18-8 22H78q-16-4-8-22z"/>` + bras(J) + torse(J) + `<path fill="#000" opacity=".18" d="M80 170h40l6 22H74z"/><path stroke="#fff" stroke-width="2.5" stroke-linecap="round" d="M92 143v14M108 143v11"/>`],
+  "gilet-a-poches": ["Gilet à poches", J => jambes("#6a6350", "#2f2a24") + bras("#d9d2c1") + torse("#d9d2c1") + `<path fill="#56653f" d="M68 148q0-17 17-17h5l5 65H72q-4 0-4-4zM132 148q0-17-17-17h-5l-5 65h23q4 0 4-4z"/><path fill="#000" opacity=".22" d="M73 152h16v12H73zM111 152h16v12h-16zM73 174h18v14H73zM109 174h18v14h-18z"/><path stroke="${J}" stroke-width="7" d="M58 154l13 10"/>`],
+  "salopette": ["Salopette", J => jambes("#3f6496", "#7a4a2a") + bras(J) + torse(J) + `<path fill="#3f6496" d="M78 156h44v40H72v-20q6-2 6-20zM122 156q0 18 10 20v20h-14z"/><path stroke="#3f6496" stroke-width="7" d="M82 132v26M118 132v26"/><path fill="#000" opacity=".18" d="M89 164h22v14H89z"/>` + boutons(82, [159], "#f0d27a") + boutons(118, [159], "#f0d27a")],
+  "treillis": ["Treillis", J => jambes("#5b6342", "#2b2620") + bras("#69734d") + torse("#69734d") + `<g fill="#474f33"><path d="M74 140q10-6 16 2t-6 10-10-12zM108 150q12-4 16 6t-10 8-6-14zM78 172q10-4 14 4t-14 6zM80 200h12v9H80zM106 214h14v8h-14z"/></g><path stroke="${J}" stroke-width="7" d="M129 163l13-9"/>` + ceinture("#2b2620", "#b9b9a8", 184)],
+  "robe-et-veste-en-jean": ["Robe et veste en jean", (J, P) => jambes(P, "#3a2a22") + bras("#5c7fa8") + jupe(J) + torse(J) + `<path fill="#5c7fa8" d="M68 148q0-17 17-17h4l-3 47H68zM132 148q0-17-17-17h-4l3 47h18z"/><path fill="none" stroke="#3f5c7e" stroke-width="2" d="M86 132l-3 46M114 132l3 46M72 158h10M118 158h10"/>`],
+  "armure": ["Armure", J => jambes("#8793a1", "#5f6a77") + bras("#a7b3c0") + torse("#c0cad4") + `<path fill="${J}" d="M84 134h32v74l-16-9-16 9z"/><path fill="#fff" opacity=".85" d="M97 148h6v9h9v6h-9v16h-6v-16h-9v-6h9z"/><g fill="#d7dee6"><circle cx="72" cy="146" r="13"/><circle cx="128" cy="146" r="13"/></g><path fill="none" stroke="#7f8b99" stroke-width="2.5" d="M62 150q10 6 20 0M118 150q10 6 20 0"/>`],
+  "tunique": ["Tunique", J => jambes("#75614b", "#4c2f1d") + bras("#e9dcc0") + long(J, 214) + `<path fill="#e9dcc0" d="M90 131h20l-10 18z"/><path stroke="#5b3a22" stroke-width="2" d="M95 138l10 5M105 138l-10 5"/>` + ceinture("#5b3a22")],
+  "robe-de-mage": ["Robe de mage", J => jambes("#2c2148", "#2c2148") + bras("#54418c") + long("#54418c", 236) + `<path fill="${J}" d="M95 132h10v104H95zM59 226h82l1 10H58z"/><g fill="#ffe08a"><path d="M78 164l3 6 6 1-5 4 2 6-6-3-6 3 2-6-5-4 6-1zM121 196l3 6 6 1-5 4 2 6-6-3-6 3 2-6-5-4 6-1z"/></g>`],
+  "cape-de-voyage": ["Cape de voyage", J => `<path fill="${J}" d="M74 130h52l28 98q-54 16-108 0z"/><path fill="#000" opacity=".2" d="M74 130h52l28 98q-54 16-108 0z"/>` + jambes("#5a5145", "#3d2718") + bras("#e2d3ae") + torse("#7b5230") + `<path fill="#e2d3ae" d="M91 131h18l-9 26z"/><path fill="${J}" d="M68 134q32 18 64 0l-4 14q-28 10-56 0z"/><circle cx="100" cy="147" r="5" fill="#f0c75a"/>` + ceinture("#3d2718")],
+  "robe-de-cour": ["Robe de cour", J => `<path fill="${J}" d="M74 172h52l20 66q-46 9-92 0z"/><path fill="#fff" opacity=".28" d="M90 176h20l10 64q-20 3-40 0z"/><path fill="none" stroke="#f0c75a" stroke-width="4" d="M55 234q45 9 90 0"/>` + bras(J) + torse(J) + `<path fill="#f7ecd4" d="M84 131q16 16 32 0l-6 14q-10 6-20 0z"/><path stroke="#f0c75a" stroke-width="2.5" fill="none" d="M92 152l16 8M108 152l-16 8M92 164l16 8M108 164l-16 8"/><path fill="#f0c75a" d="M69 176h62v6H69z"/>`],
+  "cuir-de-voleur": ["Cuir de voleur", J => jambes("#2f2b36", "#1c1920") + bras("#433d4c") + torse("#433d4c") + `<path stroke="#221e28" stroke-width="6" d="M74 136l54 46"/><path fill="${J}" d="M70 130h60q6 10 0 16-30 10-60 0-6-6 0-16z"/><g fill="#c9ced6"><path d="M84 144l4 8-6-2zM98 156l4 8-6-2zM112 168l4 8-6-2z"/></g>` + ceinture("#221e28", "#c9ced6", 182)],
+  "combinaison": ["Combinaison", J => jambes("#e6ebf4", "#b7c0d3") + bras("#e6ebf4") + torse("#f4f7fc") + `<path fill="${J}" d="M75 208h23v7H75zM102 208h23v7h-23zM68 186h64v6H68z"/><path fill="none" stroke="${J}" stroke-width="7" d="M53 158l15 8M147 158l-13 8"/><path fill="#26315e" d="M84 150h32v22H84z"/><g><circle cx="92" cy="161" r="3.5" fill="#ff6b5e"/><circle cx="101" cy="161" r="3.5" fill="#ffd34d"/><path fill="#6ff0d8" d="M107 156h5v10h-5z"/></g>`],
+  "uniforme-d-officier": ["Uniforme d'officier", J => jambes("#161b36", "#0c0f22") + bras("#34458f") + torse("#34458f") + `<path fill="${J}" d="M68 148q0-17 17-17h30q8 0 12 4l-26 24H68z"/><path fill="#ffd877" d="M111 162l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/><path fill="#161b36" d="M68 188h64v8H68z"/>`],
+  "armure-legere": ["Armure légère", J => jambes("#3a4364", "#262d49") + bras("#4b5680") + torse("#6b779f") + `<path fill="#8b97bd" d="M74 140h52l-8 32H82z"/><circle cx="100" cy="155" r="8" fill="${J}"/><circle cx="100" cy="155" r="3.5" fill="#fff"/><g fill="#8b97bd"><path d="M57 148q4-15 22-14l-4 20zM143 148q-4-15-22-14l4 20zM75 202h23v12H75zM102 202h23v12h-23z"/></g><path stroke="${J}" stroke-width="3" d="M82 182h36"/>`],
+  "tenue-de-pilote": ["Tenue de pilote", J => jambes("#d9702f", "#23222c") + bras("#d9702f") + torse("#d9702f") + `<path stroke="#f1e6d2" stroke-width="6" d="M84 132v64M116 132v64"/><path stroke="#7c3a14" stroke-width="2" d="M100 140v56"/><path fill="#f1e6d2" d="M68 178h64v6H68z"/><circle cx="124" cy="156" r="6.5" fill="${J}"/><path fill="${J}" d="M82 129h36l-6 12H88z"/>`],
+  "blouse-de-labo": ["Blouse blanche", J => jambes("#39466e", "#1c2442") + bras("#f4f7fc") + `<path fill="${J}" d="M80 131h40v60H80z"/><path fill="#f4f7fc" d="M68 148q0-17 17-17h3l8 34-2 49H64zM132 148q0-17-17-17h-3l-8 34 2 49h30z"/><path fill="none" stroke="#c6cfe0" stroke-width="2.5" d="M88 131l8 34-2 48M112 131l-8 34 2 48M72 186h14M114 186h14"/><path stroke="#e5533f" stroke-width="3" d="M117 158v9M122 158v9"/>`],
+  "robe-stellaire": ["Robe stellaire", J => jambes("#232b57", "#e6ebf4") + bras("#232b57") + jupe(J, 220) + torse(J) + `<path fill="#fff" opacity=".9" d="M84 131h32l-16 12z"/><g fill="#fff"><circle cx="82" cy="160" r="2"/><circle cx="114" cy="156" r="2.5"/><circle cx="96" cy="184" r="2"/><circle cx="120" cy="196" r="2.5"/><circle cx="76" cy="202" r="2.5"/><circle cx="102" cy="206" r="1.8"/></g><path stroke="#fff" stroke-width="4" d="M69 176h62"/>`],
+  "impermeable": ["Imperméable", J => jambes("#4a4a46", "#2b2119") + bras("#caa872") + long("#caa872", 222) + `<path fill="#f3eee0" d="M88 131h24l-12 26z"/><path fill="${J}" d="M97 137h6l3 22-6 7-6-7z"/><path fill="#a98752" d="M84 130l16 34-22-14zM116 130l-16 34 22-14z"/><path stroke="#a98752" stroke-width="2.5" d="M100 164v58"/>` + ceinture("#94743f", "#5d4522")],
+  "costume": ["Costume", J => jambes("#39404f", "#1b1613") + bras("#434b5c") + torse("#434b5c") + `<path fill="#f6f2e6" d="M86 131h28l-14 38z"/><path fill="${J}" d="M97 136h6l4 22-7 9-7-9z"/><path fill="#2d3340" d="M84 130l16 40-22-20zM116 130l-16 40 22-20z"/><path fill="${J}" d="M114 158h12v5h-12z"/>` + boutons(100, [178, 187], "#c9cdd6")],
+  "gilet-et-bretelles": ["Gilet et bretelles", J => jambes("#5c4a3a", "#2b1f17") + bras("#f1ead9") + torse("#f1ead9") + `<path fill="${J}" d="M74 136l10-5 16 28 16-28 10 5v60H74z"/><path fill="#000" opacity=".16" d="M100 159l16-28 10 5v60h-26z"/><path fill="#5b2320" d="M100 139l-12-6v13zM100 139l12-6v13z"/>` + boutons(100, [168, 178, 188], "#f5e7b8")],
+  "robe-de-soiree": ["Robe de soirée", (J, P) => jambes(P, "#2b1d22") + bras(P) + `<path fill="${J}" d="M76 140l10-10q14 14 28 0l10 10 2 34 18 38q-44 12-88 0l18-38z"/><path fill="none" stroke="#000" stroke-opacity=".25" stroke-width="4" d="M74 176q26 8 52 0"/><path fill="none" stroke="#fff4d2" stroke-width="3" stroke-dasharray=".1 5" stroke-linecap="round" d="M84 132q16 26 32 0"/><path fill="none" stroke="#fff4d2" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="2 5" d="M60 206q40 11 80 0"/>`],
+  "robe-victorienne": ["Robe victorienne", J => `<path fill="#3d3444" d="M74 172h52l20 66q-46 9-92 0z"/><path fill="none" stroke="#574a61" stroke-width="3" d="M62 214q38 9 76 0M58 226q42 10 84 0"/>` + bras("#3d3444") + torse("#4a3f53") + `<path fill="#f1ead9" d="M90 126h20v10q-10 6-20 0z"/><circle cx="100" cy="140" r="5" fill="${J}"/>` + boutons(100, [152, 161, 170], "#cbbfa2") + `<path fill="${J}" d="M69 176h62v7H69z"/>`],
+  "agent-de-police": ["Agent de police", J => jambes("#232c40", "#15120f") + bras("#2c3750") + long("#2c3750", 212) + `<path fill="#1d2536" d="M86 128h28v9H86z"/>` + boutons(92, [146, 158, 170], "#e8c25a") + boutons(108, [146, 158, 170], "#e8c25a") + `<path stroke="${J}" stroke-width="7" d="M58 154l13 10"/><path fill="#e8c25a" d="M116 146l3 5 5 1-4 4 1 5-5-3-5 3 1-5-4-4 5-1z"/>` + ceinture("#15120f")],
+  "mariniere": ["Marinière", J => jambes("#24466b", "#2c1c12") + bras("#f5f1e4") + torse("#f5f1e4") + `<path stroke="#24466b" stroke-width="6" d="M69 144h62M68 157h64M68 170h64"/><path fill="none" stroke="#24466b" stroke-width="5" d="M56 158l14 8M144 158l-14 8"/><path fill="${J}" d="M67 178h66v11H67zM76 188h10l-3 24-11-3z"/>`],
+  "manteau-de-capitaine": ["Manteau de capitaine", J => jambes("#2c2530", "#1b1310") + bras("#a02c3c") + long("#a02c3c", 224) + `<path fill="#f7efdc" d="M86 131h28l-4 50H90z"/><path fill="${J}" d="M86 174h28v11H86z"/><path fill="none" stroke="#f2c14e" stroke-width="4" d="M86 132l4 92M114 132l-4 92"/>` + boutons(79, [152, 166, 180], "#f2c14e") + boutons(121, [152, 166, 180], "#f2c14e") + `<path fill="#fff" d="M92 133h16l3 13-11-4-11 4z"/><path stroke="#f2c14e" stroke-width="5" d="M47 172l17 6M141 178l17-7"/>`],
+  "chemise-et-gilet": ["Chemise et gilet", J => jambes("#6d5a45", "#2c1c12") + `<g fill="none" stroke="#fbf6e8" stroke-width="24" stroke-linecap="round"><path d="M76 148Q62 158 58 172"/><path d="M124 148Q140 158 146 169"/></g>` + torse("#fbf6e8") + `<path fill="#6b3d22" d="M70 138l14-7 8 65H72q-4 0-4-4v-44zM130 138l-14-7-8 65h20q4 0 4-4v-44z"/><path stroke="#b9a988" stroke-width="2" d="M95 140l10 6M105 140l-10 6M96 150l8 5"/><path fill="${J}" d="M67 178h66v11H67zM114 188h11l4 21-11 3z"/>`],
+  "veste-sans-manches": ["Veste sans manches", (J, P) => jambes("#8a7a5d", P) + `<path fill="${P}" d="M75 222h23v8H75zM102 222h23v8h-23z"/><path fill="#8a7a5d" d="M73 216h26v10l-5-5-4 6-5-6-5 5-7-4zM101 216h26v6l-6 5-5-6-5 6-5-5-5 4z"/>` + bras(P) + torse(P) + `<path fill="${J}" d="M68 148q0-17 17-17h4l5 65H72q-4 0-4-4zM132 148q0-17-17-17h-4l-5 65h22q4 0 4-4z"/><path fill="none" stroke="#e9dfc4" stroke-width="2.5" d="M86 131q14 32 28 0"/><path fill="#fff" d="M96 146h8l-4 10z"/>` + ceinture("#3d2516", "#e8c25a", 184)],
+  "corset-et-jupe": ["Corset et jupe", (J, P) => jambes(P, "#2c1c12") + `<g fill="none" stroke="#fbf6e8" stroke-width="22" stroke-linecap="round"><path d="M76 148Q64 157 60 168"/><path d="M124 148Q138 157 143 166"/></g>` + jupe(J, 216) + torse("#fbf6e8") + `<path fill="#6b3d22" d="M72 152q28 12 56 0v26H72z"/><path stroke="#e2c89a" stroke-width="2" fill="none" d="M94 160l12 6M106 160l-12 6M94 169l12 6M106 169l-12 6"/><path fill="none" stroke="#000" stroke-opacity=".2" stroke-width="3" d="M82 182l-6 34M118 182l6 34"/>`],
+  "long-manteau-noir": ["Long manteau noir", J => jambes("#3b3440", "#17130f") + bras("#2b2730") + `<path fill="${J}" d="M84 131h32v60H84z"/><path fill="#2b2730" d="M68 148q0-17 17-17h5l2 50-6 46H60zM132 148q0-17-17-17h-5l-2 50 6 46h26z"/><path fill="none" stroke="#b9c0c8" stroke-width="2.5" d="M90 132l2 50-6 44M110 132l-2 50 6 44"/><path stroke="#b9c0c8" stroke-width="5" d="M47 172l17 6M141 178l17-7"/>` + ceinture("#17130f", "#b9c0c8", 180)],
+  "t-shirt-et-jean": ["T-shirt et jean", (J, P) => jambes("#46699a", "#f2efe8") + manches(P, J) + torse(J) + `<path fill="#fff" opacity=".92" d="M100 148l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/>`],
+  "veste-en-jean": ["Veste en jean", J => jambes("#2f3340", "#8a4b2c") + bras("#5c86b8") + torse("#f4f1ea") + `<path fill="${J}" d="M86 158h28v7H86zM86 170h28v7H86z"/><path fill="#5c86b8" d="M68 148q0-17 17-17h3l2 65H72q-4 0-4-4zM132 148q0-17-17-17h-3l-2 65h18q4 0 4-4z"/><path fill="none" stroke="#3f6391" stroke-width="2.5" d="M88 132l2 64M112 132l-2 64M72 156h12M116 156h12"/>`],
+  "costume-de-bureau": ["Costume de bureau", J => jambes("#2c3a57", "#1a1512") + bras("#34456a") + torse("#34456a") + `<path fill="#fff" d="M86 131h28l-14 40z"/><path fill="${J}" d="M97 136h6l4 22-7 9-7-9z"/><path fill="#26334f" d="M84 130l16 42-22-20zM116 130l-16 42 22-20z"/>` + boutons(100, [180, 189], "#c9cdd6")],
+  "robe-d-ete": ["Robe d'été", (J, P) => jambes(P, "#f2efe8") + bras(P) + `<path fill="${J}" d="M78 136q22 14 44 0l6 36 14 42q-42 12-84 0l14-42z"/><path stroke="${J}" stroke-width="5" d="M81 130v10M119 130v10"/><g fill="#fff" opacity=".85"><circle cx="86" cy="156" r="3"/><circle cx="106" cy="152" r="3"/><circle cx="96" cy="168" r="3"/><circle cx="116" cy="170" r="3"/><circle cx="78" cy="190" r="3"/><circle cx="98" cy="192" r="3"/><circle cx="118" cy="194" r="3"/><circle cx="86" cy="208" r="3"/><circle cx="108" cy="210" r="3"/></g>`],
+  "survetement": ["Survêtement", J => jambes(J, "#f2efe8") + bras(J) + torse(J) + `<path stroke="#fff" stroke-width="3" d="M77 188v36M123 188v36M100 132v64"/><path fill="none" stroke="#fff" stroke-width="3" d="M68 142q-12 10-18 30M132 142q14 10 20 26"/><path fill="#fff" d="M84 128h32v7H84z"/>`],
+  "doudoune": ["Doudoune", J => jambes("#2f3340", "#c98a4a") + `<g fill="none" stroke="${J}" stroke-width="25" stroke-linecap="round"><path d="M76 148Q62 160 57 174"/><path d="M124 148Q140 158 146 170"/></g><rect x="62" y="128" width="76" height="70" rx="18" fill="${J}"/><path fill="none" stroke="#000" stroke-opacity=".2" stroke-width="3" d="M63 148h74M62 164h76M63 180h74M100 130v67"/><path fill="${J}" d="M78 122h44q6 6 0 14H78q-6-8 0-14z"/>`],
+  "chemise-a-fleurs": ["Chemise à fleurs", (J, P) => jambes(P, "#c98a4a") + short("#e9dcbc") + manches(P, J) + torse(J) + `<path fill="${P}" d="M90 131h20l-10 18z"/><path stroke="#fff" stroke-opacity=".5" stroke-width="2" d="M100 149v47"/><g fill="#fff"><circle cx="82" cy="150" r="5"/><circle cx="118" cy="164" r="5"/><circle cx="84" cy="180" r="5"/><circle cx="116" cy="187" r="4"/></g><g fill="#ffd34d"><circle cx="82" cy="150" r="2"/><circle cx="118" cy="164" r="2"/><circle cx="84" cy="180" r="2"/><circle cx="116" cy="187" r="1.8"/></g>`],
+  "habits-dechires": ["Habits déchirés", (J, P) => jambes(P, P) + `<path fill="#6b6252" d="M73 184h26v28l-6-6-4 8-6-7-5 6-5-5zM101 184h26v20l-6-4-5 9-5-7-5 6-5-5z"/>` + manches(P, "#ece4d2") + torse("#ece4d2") + `<path fill="${P}" d="M90 131h20l-8 20-4 0zM76 176l12-4-4 12zM116 156l10 4-9 6z"/><path fill="#b8ab90" opacity=".6" d="M108 176q10-4 14 4t-12 6z"/><path stroke="${J}" stroke-width="8" d="M57 152l14 11"/>`],
+  "pilote-de-ligne": ["Pilote de ligne", J => jambes("#20283c", "#14110f") + bras("#fbfaf5") + torse("#fbfaf5") + `<path fill="#20283c" d="M97 134h6l4 34-7 9-7-9z"/><path fill="none" stroke="#20283c" stroke-width="8" d="M71 138l12-6M129 138l-12-6"/><path fill="none" stroke="#f0c75a" stroke-width="2" d="M72 135l9-4M74 139l9-4M128 135l-9-4M126 139l-9-4"/><path fill="${J}" d="M112 156h14v5h-14z"/>` + ceinture("#14110f", "#f0c75a", 188)],
+  "equipage-de-cabine": ["Équipage de cabine", (J, P) => jambes(P, "#1d2338") + jupe("#28325a", 210) + bras("#28325a") + torse("#28325a") + `<path fill="#fff" d="M88 131h24l-12 20z"/><path fill="${J}" d="M84 127h32q4 6-2 10l-10 4 8 14-12-6-4-8-12-4q-4-4 0-10z"/>` + boutons(100, [166, 178], "#f0c75a") + `<path fill="none" stroke="#f0c75a" stroke-width="2.5" d="M112 160q6-5 12 0-6 5-12 0z"/>`],
+  "gilet-de-sauvetage": ["Gilet de sauvetage", (J, P) => jambes("#5f6f86", "#e8e3d8") + manches(P, J) + torse(J) + `<path fill="#ff8a1f" d="M70 138q2-9 14-9h8v69H72q-4 0-4-4zM130 138q-2-9-14-9h-8v69h20q4 0 4-4z"/><path fill="#ffe26b" d="M69 166h23v7H69zM108 166h23v7h-23z"/><path stroke="#33333c" stroke-width="4" d="M90 154h20M90 184h20"/><path fill="#d8d8d2" d="M96 150h8v8h-8zM96 180h8v8h-8z"/>`],
+  "tenue-de-feuilles": ["Tenue de feuilles", (J, P) => jambes(P, P) + bras(P) + torse(P) + `<g fill="#4fa455"><path d="M70 140q30 22 60 0l-2 24q-28 14-56 0z"/><path d="M68 178h64l8 34-9-8-6 14-8-12-7 15-8-14-8 13-7-13-9 11-6-14-10 9z"/></g><path fill="none" stroke="#2f7a3c" stroke-width="2.5" d="M84 150v14M100 154v14M116 150v14M80 184l-4 20M100 184v22M120 184l4 20"/><path fill="none" stroke="${J}" stroke-width="5" stroke-dasharray=".1 7" stroke-linecap="round" d="M82 131q18 18 36 0"/>`],
+  "cow-boy": ["Cow-boy", J => jambes("#4a6796", "#7a4526") + bras(J) + torse(J) + `<path fill="#7a4a2c" d="M68 148q0-17 17-17h4l3 65H72q-4 0-4-4zM132 148q0-17-17-17h-4l-3 65h20q4 0 4-4z"/><path fill="none" stroke="#e2c89a" stroke-width="2" stroke-dasharray="4 3" d="M88 133l3 60M112 133l-3 60"/>` + ceinture("#3d2516", "#e8c25a", 186)],
+  "sherif": ["Shérif", J => jambes("#4c4338", "#2c1c12") + bras("#e6d3ab") + torse("#e6d3ab") + `<path fill="#2f2a2c" d="M68 148q0-17 17-17h5l4 65H72q-4 0-4-4zM132 148q0-17-17-17h-5l-4 65h22q4 0 4-4z"/><path fill="#f3c647" d="M118 146l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/><path fill="${J}" d="M90 129h20l-4 7 4 12h-20l4-12z"/>` + ceinture("#3d2516", "#e8c25a", 186)],
+  "poncho": ["Poncho", J => jambes("#6b5a48", "#5a3320") + `<circle cx="55" cy="180" r="10" fill="#e6d3ab"/><path fill="${J}" d="M76 128h48q22 14 32 52-14 14-28 12l-28 14-28-14q-16 2-28-12 10-38 32-52z"/><path fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4" d="M54 164q46 26 92 0"/><path fill="none" stroke="#2f2320" stroke-opacity=".55" stroke-width="4" stroke-dasharray="6 5" d="M50 175q50 27 100 0"/>`],
+  "robe-de-saloon": ["Robe de saloon", (J, P) => jambes(P, "#2b1d22") + bras(P) + `<path fill="#2b1d22" d="M66 178h68l10 36q-44 14-88 0z"/><path fill="${J}" d="M76 140q24 14 48 0l3 36 12 28q-39 12-78 0l12-28z"/><path fill="none" stroke="#2b1d22" stroke-width="2.5" d="M93 150l14 7M107 150l-14 7M93 162l14 7M107 162l-14 7"/><path fill="none" stroke="#2b1d22" stroke-width="4" stroke-dasharray="3 3" d="M76 141q24 14 48 0"/><path stroke="#2b1d22" stroke-width="5" d="M90 127h20"/>`],
+  "hors-la-loi": ["Hors-la-loi", J => jambes("#3a3634", "#241812") + bras("#5b4636") + `<path fill="#cfc4ae" d="M82 131h36v62H82z"/><path fill="#5b4636" d="M68 148q0-17 17-17h4l3 50-6 48H60zM132 148q0-17-17-17h-4l-3 50 6 48h26z"/><path fill="${J}" d="M76 128h48q2 8-6 12l-18 14-18-14q-8-4-6-12z"/><g fill="#fff" opacity=".8"><circle cx="90" cy="136" r="1.8"/><circle cx="100" cy="142" r="1.8"/><circle cx="110" cy="136" r="1.8"/></g>` + ceinture("#241812", "#b9c0c8", 182)],
+  "chercheur-d-or": ["Chercheur d'or", J => jambes("#7a6a4e", "#4a2f1d") + bras(J) + torse(J) + `<path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2.5" d="M70 144h60M69 156h62M69 168h62"/><path stroke="#5a3a22" stroke-width="7" d="M82 131l3 56M118 131l-3 56"/><path fill="#7a6a4e" d="M68 180h64v16H68z"/><path fill="#a3906c" d="M78 200h14v12H78z"/>` + boutons(84, [180], "#f0d27a") + boutons(116, [180], "#f0d27a")],
+  "tenue-de-chantier": ["Tenue de chantier", (J, P) => jambes("#3f556e", "#8a5a2c") + manches(P, J) + torse(J) + `<path fill="#d9f23c" d="M68 148q0-17 17-17h6l4 65H72q-4 0-4-4zM132 148q0-17-17-17h-6l-4 65h23q4 0 4-4z"/><path stroke="#f4f6f8" stroke-width="6" d="M68 160h26M106 160h26M68 180h27M105 180h27"/>`],
+  "gilet-d-intervention": ["Gilet d'intervention", J => jambes("#262d3c", "#14110f") + bras("#33405a") + torse("#33405a") + `<path fill="#171c27" d="M74 138h52v50H74z"/><path stroke="#171c27" stroke-width="7" d="M82 130v12M118 130v12"/><path fill="#fff" d="M79 146h42v10H79z"/><path fill="${J}" d="M79 158h42v4H79z"/><path fill="#2b3344" d="M79 168h12v14H79zM94 168h12v14H94zM109 168h12v14h-12z"/>` + ceinture("#14110f", "#b9c0c8", 189)],
+  "habits-de-paysan": ["Habits de paysan", J => jambes("#8a7452", "#4c2f1d") + bras("#e6d8b8") + long("#a98a58", 206) + `<path fill="#e6d8b8" d="M88 131h24l-12 20z"/><path fill="${J}" d="M76 128h48q4 8-4 11-20 8-40 0-8-3-4-11z"/><path fill="#8a6d40" d="M76 188h16v12H76z"/><path fill="none" stroke="#6d5330" stroke-width="5" d="M67 178q33 8 66 0M112 180l4 18"/>`],
+  "robe-de-moine": ["Robe de moine", J => `<path fill="#5a3a26" d="M70 128h60q8 14-2 22H72q-10-8-2-22z"/>` + bras("#6f4a30") + long("#6f4a30", 238) + `<path fill="#5a3a26" d="M78 130q22 18 44 0l-4 14q-18 12-36 0z"/><path fill="none" stroke="#e8dcc0" stroke-width="5" d="M66 180q34 8 68 0M110 183v36M116 183v28"/><path fill="${J}" d="M97 154h6v6h6v6h-6v12h-6v-12h-6v-6h6z"/>`],
+  "tenue-d-elfe": ["Tenue d'elfe", J => jambes("#7a6a4c", "#4f6b3c") + bras("#dfe8cf") + `<path fill="#4f8a4a" d="M68 148q0-17 17-17h30q17 0 17 17l4 40 6 28-16-8-10 12-16-10-16 10-10-12-16 8 6-28z"/><path fill="${J}" d="M86 131h28l-14 28z"/><path fill="none" stroke="#e8d27a" stroke-width="2.5" d="M86 131l14 28 14-28M100 159v30M88 172q12 10 24 0"/>` + ceinture("#6b4526", "#e8d27a", 178)],
+  "fourrures-de-barbare": ["Fourrures de barbare", (J, P) => jambes(P, "#6b4a30") + `<path fill="#a88a62" d="M71 220h29v10H71zM100 220h29v10h-29z"/>` + bras(P) + torse(P) + `<path fill="#6b4a30" d="M68 176h64l8 32-10-5-8 10-10-8-12 10-12-10-10 8-8-10-10 5z"/><path stroke="#5a3521" stroke-width="7" d="M76 136l50 44"/><path fill="#a88a62" d="M62 132q6-10 16-8 8-6 22-2 14-4 22 2 10-2 16 8 4 10-6 14-8 6-14 0-18 8-36 0-6 6-14 0-10-4-6-14z"/><circle cx="100" cy="146" r="6" fill="${J}"/>` + ceinture("#3a2115", "#d6ab4a", 176)],
+  "veste-a-neons": ["Veste à néons", J => jambes("#1c1a2b", "#0f0d1a") + bras("#2a2740") + torse("#17152a") + `<path fill="#2a2740" d="M68 148q0-17 17-17h5l2 65H72q-4 0-4-4zM132 148q0-17-17-17h-5l-2 65h20q4 0 4-4z"/><path fill="none" stroke="${J}" stroke-width="3.5" d="M90 132l2 64M110 132l-2 64M66 144q-10 10-15 30M134 144q10 8 15 26M76 206v18M124 206v18"/><path fill="${J}" d="M94 158l8-10v8h6l-8 12v-10z"/>`],
+  "manteau-high-tech": ["Manteau high-tech", J => jambes("#20222e", "#101018") + bras("#3b3f52") + `<path fill="#20222e" d="M84 131h32v62H84z"/><path fill="#3b3f52" d="M68 148q0-17 17-17h3l4 50-6 50H56zM132 148q0-17-17-17h-3l-4 50 6 50h30z"/><path fill="#3b3f52" d="M74 122h14l4 20-22-4zM126 122h-14l-4 20 22-4z"/><path fill="none" stroke="${J}" stroke-width="3" d="M88 131l4 50-6 50M112 131l-4 50 6 50"/><path fill="${J}" d="M92 158h16v4H92zM92 168h16v4H92z"/>`],
+  "pull-raye": ["Pull rayé", J => jambes("#3a4358", "#8a4b2c") + bras(J) + torse(J) + `<path stroke="#fff" stroke-opacity=".85" stroke-width="7" d="M69 152h62M68 170h64"/><path fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="7" d="M54 164l16 7M146 164l-16 7"/><path fill="${J}" d="M84 126h32v9H84z"/>`],
+  "chemise-a-carreaux": ["Chemise à carreaux", J => jambes("#46699a", "#6b4226") + bras(J) + torse(J) + `<path stroke="#000" stroke-opacity=".28" stroke-width="5" d="M80 132v64M120 132v64M68 150h64M68 168h64M68 186h64"/><path stroke="#fff" stroke-opacity=".4" stroke-width="2" d="M90 131v65M110 131v65M68 159h64M68 177h64"/><path fill="#fff" d="M90 131h20l-10 14z"/>`],
+  "debardeur-et-short": ["Débardeur et short", (J, P) => jambes(P, "#f2efe8") + short("#46699a") + bras(P) + `<path fill="${J}" d="M76 140q4-10 10-10 14 20 28 0 6 0 10 10l6 52q0 4-4 4H74q-4 0-4-4z"/><path fill="#fff" opacity=".85" d="M84 162h32v6H84z"/>`],
+  "tenue-de-gala": ["Tenue de gala", J => jambes("#1d1f29", "#0e0e12") + bras("#1d1f29") + torse("#1d1f29") + `<path fill="#fff" d="M85 131h30l-10 50H95z"/><path fill="${J}" d="M100 137l-13-7v15zM100 137l13-7v15z"/><path fill="#0e0f16" d="M84 130l12 52-18-30zM116 130l-12 52 18-30z"/><path fill="${J}" d="M116 156l9-4v8z"/>` + boutons(100, [154, 164, 174], "#1d1f29")],
+  "robe-longue": ["Robe longue", (J, P) => bras(P) + `<path fill="${J}" d="M77 138q23 16 46 0l5 38 16 62q-44 9-88 0l16-62z"/><path fill="#fff" opacity=".22" d="M104 176l14 62 14-1-20-61z"/><path fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" d="M73 176q27 7 54 0"/><path stroke="${J}" stroke-width="5" d="M80 130v11M120 130v11"/>`],
+  "tabard-de-heraut": ["Tabard de héraut", J => jambes("#e9dcc0", "#4c2f1d") + bras("#e9dcc0") + `<path fill="${J}" d="M68 134h64l4 76q-36 10-72 0z"/><path fill="#fff" opacity=".9" d="M100 134h32l2 38h-34zM66 172h34v42q-20 0-36-4z"/><path fill="#f0c75a" d="M80 146l4 7 8 1-6 6 2 8-8-4-8 4 2-8-6-6 8-1zM118 184l4 7 8 1-6 6 2 8-8-4-8 4 2-8-6-6 8-1z"/>`],
+  "armure-noire": ["Armure noire", J => jambes("#3a3d49", "#23252e") + bras("#4a4e5c") + torse("#3a3d49") + `<path fill="#565b6b" d="M76 136h48l-6 40-18 10-18-10z"/><path fill="${J}" d="M100 144l8 14-8 14-8-14z"/><g fill="#565b6b"><path d="M54 150q2-20 24-18l-4 18zM146 150q-2-20-24-18l4 18zM74 204h24v10H74zM102 204h24v10h-24z"/></g><path fill="#7b8192" d="M54 134l8-12 4 14zM146 134l-8-12-4 14z"/>` + ceinture("#23252e", J, 186)],
+  "cape-de-detective": ["Cape de détective", J => jambes("#5a4b3b", "#2b1f17") + bras("#8a7355") + long("#8a7355", 218) + `<path fill="#77624a" d="M72 128h56q18 16 20 42-24 14-48 4-24 10-48-4 2-26 20-42z"/><path stroke="#5f4d39" stroke-width="2.5" fill="none" d="M100 134v84M66 146q34 14 68 0M58 162q42 14 84 0"/><path fill="${J}" d="M88 127h24l-4 12H92z"/>`],
+  "redingote": ["Redingote", J => jambes("#cfc4ae", "#1b1613") + bras("#4a2f3f") + `<path fill="${J}" d="M82 131h36v56H82z"/><path fill="#4a2f3f" d="M68 148q0-17 17-17h4l5 44-24 46H60zM132 148q0-17-17-17h-4l-5 44 24 46h10z"/><path fill="#fff" d="M90 128h20l3 16-13-5-13 5z"/>` + boutons(100, [152, 162, 172], "#f0c75a") + `<path fill="none" stroke="#f0c75a" stroke-width="2" d="M100 166q12 10 18 0"/>`],
+  "canonnier": ["Canonnier", (J, P) => jambes("#7a3b32", "#2c1c12") + bras(P) + `<path fill="#e9dfc4" d="M74 140q4-10 10-10 16 16 32 0 6 0 10 10l6 52q0 4-4 4H72q-4 0-4-4z"/><path stroke="#6b3d22" stroke-width="9" d="M78 134l48 50"/><g fill="#d9a441"><circle cx="88" cy="145" r="3"/><circle cx="100" cy="157" r="3"/><circle cx="112" cy="169" r="3"/></g><path fill="${J}" d="M67 180h66v11H67z"/>`],
+  "tenue-d-amiral": ["Tenue d'amiral", J => jambes("#f1ead9", "#1b1310") + bras("#1f3560") + long("#1f3560", 222) + `<path fill="#fff" d="M88 131h24l-3 52H91z"/><path fill="${J}" d="M76 134l46 52 8-6-44-49z"/><path fill="none" stroke="#f2c14e" stroke-width="3.5" d="M87 132l4 90M113 132l-4 90"/><g fill="#f2c14e"><path d="M62 138q10-8 18-6l-2 8-16 6zM138 138q-10-8-18-6l2 8 16 6z"/></g>` + boutons(80, [158, 172], "#f2c14e") + boutons(120, [158, 172], "#f2c14e")],
+  "robe-de-ferme": ["Robe de ferme", J => `<path fill="${J}" d="M74 172h52l16 58q-42 10-84 0z"/>` + jambes("#5a3320", "#5a3320").replace(/<path[^>]*?M75[^>]*\/>/, "") + bras(J) + torse(J) + `<path fill="#fbf3df" d="M80 150h40v28l10 42q-30 6-60 0l10-42z"/><path stroke="#fbf3df" stroke-width="6" d="M83 131v22M117 131v22"/><path fill="none" stroke="#d9c9a5" stroke-width="2.5" d="M70 178h60M88 194h24v12H88z"/>`],
+  "vaquero": ["Vaquero", J => jambes("#2b2730", "#4a2f1d") + `<path stroke="#f0c75a" stroke-width="2.5" stroke-dasharray=".1 7" stroke-linecap="round" d="M77 190v34M123 190v34"/>` + bras("#2b2730") + torse("#fbf6e8") + `<path fill="#2b2730" d="M68 148q0-17 17-17h6l-1 45H68zM132 148q0-17-17-17h-6l1 45h22z"/><path fill="none" stroke="#f0c75a" stroke-width="2.5" d="M90 132l-1 43H69M110 132l1 43h20"/><path fill="${J}" d="M67 178h66v11H67zM100 140l-11-6v12zM100 140l11-6v12z"/>`],
+  "tenue-d-explorateur": ["Tenue d'explorateur", J => jambes("#8c7a58", "#5a3a22") + bras("#c9b481") + torse("#c9b481") + `<path fill="${J}" d="M82 128h36l-10 14h-16z"/><path fill="#ab9561" d="M74 154h17v14H74zM109 154h17v14h-17z"/><path stroke="#5a3a22" stroke-width="6" d="M74 136l52 50"/><path fill="#5a3a22" d="M116 180h20v16h-20z"/>` + ceinture("#5a3a22", "#e8c25a", 184)],
+  "tenue-de-colon": ["Tenue de colon", J => jambes("#7c5a4a", "#3a2a2a") + bras("#d8c7b4") + torse("#d8c7b4") + `<path fill="${J}" d="M68 148q0-17 17-17h6l-3 65H72q-4 0-4-4zM132 148q0-17-17-17h-6l3 65h16q4 0 4-4z"/><path fill="#7c5a4a" d="M76 158h9v12h-9zM115 158h9v12h-9z"/><path stroke="#3a2a2a" stroke-width="5" d="M67 186h66"/><circle cx="100" cy="150" r="6" fill="#e5533f"/><path stroke="#3a2a2a" stroke-width="2" d="M100 131v13"/>`],
+  "contrebandier": ["Contrebandier", J => jambes("#22335c", "#171a26") + `<path stroke="${J}" stroke-width="3" d="M74 190v34M126 190v34"/>` + bras("#f1ead9") + torse("#f1ead9") + `<path fill="#23222c" d="M68 148q0-17 17-17h5l2 65H72q-4 0-4-4zM132 148q0-17-17-17h-5l-2 65h20q4 0 4-4z"/><path fill="#3a3947" d="M73 150h14v12H73zM113 150h14v12h-14z"/><path fill="none" stroke="#6b3d22" stroke-width="8" d="M66 184l68 10"/><path fill="#6b3d22" d="M120 190h16v22h-14z"/>`],
+  "kimono-a-motifs": ["Kimono à motifs", J => jambes("#1c1a2b", "#0f0d1a") + `<path fill="${J}" d="M70 134l-28 48 24 14 14-24zM130 134l28 40-22 16-16-20z"/>` + long(J, 220) + `<path fill="#fff" opacity=".9" d="M84 130l20 44h-8l-22-36zM116 130l-14 26-5-10z"/><path fill="#1c1a2b" d="M65 172h70v15H65z"/><g fill="#fff" opacity=".75"><circle cx="78" cy="202" r="4"/><circle cx="92" cy="210" r="3"/><circle cx="118" cy="204" r="4"/><circle cx="54" cy="178" r="3"/><circle cx="146" cy="172" r="3"/></g>`],
+  "protections-de-rue": ["Protections de rue", (J, P) => jambes("#2a2740", "#e6ebf4") + manches(P, "#17152a") + torse("#17152a") + `<path fill="#3b3f52" d="M76 138h48v36l-24 10-24-10z"/><path fill="none" stroke="${J}" stroke-width="3.5" d="M82 146h36M82 156h36M88 166h24"/><g fill="#3b3f52"><path d="M56 160l14 8-6 16-14-6zM144 158l-14 8 6 14 14-6zM76 200h21v14H76zM103 200h21v14h-21z"/></g><path stroke="${J}" stroke-width="3" d="M79 207h15M106 207h15"/>`],
+};
+
+/* couvre-chef : [nom, dessin, 1 si le haut des cheveux est caché] ; la tête va de x=58 à x=142, y=42 à y=128 */
+const casquette = J => `<path fill="${J}" d="M56 68Q54 32 100 32t44 36z"/><path fill="#000" opacity=".22" d="M56 62h88v7H56z"/><path fill="${J}" d="M94 60h54q16 2 17 11-34 1-71-2z"/><circle cx="100" cy="32" r="4" fill="${J}"/>`;
+const bonnet = J => `<path fill="#4b5560" d="M56 66Q52 26 100 26t44 40z"/><path fill="${J}" d="M53 58h94q4 0 4 5v7q0 5-4 5H53q-4 0-4-5v-7q0-5 4-5z"/><path stroke="#000" stroke-opacity=".2" stroke-width="3" d="M66 59v15M80 59v15M94 59v15M108 59v15M122 59v15M136 59v15"/><circle cx="100" cy="24" r="9" fill="${J}"/>`;
+const melon = J => `<path fill="#23232a" d="M62 60q-2-38 38-38t38 38z"/><path fill="${J}" d="M62 52h76v9H62z"/><path fill="#23232a" d="M44 58q6 6 56 6t56-6q4 14-56 14T44 58z"/>`;
+const paille = J => `<path fill="#e8c878" d="M64 60q-2-34 36-34t36 34z"/><path fill="${J}" d="M64 50h72l1 11H63z"/><ellipse cx="100" cy="64" rx="60" ry="9.5" fill="#e8c878"/><path fill="none" stroke="#b9934a" stroke-width="2" d="M46 65q54 10 108 0"/>`;
+const foulardNez = J => `<path fill="${J}" d="M58 98q42 14 84 0 2 14-8 26l-34 26-34-26q-10-12-8-26z"/><path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3" d="M62 108q38 12 76 0M74 124q26 10 52 0"/>`;
+const casqueAudio = J => `<path fill="none" stroke="#2b2f3a" stroke-width="8" d="M55 90Q50 32 100 32t45 58"/><g fill="${J}"><rect x="44" y="80" width="18" height="30" rx="8"/><rect x="138" y="80" width="18" height="30" rx="8"/></g>`;
+const TETES = {
+  "casquette": ["Casquette", casquette, 1],
+  "bonnet": ["Bonnet", bonnet, 1],
+  "casque-de-chantier": ["Casque de chantier", () => `<path fill="#ffc933" d="M55 64Q54 26 100 26t45 38z"/><path fill="#e0a412" d="M92 25h16v38H92z"/><path fill="#ffc933" d="M46 62h108q5 0 5 5t-5 5H46q-5 0-5-5t5-5z"/>`, 1],
+  "masque-a-gaz": ["Masque à gaz", () => `<path fill="none" stroke="#23282a" stroke-width="6" d="M58 84q42-14 84 0"/><path fill="#3b4544" d="M64 84q36-14 72 0 2 40-36 44-38-4-36-44z"/><g fill="#9fd6d2" stroke="#1c2122" stroke-width="4"><circle cx="82" cy="94" r="12"/><circle cx="118" cy="94" r="12"/></g><circle cx="100" cy="119" r="12" fill="#1f2526"/><path stroke="#7c8a88" stroke-width="2.5" d="M93 115h14M92 119.500h16M93 124h14"/>`, 0],
+  "foulard-sur-le-nez": ["Foulard sur le nez", foulardNez, 0],
+  "casque-de-moto": ["Casque de moto", J => `<path fill="${J}" d="M50 96V78q0-54 50-54t50 54v18q0 30-14 36h-10V84q0-14-14-14H88q-14 0-14 14v48H64q-14-6-14-36z"/><path fill="#fff" opacity=".85" d="M94 24h12v46H94z"/><path fill="#1c2226" opacity=".25" d="M74 84q0-14 14-14h24q14 0 14 14v4H74z"/><path fill="${J}" d="M74 114h52v18q-26 8-52 0z"/>`, 1],
+  "heaume": ["Heaume", J => `<path fill="${J}" d="M96 28Q98 4 126 6q18 4 20 22-14-10-28-6-10 2-14 10z"/><path fill="#b7c2cd" d="M54 104V74q0-46 46-46t46 46v30l-13 4V84q0-8-8-8h-18v32H93V76H75q-8 0-8 8v24z"/><path fill="#8d99a6" d="M95 28h10v80H95z"/>`, 1],
+  "capuche": ["Capuche", J => `<path fill="${J}" d="M50 134Q40 24 100 22t50 112q-10 6-18 2 16-76-32-78t-32 78q-8 4-18-2z"/><path fill="#000" opacity=".2" d="M68 136Q52 60 100 58t32 78l5 0Q152 52 100 51T63 136z"/>`, 1],
+  "couronne": ["Couronne", () => `<path fill="#f4c542" d="M60 60l-5-32 20 13 25-23 25 23 20-13-5 32q-40-9-80 0z"/><path fill="#c9921d" d="M60 60q40-9 80 0v6q-40-9-80 0z"/><circle cx="100" cy="43" r="5" fill="#e0485a"/><circle cx="74" cy="48" r="3.5" fill="#4db4e8"/><circle cx="126" cy="48" r="3.5" fill="#4db4e8"/>`, 0],
+  "chapeau-pointu": ["Chapeau pointu", J => `<path fill="#4a3a80" d="M64 60Q84 34 92 2q22-4 34 12-14-2-16 4 6 24 26 42z"/><path fill="${J}" d="M66 52q34-10 66 0l5 10H62z"/><ellipse cx="100" cy="64" rx="62" ry="10" fill="#4a3a80"/><path fill="#ffe08a" d="M98 26l2 5 5 1-4 3 1 5-4-3-5 3 2-5-4-3 5-1z"/>`, 1],
+  "casque-a-cornes": ["Casque à cornes", J => `<path fill="#efe6d0" d="M58 58Q34 54 30 22q14 16 34 18zM142 58q24-4 28-36-14 16-34 18z"/><path fill="#9aa6b3" d="M56 70Q54 28 100 28t44 42z"/><path fill="#c8923a" d="M54 62h92v10H54z"/><path fill="${J}" d="M95 28h10v38H95z"/>`, 1],
+  "couronne-de-fleurs": ["Couronne de fleurs", J => `<path fill="none" stroke="#4fa455" stroke-width="7" d="M58 66q42-22 84 0"/><g fill="${J}"><circle cx="64" cy="62" r="8"/><circle cx="100" cy="53" r="9"/><circle cx="136" cy="62" r="8"/></g><g fill="#fff"><circle cx="82" cy="56" r="7"/><circle cx="118" cy="56" r="7"/></g><g fill="#ffd34d"><circle cx="64" cy="62" r="3"/><circle cx="82" cy="56" r="2.6"/><circle cx="100" cy="53" r="3.4"/><circle cx="118" cy="56" r="2.6"/><circle cx="136" cy="62" r="3"/></g>`, 0],
+  "casque-bulle": ["Casque bulle", J => `<circle cx="100" cy="84" r="60" fill="#bfe9ff" opacity=".2"/><circle cx="100" cy="84" r="60" fill="none" stroke="#e6ebf4" stroke-width="5"/><path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8" d="M56 72q6-22 24-31"/><path fill="${J}" d="M66 130h68q5 0 5 6t-5 6H66q-5 0-5-6t5-6z"/>`, 0],
+  "visiere": ["Visière", J => `<path fill="#1b2350" d="M52 82h96v8H52z"/><path fill="${J}" opacity=".88" d="M62 80h76q5 0 4 6l-3 13q-2 6-8 6h-20q-5 0-11-6-6 6-11 6H69q-6 0-8-6l-3-13q-1-6 4-6z"/><path stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75" d="M70 88h22"/>`, 0],
+  "antennes": ["Antennes", J => `<path fill="none" stroke="#dfe6f5" stroke-width="5" stroke-linecap="round" d="M80 46Q74 26 62 18M120 46q6-20 18-28"/><circle cx="60" cy="16" r="8" fill="${J}"/><circle cx="140" cy="16" r="8" fill="${J}"/><path fill="none" stroke="#dfe6f5" stroke-width="6" d="M60 66q40-38 80 0"/>`, 0],
+  "casque-de-pilote": ["Casque de pilote", J => `<path fill="#f1f4fa" d="M50 104V76q0-50 50-50t50 50v28q0 6-8 6h-4V86q0-16-16-16H78q-16 0-16 16v24h-4q-8 0-8-6z"/><path fill="${J}" d="M90 26q10-2 20 0v42H90z"/><path fill="#26315e" d="M62 66q38-14 76 0v9q-38-12-76 0z"/><path fill="none" stroke="#26315e" stroke-width="4" stroke-linecap="round" d="M146 108q-2 14-26 13"/>`, 1],
+  "casque-audio": ["Casque audio", casqueAudio, 0],
+  "beret-d-officier": ["Béret d'officier", J => `<path fill="${J}" d="M52 60Q50 30 104 28q48 0 50 24 0 10-14 10-40-8-88-2z"/><path fill="#1b2350" d="M56 58q44-10 88 2v8q-44-12-88-2z"/><path fill="#ffd877" d="M76 40l3 6 6 1-5 4 1 6-5-3-6 3 1-6-4-4 6-1z"/>`, 1],
+  "feutre": ["Feutre", J => `<path fill="#4d463c" d="M64 60q-2-34 18-36 18 8 36 0 20 2 18 36z"/><path fill="${J}" d="M63 50q37 8 74 0l1 12H62z"/><path fill="#4d463c" d="M38 64q8-6 24-5 38 6 76 0 16-1 24 5-8 10-62 10T38 64z"/>`, 1],
+  "casquette-gavroche": ["Casquette gavroche", J => `<path fill="#7a6a55" d="M52 62Q44 30 100 28t48 34q-48 12-96 0z"/><path stroke="#000" stroke-opacity=".2" stroke-width="2.5" fill="none" d="M100 28q-26 8-30 38M100 28q26 8 30 38M100 28v38"/><path fill="#5d4f3e" d="M62 62q38-10 76 0 8 6 6 12-44-10-88 0-2-6 6-12z"/><circle cx="100" cy="28" r="4.5" fill="${J}"/>`, 1],
+  "chapeau-melon": ["Chapeau melon", melon, 1],
+  "monocle": ["Monocle", () => `<circle cx="117" cy="93" r="13" fill="#dff3ff" fill-opacity=".3" stroke="#e8c25a" stroke-width="3.5"/><path fill="none" stroke="#e8c25a" stroke-width="2" d="M130 96q12 20 0 44"/>`, 0],
+  "haut-de-forme": ["Haut-de-forme", J => `<path fill="#23232a" d="M66 60L62 6q38-10 76 0l-4 54z"/><path fill="${J}" d="M65 46h70l-1 13H66z"/><path fill="#23232a" d="M44 58q56 12 112 0 4 6-2 11-54 12-108 0-6-5-2-11z"/>`, 1],
+  "bibi-a-voilette": ["Bibi à voilette", J => `<path fill="#2f2833" d="M78 44q4-22 30-20t30 24q-32-8-60-4z"/><path fill="${J}" d="M118 28q20-26 32-12-6 16-28 20z"/><path fill="#2f2833" d="M70 46q38-8 74 8l-4 6q-36-14-70-6z"/><path fill="#2f2833" opacity=".28" d="M66 56q38-10 76 4l-2 40q-36 10-74 0z"/><path fill="none" stroke="#2f2833" stroke-opacity=".5" stroke-width="1.5" d="M70 60l66 40M100 54l38 24M66 82l34 20M136 62l-68 36M108 56L66 80M140 82l-34 20"/>`, 0],
+  "tricorne": ["Tricorne", J => `<path fill="#2e2430" d="M66 60q-2-32 34-34 36 2 34 34z"/><path fill="#2e2430" d="M34 52q24 2 32-14 34 14 68 0 8 16 32 14-6 24-66 22T34 52z"/><path fill="none" stroke="#f2c14e" stroke-width="3.5" d="M34 52q24 2 32-14 34 14 68 0 8 16 32 14"/><g fill="#fff"><circle cx="100" cy="57" r="7"/><path d="M96 61h8v6h-8z"/></g><path fill="${J}" d="M132 42q22-30 34-18-4 18-28 24z"/>`, 1],
+  "bandana": ["Bandana", J => `<path fill="${J}" d="M56 70Q52 34 100 32t44 38q-44-16-88 0z"/><path fill="${J}" d="M56 62l-18 6 8 6-10 12 18-2 6-12z"/><g fill="#fff" opacity=".85"><circle cx="80" cy="48" r="3"/><circle cx="100" cy="42" r="3"/><circle cx="120" cy="48" r="3"/><circle cx="90" cy="57" r="3"/><circle cx="111" cy="57" r="3"/></g>`, 1],
+  "bandeau-sur-l-oeil": ["Bandeau sur l'œil", () => `<path fill="none" stroke="#1d1719" stroke-width="4" d="M57 74l86 18"/><path fill="#1d1719" d="M104 82l26 5q0 20-14 19-14-3-12-24z"/>`, 0],
+  "chapeau-de-paille": ["Chapeau de paille", paille, 1],
+  "bicorne": ["Bicorne", J => `<path fill="#1f2a44" d="M34 62Q50 14 100 12t66 50q-30-10-66-10t-66 10z"/><path fill="none" stroke="#f2c14e" stroke-width="4" d="M34 62q30-10 66-10t66 10"/><circle cx="100" cy="34" r="9" fill="${J}"/><circle cx="100" cy="34" r="4" fill="#fff"/>`, 1],
+  "casque-de-velo": ["Casque de vélo", J => `<path fill="${J}" d="M52 66Q52 22 100 22t48 44q-48-14-96 0z"/><path fill="#1f2530" d="M66 54q2-18 14-24l4 22zM94 26h12v24H94zM134 54q-2-18-14-24l-4 22z"/><path fill="none" stroke="#1f2530" stroke-width="3" d="M58 66q0 50 34 62M142 66q0 50-34 62"/>`, 1],
+  "bob": ["Bob", J => `<path fill="${J}" d="M62 54q0-28 38-28t38 28z"/><path fill="${J}" d="M60 50h80l16 22q-56-12-112 0z"/><path fill="#000" opacity=".16" d="M60 50h80l3 5H57z"/>`, 1],
+  "beret": ["Béret", J => `<path fill="${J}" d="M48 56Q44 28 98 26q56 0 56 26 0 8-12 8-42-10-84 2-8 0-10-6z"/><path stroke="${J}" stroke-width="5" stroke-linecap="round" d="M102 28l4-9"/><path fill="#000" opacity=".18" d="M58 60q42-12 84 0v6q-42-12-84 0z"/>`, 1],
+  "bandeau-en-tissu": ["Bandeau en tissu", J => `<path fill="${J}" d="M57 62q43-14 86 0v12q-43-14-86 0z"/><path fill="${J}" d="M57 64l-18 4 8 6-8 12 16-4 5-8z"/>`, 0],
+  "couronne-de-feuilles": ["Couronne de feuilles", J => `<g fill="#4fa455"><path d="M60 66q-14-12-10-28 14 8 18 24zM78 58q-10-14-2-30 12 12 10 28zM96 54q-6-16 4-32 10 16 4 32zM114 56q-2-16 10-28 8 16-2 30zM132 62q4-16 18-24 4 16-10 28z"/></g><path fill="none" stroke="#2f7a3c" stroke-width="6" d="M58 68q42-20 84 0"/><circle cx="100" cy="58" r="5" fill="${J}"/>`, 0],
+  "casquette-de-pilote": ["Casquette de pilote", J => `<path fill="#20283c" d="M50 50Q54 26 100 26t50 24l-12 14H62z"/><path fill="#fbfaf5" d="M50 50Q54 26 100 26t50 24q-50-14-100 0z"/><path fill="${J}" d="M62 56h76v8H62z"/><path fill="#14110f" d="M60 64h80q-4 12-40 12T60 64z"/><path fill="#f0c75a" d="M88 42l12-6 12 6-12 8z"/>`, 1],
+  "noix-de-coco": ["Noix de coco", () => `<path fill="#7a4d2c" d="M54 70Q50 22 100 22t46 48q-10-8-16 0-8-8-15 0-8-8-15 0-8-8-15 0-8-8-15 0-8-8-16 0z"/><path fill="none" stroke="#5a351c" stroke-width="2.5" d="M70 60q2-20 14-28M92 60q0-20 4-32M114 60q0-18-4-32M132 60q-2-18-12-26"/><g fill="#3d2312"><circle cx="90" cy="34" r="3"/><circle cx="101" cy="31" r="3"/><circle cx="96" cy="40" r="3"/></g>`, 1],
+  "masque-de-plongee": ["Masque de plongée", J => `<path fill="none" stroke="#2b2f3a" stroke-width="6" d="M56 62q44-16 88 0"/><path fill="${J}" d="M66 38h68q8 0 8 9v12q0 9-8 9h-24l-10-6-10 6H66q-8 0-8-9V47q0-9 8-9z"/><path fill="#bfe9ff" d="M68 44h26v14l-8 4H68q-4 0-4-4V48q0-4 4-4zM132 44h-26v14l8 4h18q4 0 4-4V48q0-4-4-4z"/><path stroke="${J}" stroke-width="6" stroke-linecap="round" fill="none" d="M148 74V22q0-8-8-8"/>`, 0],
+  "chapeau-de-cow-boy": ["Chapeau de cow-boy", J => `<path fill="#9a6236" d="M64 58q0-34 20-36 8 6 16 6t16-6q20 2 20 36z"/><path fill="${J}" d="M63 48h74l1 12H62z"/><path fill="#9a6236" d="M28 50q8 12 34 9 38-4 76 0 26 3 34-9 4 20-34 22-38 2-76 0-38-2-34-22z"/>`, 1],
+  "chapeau-noir": ["Chapeau noir", J => `<path fill="#26222a" d="M66 58q-2-38 34-38t34 38z"/><path fill="${J}" d="M65 48h70v9H65z"/><path fill="#26222a" d="M34 58q66-12 132 0 6 8-2 12-64-10-128 0-8-4-2-12z"/>`, 1],
+  "casque-de-mineur": ["Casque de mineur", J => `<path fill="${J}" d="M56 66Q54 28 100 28t44 38z"/><path fill="#000" opacity=".2" d="M50 62h100v7H50z"/><circle cx="100" cy="48" r="17" fill="#ffe9a0" opacity=".35"/><circle cx="100" cy="48" r="10" fill="#fff6d0" stroke="#7a6a4e" stroke-width="3"/>`, 1],
+  "chapeau-a-fleurs": ["Chapeau à fleurs", J => `<path fill="#e6d3ab" d="M66 58q0-30 34-30t34 30z"/><ellipse cx="100" cy="62" rx="60" ry="10" fill="#e6d3ab"/><path fill="#7a4a2c" d="M66 50h68v8H66z"/><g fill="${J}"><circle cx="76" cy="50" r="8"/><circle cx="90" cy="45" r="8"/></g><circle cx="83" cy="55" r="6" fill="#fff"/><g fill="#ffd34d"><circle cx="76" cy="50" r="3"/><circle cx="90" cy="45" r="3"/></g>`, 1],
+  "cagoule": ["Cagoule", J => `<path fill="#23232a" fill-rule="evenodd" d="M54 96V78q0-42 46-42t46 42v18q0 34-20 40H74q-20-6-20-40zM68 84q-4 18 8 20h48q12-2 8-20-32-10-64 0z"/><path fill="${J}" d="M56 60q44-16 88 0v5q-44-16-88 0z"/>`, 1],
+  "coiffe-de-lin": ["Coiffe de lin", () => `<path fill="#f3ecdc" d="M52 112V80q0-46 48-46t48 46v32q-8 6-12 0V84q-2-20-36-20T64 84v28q-4 6-12 0z"/><path fill="none" stroke="#d5c9ae" stroke-width="2.500" d="M62 84q2-24 38-24t38 24"/><path fill="none" stroke="#d5c9ae" stroke-width="2.500" d="M58 114q14 22 42 20M142 114q-14 22-42 20"/>`, 1],
+  "chapeau-a-plume": ["Chapeau à plume", J => `<path fill="#4a6b3a" d="M46 66q20-34 62-38 26 2 40 24l14 6q-10 8-26 6-46-8-90 2z"/><path fill="#35502a" d="M46 66q44-12 90-2 16 2 26-6 2 8-8 14-52-12-106 0-4-2-2-6z"/><path fill="${J}" d="M112 52q-2-40-26-50 34 0 36 48z"/>`, 1],
+  "oreilles-d-elfe": ["Oreilles d'elfe", (J, P) => `<path fill="${P}" d="M60 82L26 62q6 28 30 42zM140 82l34-20q-6 28-30 42z"/><path fill="#000" opacity=".12" d="M54 86L34 70q6 16 20 26zM146 86l20-16q-6 16-20 26z"/><path fill="none" stroke="#e8d27a" stroke-width="3" d="M59 70q41-22 82 0"/><circle cx="100" cy="60" r="5" fill="${J}"/>`, 0],
+  "oreilles-de-chat": ["Oreilles de chat", J => `<path fill="none" stroke="#2b2f3a" stroke-width="7" d="M55 88Q50 34 100 34t45 54"/><g fill="#1c1a2b" stroke="${J}" stroke-width="4" stroke-linejoin="round"><path d="M62 50L58 14l28 20zM138 50l4-36-28 20z"/></g><g fill="${J}"><rect x="45" y="80" width="16" height="28" rx="7"/><rect x="139" y="80" width="16" height="28" rx="7"/></g>`, 0],
+};
+
+/* en main : dessiné autour de la main droite (0,0), vers le haut */
+const machette = () => `<path fill="#d5dde4" d="M-5-10l-3-58q8-12 16-16l4 74z"/><path fill="#a6b3c0" d="M4-10l2-72 2-2 4 74z"/><path fill="#3a2a20" d="M-5-10h12v24q-6 4-12 0z"/>`;
+const guitare = (c, r = 20) => `<g transform="translate(2 4) rotate(12)"><path fill="#5a3521" d="M-3.5-92h7v70h-7z"/><path fill="#3a2115" d="M-6-104H6v16H-6z"/><circle cy="4" r="${r}" fill="${c}"/><circle cy="-18" r="${r * .72}" fill="${c}"/><circle cy="-6" r="6.5" fill="#2b1a10"/><path stroke="#f4ecd8" stroke-width="1.2" d="M-1.5-90v104M1.5-90v104"/><path fill="#2b1a10" d="M-8 12H8v4H-8z"/></g>`;
+const MAINS = {
+  "batte": ["Batte", () => `<path fill="#c88d4d" d="M-4 14l1-34-4-44q-1-14 7-14t7 14l-4 44 1 34z"/><path fill="#3a2a20" d="M-4 14l.6-20h6.800L4 14z"/><circle cy="15" r="5" fill="#8a5a2c"/>`],
+  "pied-de-biche": ["Pied-de-biche", () => `<path fill="none" stroke="#d2473c" stroke-width="7" stroke-linecap="round" d="M0 18v-78q0-14 15-12"/><path fill="none" stroke="#9c2a22" stroke-width="3" d="M14-76l4 8"/>`],
+  "lampe-torche": ["Lampe torche", () => `<path fill="#ffe9a0" opacity=".45" d="M-9-26l-18-60h54l-18 60z"/><path fill="#2f3638" d="M-6 14v-24l-4-9v-8h20v8l-4 9v24z"/><path fill="#ffe9a0" d="M-10-31h20v5h-20z"/><circle cy="-4" r="2.5" fill="#e5533f"/>`],
+  "poele": ["Poêle", () => `<path stroke="#3a2a20" stroke-width="7" stroke-linecap="round" d="M0 12v-34"/><circle cy="-44" r="24" fill="#2e3437"/><circle cy="-44" r="17" fill="#4b5458"/><path fill="none" stroke="#7d888c" stroke-width="3" stroke-linecap="round" d="M-10-50q4-7 11-7"/>`],
+  "hache": ["Hache", () => `<path fill="#9a6a3c" d="M-3.5 18l1-92h6l1 92z"/><path fill="#c9402f" d="M2-76q18-8 26 2-2 18-6 26-10-8-20-6z"/><path fill="#d5dde4" d="M24-78q10 14 0 32l-4-2q6-14 0-28z"/>`],
+  "talkie-walkie": ["Talkie-walkie", J => `<path stroke="#2f3638" stroke-width="5" stroke-linecap="round" d="M-6-34v-30"/><rect x="-12" y="-36" width="24" height="46" rx="5" fill="#2f3638"/><path fill="${J}" d="M-8-31H8v10H-8z"/><path stroke="#7d888c" stroke-width="2.5" d="M-7-14H7M-7-8H7M-7-2H7"/>`],
+  "epee": ["Épée", J => `<path fill="#e4ebf2" d="M-6-14v-62l6-13 6 13v62z"/><path fill="#a6b3c0" d="M0-89l6 13v62H0z"/><path fill="#e0ae3c" d="M-17-16h34v7h-34z"/><path fill="#5b3a22" d="M-4-9h8v20h-8z"/><circle cy="14" r="5" fill="${J}"/>`],
+  "baton-magique": ["Bâton magique", J => `<path fill="none" stroke="#7b5230" stroke-width="7" stroke-linecap="round" d="M0 52v-112"/><path fill="none" stroke="#7b5230" stroke-width="5" stroke-linecap="round" d="M0-58q-16-6-13-22M0-58q16-6 13-22"/><circle cy="-80" r="17" fill="${J}" opacity=".3"/><circle cy="-80" r="10" fill="${J}"/><circle cx="-3" cy="-83" r="3" fill="#fff"/>`],
+  "arc": ["Arc", () => `<path stroke="#f4ecd8" stroke-width="1.8" d="M-6-60v118"/><path fill="none" stroke="#8a5a2c" stroke-width="6" stroke-linecap="round" d="M-6-60Q22-38 4 0q18 32-10 58"/>`],
+  "bouclier": ["Bouclier", J => `<path fill="#e6edf4" d="M-25-26q25 6 50-4v28q0 28-25 40-25-12-25-40z"/><path fill="${J}" d="M-19-19q19 4 38-3v21q0 22-19 32-19-10-19-32z"/><path fill="#fff" opacity=".85" d="M-3-14h6v14h12v6H3v18h-6V6h-12V0h12z"/>`],
+  "luth": ["Luth", () => guitare("#c98a45", 22)],
+  "potion": ["Potion", J => `<circle cy="-18" r="22" fill="${J}" opacity=".22"/><path fill="#dff3ff" fill-opacity=".55" d="M-5-40H5v12q14 6 14 20 0 16-19 16T-19-8q0-14 14-20z"/><path fill="${J}" d="M-17-12h34Q18 6 0 6t-17-18z"/><path fill="#8a5a2c" d="M-6-48H6v9H-6z"/><g fill="#fff" opacity=".8"><circle cx="-6" cy="-6" r="2.5"/><circle cx="5" cy="-2" r="2"/></g>`],
+  "lame-d-energie": ["Lame d'énergie", J => `<path stroke="${J}" stroke-width="15" stroke-linecap="round" opacity=".35" d="M0-22v-58"/><path stroke="${J}" stroke-width="8" stroke-linecap="round" d="M0-22v-58"/><path stroke="#fff" stroke-width="3.5" stroke-linecap="round" d="M0-22v-58"/><path fill="#9aa5c4" d="M-5-16H5v32H-5z"/><path fill="#26315e" d="M-5-6H5v4H-5zM-5 2H5v4H-5z"/>`],
+  "pistolet-laser": ["Pistolet laser", J => `<g transform="rotate(-14)"><path fill="#cfd8ea" d="M-7 12l2-24-8-4v-14h36l6 5v6l-6 4H7L5 12z"/><path fill="${J}" d="M-6-25h20v5H-6z"/><circle cx="31" cy="-22" r="4" fill="${J}"/></g>`],
+  "scanner": ["Scanner", J => `<path stroke="#cfd8ea" stroke-width="3" d="M8-30v-14"/><circle cx="8" cy="-46" r="4" fill="${J}"/><path fill="#cfd8ea" d="M-13-30h26q4 0 4 4v38q0 4-4 4h-26q-4 0-4-4v-38q0-4 4-4z"/><path fill="#0d1a3a" d="M-11-24h22v18h-22z"/><path fill="none" stroke="#6ff0d8" stroke-width="2.5" d="M-10-14h5l3-6 4 11 3-5h5"/>`],
+  "cle-geante": ["Clé géante", () => `<path fill="#cfd8ea" d="M-5 16v-54q-12-6-12-20 0-12 9-18v18l8 6 8-6v-18q9 6 9 18 0 14-12 20v54q-5 5-10 0z"/><path fill="#8b97bd" d="M0-46l8-6v-18q9 6 9 18 0 14-12 20v54q-2 2-5 2z"/>`],
+  "plante-d-ailleurs": ["Plante d'ailleurs", J => `<path fill="none" stroke="#5fb86b" stroke-width="4" stroke-linecap="round" d="M0-16q-2-22-14-32M0-16q0-24 4-40M0-16q6-14 18-20"/><g fill="${J}"><circle cx="-15" cy="-51" r="8"/><circle cx="5" cy="-60" r="9"/><circle cx="20" cy="-38" r="7"/></g><g fill="#fff"><circle cx="-15" cy="-51" r="3"/><circle cx="5" cy="-60" r="3.5"/><circle cx="20" cy="-38" r="2.5"/></g><path fill="#e6ebf4" d="M-14-18h28l-4 26h-20z"/>`],
+  "loupe": ["Loupe", () => `<path stroke="#5a3521" stroke-width="7" stroke-linecap="round" d="M0 14v-34"/><circle cy="-42" r="20" fill="#dff3ff" fill-opacity=".45" stroke="#d6ab4a" stroke-width="5"/><path fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" d="M-10-48q4-7 11-7"/>`],
+  "lanterne": ["Lanterne", () => `<circle cy="22" r="30" fill="#ffdf8a" opacity=".25"/><path fill="none" stroke="#2b2622" stroke-width="3" d="M-9 8Q0-10 9 8"/><path fill="#2b2622" d="M-12 6h24v6h-24zM-13 34h26v6h-26z"/><path fill="#ffdf8a" d="M-10 12h20v22h-20z"/><path fill="#f08a34" d="M0 15q7 8 0 16-7-8 0-16z"/>`],
+  "carnet": ["Carnet", J => `<g transform="translate(2 -10) rotate(-8)"><path fill="${J}" d="M-15-22h30v38h-30z"/><path fill="#f6f0df" d="M-11-19h26v32h-26z"/><path stroke="#8b8370" stroke-width="2" d="M-6-11h16M-6-4h16M-6 3h10"/><path stroke="#e0a93a" stroke-width="4" stroke-linecap="round" d="M10 8L24-18"/></g>`],
+  "canne": ["Canne", () => `<path fill="none" stroke="#3a241a" stroke-width="6" stroke-linecap="round" d="M0-6v64"/><path fill="none" stroke="#e0ae3c" stroke-width="6" stroke-linecap="round" d="M0-6q0-14-14-12"/><path fill="#e0ae3c" d="M-3 52h6v7h-6z"/>`],
+  "parapluie": ["Parapluie", J => `<path stroke="#3a241a" stroke-width="4" d="M0 14v-84"/><path fill="none" stroke="#3a241a" stroke-width="4" stroke-linecap="round" d="M0 14q0 10 9 8"/><path fill="${J}" d="M-38-54Q-32-92 0-94t38 40q-9-8-19 0-9-8-19 0-10-8-19 0-10-8-19 0z"/><path fill="none" stroke="#000" stroke-opacity=".2" stroke-width="2" d="M0-94q-16 14-19 40M0-94q16 14 19 40M0-94v40"/>`],
+  "vieille-cle": ["Vieille clé", () => `<g fill="none" stroke="#d6ab4a" stroke-width="6"><circle cy="-46" r="12"/><path d="M0-34V12M0-2h12M0 9h12"/></g>`],
+  "sabre": ["Sabre", () => `<path fill="#e4ebf2" d="M-5-10Q-8-54 16-84 22-46 6-10z"/><path fill="#a6b3c0" d="M1-10Q4-54 16-84 22-46 6-10z"/><path fill="none" stroke="#f2c14e" stroke-width="5" d="M-10-10h21q6 18-10 23"/><path fill="#4c2f1d" d="M-4-8h8v20h-8z"/>`],
+  "longue-vue": ["Longue-vue", () => `<g transform="rotate(30)"><path fill="#7b4a27" d="M-7-20H7v32H-7z"/><path fill="#d9a441" d="M-9-44H9v26H-9zM-8 10H8v6H-8z"/><path fill="#8b5a30" d="M-10-62h20v20h-20z"/><path fill="#cdeeff" d="M-10-66h20v5h-20z"/></g>`],
+  "carte-au-tresor": ["Carte au trésor", () => `<g transform="translate(4 -14) rotate(8)"><path fill="#ecd7a1" d="M-22-20q11-6 22 0t22 0v38q-11 6-22 0t-22 0z"/><path fill="none" stroke="#8a6a3a" stroke-width="2.5" stroke-dasharray="4 4" d="M-15 10q6-18 14-10t10-6"/><path stroke="#d2402f" stroke-width="4" stroke-linecap="round" d="M9-12l8 8M17-12l-8 8"/></g>`],
+  "boussole": ["Boussole", () => `<circle cy="-22" r="22" fill="#d9a441"/><circle cy="-22" r="17" fill="#fbf6e8"/><path fill="#e5533f" d="M-4-20L6-37l0 17z" transform="rotate(20 0 -22)"/><path fill="#33404f" d="M4-24L-6-7V-24z" transform="rotate(20 0 -22)"/><circle cy="-22" r="2.5" fill="#33404f"/><path fill="#d9a441" d="M-4-50h8v7h-8z"/>`],
+  "crochet": ["Crochet", () => `<path fill="#5a3521" d="M-13-10h26l-4 20h-18z"/><path fill="none" stroke="#cdd5dd" stroke-width="7" stroke-linecap="round" d="M0-12v-12q18-4 18-20t-17-16q-12 0-14 12"/>`],
+  "telephone": ["Téléphone", J => `<g transform="rotate(-6)"><rect x="-13" y="-42" width="26" height="48" rx="5" fill="#1f2530"/><rect x="-10" y="-38" width="20" height="38" rx="2" fill="#bfe4ff"/><path fill="${J}" d="M-10-14h20v14h-20z"/><circle cx="-3" cy="-26" r="4" fill="#fff"/></g>`],
+  "cafe-a-emporter": ["Café à emporter", J => `<path fill="#fbf7ee" d="M-12-34h24l-4 40H-8z"/><path fill="${J}" d="M-11-22h22l-2 16H-9z"/><path fill="#5a3a26" d="M-14-41h28v8h-28z"/><path fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" d="M-5-48q-5-6 0-11t0-11M6-48q-5-6 0-11t0-11"/>`],
+  "guitare": ["Guitare", J => guitare(J)],
+  "appareil-photo": ["Appareil photo", J => `<path fill="#2b2f3a" d="M-20-30h10l4-7H8l4 7h8q4 0 4 4V0q0 4-4 4h-40q-4 0-4-4v-26q0-4 4-4z"/><path fill="${J}" d="M-24-24h48v6h-48z"/><circle cy="-12" r="11" fill="#cfd6e0"/><circle cy="-12" r="7" fill="#23364f"/><circle cx="-2" cy="-14" r="2.5" fill="#fff"/>`],
+  "skateboard": ["Skateboard", J => `<g transform="translate(6 -8) rotate(12)"><rect x="-9" y="-52" width="18" height="96" rx="9" fill="${J}"/><path fill="#fff" opacity=".7" d="M-9-16H9v6H-9zM-9-6H9v3H-9z"/><g fill="#f4f1ea"><circle cx="13" cy="-34" r="5"/><circle cx="13" cy="26" r="5"/></g></g>`],
+  "ballon": ["Ballon", J => `<g transform="translate(4 -18)"><circle r="21" fill="#fbf7ee"/><path fill="${J}" d="M0-9l9 6-3 10H-6L-9-3zM-6-20H6l-2 6h-8zM14-14l6 8-5 3-5-6zM-14-14l-6 8 5 3 5-6zM-14 15l6 4 1-6-5-3zM14 15l-6 4-1-6 5-3z"/></g>`],
+  "machette": ["Machette", machette],
+  "noix-de-coco": ["Noix de coco", () => `<g transform="translate(2 -14)"><circle r="19" fill="#7a4d2c"/><ellipse cy="-9" rx="15" ry="8" fill="#fbf7ee"/><ellipse cy="-9" rx="10" ry="5" fill="#d7eef5"/><path stroke="#e5533f" stroke-width="4" stroke-linecap="round" d="M2-10l10-24"/></g>`],
+  "lance-en-bois": ["Lance en bois", J => `<path stroke="#8a5a2c" stroke-width="6" stroke-linecap="round" d="M0 54V-62"/><path fill="#cdd5dd" d="M0-92l9 26-9 8-9-8z"/><path stroke="${J}" stroke-width="7" d="M-4-58h8M-4-50h8"/>`],
+  "torche": ["Torche", () => `<circle cy="-60" r="28" fill="#ffb03a" opacity=".25"/><path fill="#7b5230" d="M-4 26l-3-68H7L4 26z"/><path fill="#5a3a22" d="M-9-48H9v12H-9z"/><path fill="#ff8a1f" d="M0-92q18 18 13 34-3 10-13 10t-13-10q-4-14 6-20 2 6 5 6 4-8 2-20z"/><path fill="#ffe26b" d="M1-70q9 10 6 17-2 5-7 5t-7-5q-1-7 8-17z"/>`],
+  "bouteille-a-la-mer": ["Bouteille à la mer", () => `<g transform="translate(2 -12) rotate(14)"><path fill="#9fe0c4" fill-opacity=".75" d="M-5-44H5v14q9 5 9 14v24q0 5-5 5H-9q-5 0-5-5v-24q0-9 9-14z"/><path fill="#fbf0d2" d="M-7-18H7v24H-7z"/><path stroke="#b99a5c" stroke-width="2" d="M-4-11h8M-4-5h8M-4 1h5"/><path fill="#a9713c" d="M-5-53H5v10H-5z"/></g>`],
+  "valise": ["Valise", J => `<path fill="none" stroke="#33333c" stroke-width="5" d="M-9 14V4H9v10"/><rect x="-25" y="13" width="50" height="38" rx="6" fill="${J}"/><path fill="#000" opacity=".2" d="M-15 13h6v38h-6zM9 13h6v38H9z"/><path fill="#fff" opacity=".9" d="M-5 26l10-5 1 3-6 5 7 3-1 3-11-3z"/>`],
+  "revolver": ["Revolver", () => `<g transform="rotate(-12)"><path fill="#7a4526" d="M-8 14l3-22H6L4 14q-6 4-12 0z"/><path fill="#aeb8c2" d="M-8-22H42v8H14l-2 8H-6z"/><rect x="0" y="-20" width="14" height="11" rx="3" fill="#7f8b99"/><path fill="#aeb8c2" d="M-10-28l6 6h-6z"/></g>`],
+  "lasso": ["Lasso", () => `<path fill="none" stroke="#d9b06a" stroke-width="5" d="M0 0q2-26 14-34"/><ellipse cx="14" cy="-56" rx="26" ry="20" fill="none" stroke="#d9b06a" stroke-width="5"/><path fill="none" stroke="#a87f3e" stroke-width="1.8" stroke-dasharray="4 5" d="M-10-56q0-18 24-18t24 18"/>`],
+  "pioche": ["Pioche", () => `<path fill="#9a6a3c" d="M-3.5 40l1-108h6l1 108z"/><path fill="#7f8b99" d="M-34-58Q-20-80 2-80t34 22q-18-12-34-12t-36 12z"/>`],
+  "cartes-a-jouer": ["Cartes à jouer", () => `<g stroke="#c9bfa8" stroke-width="1.5" fill="#fffaf0"><rect x="-12" y="-42" width="22" height="34" rx="3" transform="rotate(-24 0 -6)"/><rect x="-11" y="-44" width="22" height="34" rx="3"/><rect x="-10" y="-42" width="22" height="34" rx="3" transform="rotate(24 0 -6)"/></g><path fill="#d2402f" d="M14-34q-5-6-8 0-1 5 6 10 8-3 8-8 0-6-6-2z"/><path fill="#d2402f" d="M0-34l5 7-5 7-5-7z"/>`],
+  "banjo": ["Banjo", () => `<g transform="translate(2 2) rotate(12)"><path fill="#5a3521" d="M-3.5-92h7v76h-7z"/><path fill="#3a2115" d="M-6-104H6v16H-6z"/><circle r="22" fill="#b9793f"/><circle r="17" fill="#fbf3df"/><path stroke="#8a7a5d" stroke-width="1.2" d="M-1.5-90V12M1.5-90V12"/><path fill="#5a3521" d="M-7 8H7v3H-7z"/></g>`],
+  "fer-a-cheval": ["Fer à cheval", () => `<path fill="none" stroke="#8d99a6" stroke-width="9" stroke-linecap="round" d="M-13-2q-10-40 13-42t13 42"/><g fill="#4b5560"><circle cx="-15" cy="-18" r="1.8"/><circle cx="-10" cy="-34" r="1.8"/><circle cx="10" cy="-34" r="1.8"/><circle cx="15" cy="-18" r="1.8"/></g>`],
+  "badge": ["Badge", J => `<path fill="#3a241a" d="M-16-40h32v44h-32z"/><path fill="#f0c75a" d="M0-37l12 5v14q0 10-12 16-12-6-12-16v-14z"/><path fill="${J}" d="M0-30l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z"/>`],
+  "fourche": ["Fourche", () => `<path stroke="#8a5a2c" stroke-width="6" stroke-linecap="round" d="M0 54v-100"/><path fill="none" stroke="#8d99a6" stroke-width="5" stroke-linecap="round" d="M-14-84v22q0 14 14 14t14-14v-22M0-84v36"/>`],
+  "chope": ["Chope", () => `<path fill="none" stroke="#7a4d2c" stroke-width="6" d="M13-26h7q7 0 7 7v6q0 7-7 7h-7"/><path fill="#a9713c" d="M-15-34h30V8h-30z"/><path stroke="#7a4d2c" stroke-width="4" d="M-15-24h30M-15-2h30"/><path fill="#fffaf0" d="M-18-36q0-9 9-8 3-7 10-4 7-4 11 3 8 0 7 9-4 8-10 3-4 6-10 1-6 5-10 0-7 3-7-4z"/>`],
+  "livre": ["Livre", J => `<g transform="rotate(-10)"><path fill="${J}" d="M-18-36h34v44h-34z"/><path fill="#f6f0df" d="M-14-33h28v38h-28z"/><path fill="${J}" d="M-18-38h30v42h-30z"/><path fill="#fff" opacity=".85" d="M-11-28H5v4h-16zM-11-20H1v3h-12z"/></g>`],
+  "bouteille-de-rhum": ["Bouteille de rhum", () => `<path fill="#3f7a4c" d="M-5-52H5v16q9 5 9 15V4q0 5-5 5H-9q-5 0-5-5v-25q0-10 9-15z"/><path fill="#f3e6c4" d="M-12-22h24v18h-24z"/><path stroke="#a33a2c" stroke-width="3" d="M-6-17L6-9M6-17l-12 8"/><path fill="#a9713c" d="M-4-60h8v10h-8z"/>`],
+  "cristal": ["Cristal", J => `<circle cy="-34" r="28" fill="${J}" opacity=".22"/><path fill="${J}" d="M-14-36L0-64l14 28L0-6z"/><path fill="#fff" opacity=".45" d="M-14-36L0-64v58z"/><path fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5" d="M-14-36l14 7 14-7"/>`],
+};
+
+/* ---------- la garde-robe ----------
+   Une époque donne le gros des vêtements et des objets, partagés par tous ses types de campagne ; chaque type ajoute les siens, montrés en premier.
+   t tenues, k couvre-chefs et m objets en main. */
+const EPOQUES_G = {
+  moderne: { t: "t-shirt-et-jean veste-en-jean sweat-a-capuche doudoune survetement salopette robe-d-ete costume-de-bureau pull-raye chemise-a-carreaux debardeur-et-short tenue-de-gala robe-longue", k: "casquette bonnet bob beret casque-audio casque-de-velo", m: "telephone cafe-a-emporter lampe-torche appareil-photo guitare skateboard ballon valise livre" },
+  medieval: { t: "tunique habits-de-paysan armure cape-de-voyage robe-de-cour cuir-de-voleur", k: "heaume capuche couronne couronne-de-fleurs chapeau-a-plume", m: "epee arc bouclier torche luth chope livre" },
+  passe: { t: "", k: "", m: "lanterne" },
+  futur: { t: "combinaison uniforme-d-officier armure-legere tenue-de-pilote blouse-de-labo robe-stellaire", k: "visiere casque-audio beret-d-officier", m: "lame-d-energie pistolet-laser scanner cle-geante" },
+};
+const TYPES_G = {
+  ville: { t: "blouson-en-cuir tenue-de-chantier blouse-de-labo robe-et-veste-en-jean pilote-de-ligne", k: "casque-de-moto casque-de-chantier chapeau-de-paille", m: "parapluie" },
+  apocalypse: { t: "blouson-en-cuir gilet-a-poches treillis robe-et-veste-en-jean", k: "masque-a-gaz foulard-sur-le-nez casque-de-chantier casque-de-moto", m: "batte pied-de-biche poele hache machette talkie-walkie" },
+  ile: { t: "habits-dechires chemise-a-fleurs gilet-de-sauvetage pilote-de-ligne equipage-de-cabine tenue-de-feuilles tenue-d-explorateur", k: "bandeau-en-tissu couronne-de-feuilles chapeau-de-paille casquette-de-pilote noix-de-coco masque-de-plongee", m: "machette lance-en-bois torche noix-de-coco bouteille-a-la-mer boussole talkie-walkie" },
+  polar: { t: "impermeable gilet-d-intervention blouson-en-cuir costume", k: "feutre cagoule casque-de-moto", m: "badge loupe carnet talkie-walkie parapluie" },
+  medieval: { t: "robe-de-moine tabard-de-heraut", k: "coiffe-de-lin chapeau-de-paille", m: "fourche hache" },
+  fantasy: { t: "robe-de-mage tenue-d-elfe fourrures-de-barbare armure-noire", k: "chapeau-pointu casque-a-cornes oreilles-d-elfe", m: "baton-magique potion hache" },
+  enquete: { t: "impermeable costume gilet-et-bretelles robe-de-soiree robe-victorienne agent-de-police cape-de-detective redingote tenue-de-gala robe-longue tenue-d-explorateur", k: "feutre casquette-gavroche chapeau-melon haut-de-forme bibi-a-voilette monocle", m: "loupe carnet canne parapluie vieille-cle livre" },
+  pirates: { t: "mariniere manteau-de-capitaine chemise-et-gilet veste-sans-manches corset-et-jupe long-manteau-noir canonnier tenue-d-amiral cuir-de-voleur", k: "tricorne bandana bandeau-sur-l-oeil bicorne chapeau-de-paille foulard-sur-le-nez", m: "sabre longue-vue carte-au-tresor boussole crochet bouteille-de-rhum" },
+  western: { t: "cow-boy sherif poncho robe-de-saloon hors-la-loi chercheur-d-or vaquero robe-de-ferme tenue-de-colon chemise-a-carreaux", k: "chapeau-de-cow-boy chapeau-noir foulard-sur-le-nez chapeau-melon casque-de-mineur chapeau-a-fleurs", m: "revolver lasso pioche cartes-a-jouer banjo fer-a-cheval" },
+  espace: { t: "contrebandier", k: "casque-bulle antennes casque-de-pilote", m: "plante-d-ailleurs cristal" },
+  cyber: { t: "veste-a-neons manteau-high-tech blouson-en-cuir sweat-a-capuche kimono-a-motifs protections-de-rue robe-longue contrebandier", k: "oreilles-de-chat capuche foulard-sur-le-nez casque-de-moto", m: "telephone skateboard guitare" },
+};
+const PIECES = { t: TENUES, k: TETES, m: MAINS };
+/* les clés proposées pour un type : ses pièces, puis celles de son époque ; "" veut dire « rien » (sauf pour la tenue) */
+const garde = {};
+function cles(k, amb) {
+  const id = k + amb; if (garde[id]) return garde[id];
+  const T = TYPES_G[amb], E = EPOQUES_G[THEMES[amb].e], mots = x => (x || "").split(" ").filter(Boolean);
+  return garde[id] = [...new Set([...(k === "t" ? [] : [""]), ...mots(T[k]), ...mots(E[k])])].filter(c => !c || PIECES[k][c]);
+}
+
+/* coiffures : [derrière la tête, devant] */
+const CHEV = [
+  ["", c => `<path fill="${c}" d="M55 90Q46 32 100 32t45 58q-4-20-16-26-14 8-34 2-10-2-16-4-18 6-24 28z"/>`],
+  ["", c => `<path fill="${c}" d="M55 90Q44 34 96 30q52-6 50 58-4-18-12-26-34 4-52-10-2 14-14 18-10 8-13 20z"/><path fill="${c}" d="M88 34q22-20 46-8-10 2-12 10z"/>`],
+  [c => `<path fill="${c}" d="M52 84Q48 30 100 30t48 54v52q0 12-12 12H64q-12 0-12-12z"/>`, c => `<path fill="${c}" d="M55 96Q48 32 100 32t45 64q-2-28-36-40-30 4-42 14-10 8-12 26z"/>`],
+  [c => `<path fill="${c}" d="M52 84Q48 30 100 30t48 54v30q0 6-6 6h-14V80H72v40H58q-6 0-6-6z"/>`, c => `<path fill="${c}" d="M54 104V84Q50 32 100 32t46 52v20h-9V78q-37 4-74 0v26z"/>`],
+  [c => `<g fill="${c}"><circle cx="58" cy="100" r="15"/><circle cx="142" cy="100" r="15"/><circle cx="54" cy="78" r="17"/><circle cx="146" cy="78" r="17"/></g>`, c => `<g fill="${c}"><circle cx="64" cy="56" r="17"/><circle cx="82" cy="43" r="18"/><circle cx="104" cy="38" r="19"/><circle cx="124" cy="46" r="18"/><circle cx="138" cy="60" r="15"/><circle cx="92" cy="57" r="12"/><circle cx="112" cy="57" r="12"/></g>`],
+  [c => `<circle cx="100" cy="64" r="60" fill="${c}"/>`, c => `<path fill="${c}" d="M56 84Q46 24 100 22t44 62q-4-14-12-20-32-8-64 0-8 6-12 20z"/><g fill="#fff" opacity=".07"><circle cx="78" cy="34" r="9"/><circle cx="104" cy="24" r="9"/><circle cx="126" cy="40" r="9"/></g>`],
+  [c => `<circle cx="100" cy="22" r="18" fill="${c}"/>`, c => `<path fill="${c}" d="M56 92Q48 34 100 34t44 58q-4-26-44-32-40 6-44 32z"/><path fill="#000" opacity=".22" d="M84 35q16 6 32 0v5q-16 6-32 0z"/>`],
+  [c => `<path fill="${c}" d="M128 40q34-6 40 26 4 30-10 54-4-10-8-12-2-34-18-46z"/>`, c => `<path fill="${c}" d="M56 90Q48 34 100 34t44 56q-6-24-26-30-36 2-50 6-8 8-12 24z"/><path fill="#fff" opacity=".7" d="M132 42l8-5 6 10-8 4z"/>`],
+  [c => `<g fill="${c}"><circle cx="54" cy="112" r="10"/><circle cx="52" cy="128" r="10"/><circle cx="52" cy="144" r="9"/><circle cx="146" cy="112" r="10"/><circle cx="148" cy="128" r="10"/><circle cx="148" cy="144" r="9"/></g><g fill="#e5533f"><circle cx="52" cy="154" r="5"/><circle cx="148" cy="154" r="5"/></g>`, c => `<path fill="${c}" d="M54 104Q46 34 100 34t46 70q-2-34-44-46-44 12-48 46z"/><path stroke="#000" stroke-opacity=".2" stroke-width="2" d="M101 35v22"/>`],
+  ["", c => `<path fill="${c}" opacity=".45" d="M58 84Q54 42 100 42t42 42q-6-20-16-24H74q-10 4-16 24z"/><path fill="${c}" d="M84 60q-8-32 0-52l9 12 7-18 7 18 9-12q8 20 0 52-16 8-32 0z"/>`],
+  ["", c => `<path fill="${c}" opacity=".4" d="M58 82Q54 42 100 42t42 40q-6-18-16-22H74q-10 4-16 22z"/>`],
+  ["", () => `<path fill="#fff" opacity=".28" d="M76 58q8-8 20-8-2 6-16 12z"/>`],
+];
+const encre = "#241a18";
+const oeil = (x, y = 94) => `<ellipse cx="${x}" cy="${y}" rx="4.8" ry="6.2" fill="${encre}"/><circle cx="${x + 1.6}" cy="${y - 2.2}" r="1.7" fill="#fff"/>`;
+const trait = (d, e = 3.2) => `<path fill="none" stroke="${encre}" stroke-width="${e}" stroke-linecap="round" d="${d}"/>`;
+const joues = `<g fill="#e8604c" opacity=".28"><circle cx="72" cy="107" r="7"/><circle cx="128" cy="107" r="7"/></g>`;
+const visage = (v, c) => { const yeux = oeil(83) + oeil(117), s = d => `<path fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" d="${d}"/>`, calme = s("M76 82q7-4 13-1M111 81q6-3 13 1");
+  const l = [
+    () => joues + yeux + calme + trait("M89 109q11 10 22 0"),
+    () => yeux + s("M76 82h13M111 82h13") + trait("M92 114h16"),
+    () => joues + oeil(83) + trait("M110 95q7-6 14 0") + s("M75 79q7-5 14-1M111 83q7-3 13 0") + trait("M89 109q12 11 24-2"),
+    () => yeux + s("M76 84l13-1M110 80q7-6 14-1") + trait("M92 113q12 3 19-6"),
+    () => joues + trait("M76 96q7-8 14 0M110 96q7-8 14 0") + calme + `<path fill="#7a2a22" d="M87 107h26q-1 14-13 14t-13-14z"/><path fill="#fff" d="M88 107h24v4H88z"/>`,
+    () => `<g fill="#fff"><circle cx="83" cy="93" r="8.5"/><circle cx="117" cy="93" r="8.5"/></g><g fill="${encre}"><circle cx="83" cy="93" r="4"/><circle cx="117" cy="93" r="4"/></g>` + s("M75 78q8-7 15-2M110 76q8-5 15 2") + `<ellipse cx="100" cy="115" rx="6" ry="7" fill="#7a2a22"/>`,
+    () => trait("M77 94h13M110 94h13", 4) + `<path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3" stroke-linecap="round" d="M77 101q6 4 12 0M111 101q6 4 12 0"/>` + s("M75 84l13-3M112 81l13 3") + trait("M93 115q7-4 14 0"),
+    () => yeux + s("M75 79l14 6M125 79l-14 6") + trait("M91 116q9-7 18 0"),
+  ];
+  return (l[v] || l[0])(); };
+const BARBE = [() => "",
+  c => `<path fill="${c}" d="M100 105q-8-5-15 1-5 5-11 3 5 9 16 7 7-1 10-5 3 4 10 5 11 2 16-7-6 2-11-3-7-6-15-1z"/>`,
+  c => `<path fill="${c}" d="M90 118q10 5 20 0 2 15-10 18-12-3-10-18z"/>`,
+  c => `<path fill="${c}" opacity=".55" d="M58 92q6 14 18 14 25-9 48 0 12 0 18-14 2 38-42 38T58 92zM90 110q0 8 10 8t10-8q-10-4-20 0z" fill-rule="evenodd"/>`,
+  c => `<path fill="${c}" fill-rule="evenodd" d="M57 90q6 14 18 16 25-8 50 0 12-2 18-16 6 62-43 64-49-2-43-64zM89 110q0 9 11 9t11-9q-11-4-22 0z"/>`,
+  c => `<path fill="${c}" d="M58 84q8 2 10 14 0 14 6 22-14-6-16-36zM142 84q-8 2-10 14 0 14-6 22 14-6 16-36z"/>`,
+];
+const verres = (forme, c, fond, op) => `<g fill="${fond}" fill-opacity="${op}" stroke="${c}" stroke-width="3.5">${forme}</g><path fill="none" stroke="${c}" stroke-width="3.5" d="M96 92q4-3 8 0M68 90l-9-2M132 90l9-2"/>`;
+const DETAIL = [() => "",
+  () => `<g fill="#8a4326" opacity=".6"><circle cx="70" cy="103" r="1.8"/><circle cx="76" cy="107" r="1.8"/><circle cx="69" cy="110" r="1.8"/><circle cx="130" cy="103" r="1.8"/><circle cx="124" cy="107" r="1.8"/><circle cx="131" cy="110" r="1.8"/><circle cx="97" cy="102" r="1.5"/><circle cx="103" cy="102" r="1.5"/></g>`,
+  () => verres(`<circle cx="82" cy="93" r="14"/><circle cx="118" cy="93" r="14"/>`, "#c99a3a", "#fff", .18),
+  () => verres(`<rect x="67" y="82" width="29" height="22" rx="5"/><rect x="104" y="82" width="29" height="22" rx="5"/>`, "#2b2630", "#fff", .15),
+  () => verres(`<path d="M67 84h29v8q0 13-14 13t-15-13zM104 84h29v8q0 13-15 13t-14-13z"/>`, "#1b1a22", "#1b1a22", .92) + `<path stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5" d="M73 90l6 6M110 90l6 6"/>`,
+  () => `<path fill="none" stroke="#a83a35" stroke-width="3" stroke-linecap="round" d="M122 74l8 34M119 84l10-3M123 100l10-3"/>`,
+  () => `<g transform="rotate(-18 126 108)"><rect x="112" y="103" width="28" height="11" rx="5" fill="#f1c9a0" stroke="#c99a70" stroke-width="1.2"/><rect x="121" y="103" width="10" height="11" fill="#e3b288"/></g>`,
+  J => `<g fill="none" stroke="#f0c75a" stroke-width="3.5"><circle cx="55" cy="110" r="6"/><circle cx="145" cy="110" r="6"/></g><g fill="${J}"><circle cx="55" cy="117" r="3"/><circle cx="145" cy="117" r="3"/></g>`,
+  () => `<path fill="#8d68c9" opacity=".45" d="M74 90q9-11 18 0zM108 90q9-11 18 0z"/><path stroke="${encre}" stroke-width="2.5" stroke-linecap="round" d="M76 90l-5-4M124 90l5-4M79 87l-3-5M121 87l3-5"/><path fill="#cf3f55" d="M90 110q5-5 10-2 5-3 10 2-4 9-10 9t-10-9z"/>`,
+  J => `<g stroke="${J}" stroke-width="4.5" stroke-linecap="round"><path d="M66 103l14 3M66 111l13 2M134 103l-14 3M134 111l-13 2"/></g>`,
+];
+
+/* ---------- assemblage ---------- */
+const choisi = (l, i) => l[i] || l[0], RIEN = ["Rien", () => "", 0];
+let numCoupe = 0;
+function dessin(a, amb, coul, tete) {
+  const J = TEINTES_T[a.j] || coul, P = choisi(PEAUX, a.p), C = choisi(CHEVEUX, a.c), [ar, av] = choisi(CHEV, a.h), k = TETES[a.k] || RIEN, id = "coupe" + ++numCoupe;
+  const tenue = TENUES[a.t] || TENUES[cles("t", amb)[0]], main = tete || !MAINS[a.m] ? "" : MAINS[a.m][1](J);
+  const sous = s => k[2] && s ? `<g clip-path="url(#${id})">${s}</g>` : s, barbe = (BARBE[a.f] || BARBE[0])(C), pleine = a.f >= 2;   // la barbe passe sous la bouche, la moustache dessus
+  return `${k[2] ? `<clipPath id="${id}"><path d="M-10 60h220v200H-10z"/></clipPath>` : ""}${sous(ar ? ar(C) : "")}${tenue[1](J, P)}
+    <path fill="${P}" d="M91 118h18v14q-9 7-18 0z"/><circle cx="54" cy="187" r="9.5" fill="${P}"/>${main ? `<g transform="translate(152 184) rotate(10)">${main}</g>` : ""}<circle cx="151" cy="184" r="9.5" fill="${P}"/>
+    <g fill="${P}"><circle cx="57" cy="94" r="9"/><circle cx="143" cy="94" r="9"/><path d="M58 82q0-42 42-42t42 42v8q0 38-42 38T58 90z"/></g><path fill="#000" opacity=".07" d="M122 46q20 10 20 40v4q0 38-42 38 30-8 32-42 1-26-10-40z"/>
+    ${pleine ? barbe : ""}${visage(a.v, C)}${pleine ? "" : barbe}${choisi(DETAIL, a.d)(J)}${sous(av(C))}${k[1](J, P)}`;
+}
+/* chaque dessin n'est écrit qu'une fois dans la page, dans #dessins, puis réutilisé par <use> : l'écran se redessine sans clignoter */
+const VUS = new Map(), CHAMPS = ["p", "v", "f", "d", "h", "c", "t", "j", "k", "m"];
+/* cadre : "" en pied, "tete" portrait, "main" gros plan sur l'objet */
+const CADRES = { "": "-12 -12 224 260", tete: "34 4 132 132", main: "72 74 134 134" };
+function svg(a, amb, coul, cadre = "") {
+  const tete = cadre === "tete";
+  const cle = [a.t ? "" : amb, coul, tete, ...CHAMPS.map(k => tete && k === "m" ? "" : a[k] || 0)].join();
+  let id = VUS.get(cle);
+  if (!id) {
+    id = "bh" + ++numCoupe; VUS.set(cle, id);
+    if (!document.getElementById("dessins")) document.body.insertAdjacentHTML("beforeend", `<svg id="dessins" width="0" height="0" aria-hidden="true" style="position:absolute"></svg>`);
+    document.getElementById("dessins").insertAdjacentHTML("beforeend", `<g id="${id}">${dessin(a, amb, coul, tete)}</g>`);
+  }
+  return `<svg class="bonh" viewBox="${CADRES[cadre]}" aria-hidden="true"><use href="#${id}"/></svg>`;
+}
+/* les choix d'une famille : [valeur, nom] */
+const NUMEROS = { v: VISAGES, h: COIFFURES, f: BARBES, d: DETAILS };
+const choix = (k, amb) => NUMEROS[k] ? NUMEROS[k].map((n, i) => [i, n]) : cles(k, amb).map(c => [c, c ? PIECES[k][c][0] : "Rien"]);
+const TONS = { v: ["p", PEAUX, "Peau"], h: ["c", CHEVEUX, "Couleur des cheveux"], f: ["c", CHEVEUX, "Couleur de la barbe"], t: ["j", TEINTES_T, "Couleur de la tenue"] };
+const FAMILLES = [["v", "Visage"], ["h", "Cheveux"], ["f", "Barbe"], ["d", "Détail"], ["t", "Tenue"], ["k", "Tête"], ["m", "En main"]];
+/* au hasard, mais sans tout mettre à la fois */
+function hasard(amb) {
+  const n = x => Math.floor(Math.random() * x), peut = (p, x) => Math.random() < p ? 1 + n(x - 1) : 0;
+  const piece = (k, p) => { const l = cles(k, amb).filter(Boolean); return Math.random() < p ? l[n(l.length)] : ""; };
+  return { p: n(PEAUX.length), v: n(VISAGES.length), f: peut(.3, BARBES.length), d: peut(.45, DETAILS.length), h: n(COIFFURES.length), c: n(Math.random() < .8 ? 7 : CHEVEUX.length), j: peut(.3, TEINTES_T.length),
+    t: piece("t", 1), k: piece("k", .6), m: piece("m", .85) };
+}
+/* vide la réserve quand elle devient trop grosse ; vrai s'il faut tout redessiner */
+const nettoyer = () => { if (VUS.size < 900) return false; VUS.clear(); document.getElementById("dessins")?.remove(); return true; };
+return { svg, choix, hasard, nettoyer, TONS, FAMILLES };
+})();
+
 async function hash(s) {
   if (crypto.subtle) {
     const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("jdr|" + s));
@@ -842,6 +1252,7 @@ function msgErreur(e) {
 const lireMois = () => { try { return JSON.parse(localStorage.getItem("jdr-moi-v2") || "{}") || {}; } catch (e) { return {}; } };
 const ecrireMoi = (sid, m) => { const all = lireMois(); if (m) all[sid] = m; else delete all[sid]; try { localStorage.setItem("jdr-moi-v2", JSON.stringify(all)); } catch (e) {} };
 const uiNeuve = () => ({ tab: "des", mt: "table", login: null, view: null, attr: "", seuil: null, last: null,
+  look: null, lookF: "v", epoque: null,
   peek: {}, compSel: [], msgPid: null, cs: {}, showRep: false, confirm: null, hideOv: null, rd: null, rOpen: {},
   sheet: null, demPT: null, nsTheme: R0.ambianceDOffice });
 
@@ -979,6 +1390,7 @@ const sansNeuf = h => h.replace(/ neuf?(?=[" ])/g, "");
 let NAV = "", NAVprec = null, Hprec = null;
 function render() {
   let h; NAV = ""; ouvertsApres = new Set();
+  if (Allure.nettoyer()) Hprec = NAVprec = null;
   const attente = t => `<div class="creux" style="padding-top:38vh">${ic("d20")}${t}</div>`;
   if (S.err) h = `<div style="padding-top:12vh"><h1>${esc(R0.nomAppli)}</h1><div class="note ko">${esc(S.err)}</div><button class="big acc" onclick="location.reload()">Recharger</button></div>`;
   else if (!S.ready) h = attente("Connexion…");
@@ -1014,7 +1426,24 @@ function btnSure(label, act, data, key, cls = "sm danger") {
   return `<button class="${cls}${arme ? " arme" : ""}" data-a="${act}" data-sure="${esc(key)}"${d}>${arme ? "Sûr ? Retouche" : label}</button>`;
 }
 const rangJ = pid => Math.max(0, joueurs().findIndex(j => j.id === pid));
-const avatarJ = (pid, cls = "") => avatar(prenom(pid), cls, rangJ(pid));
+/* le petit personnage du joueur, ou l'initiale tant qu'il n'en a pas */
+const ambiance = () => theme(S.sess?.info?.theme), couleurDe = pid => couleurJ(rangJ(pid));
+const avatarJ = (pid, cls = "") => { const l = perso(pid).look; return l ? `<span class="av ph ${cls}" style="--c:${couleurDe(pid)}">${Allure.svg(l, ambiance(), couleurDe(pid), "tete")}</span>` : avatar(prenom(pid), cls, rangJ(pid)); };
+const enPied = (pid, l = perso(pid).look) => Allure.svg(l, ambiance(), couleurDe(pid));
+/* la photo du groupe, une fois que deux personnages au moins sont dessinés */
+function photo(mj = false) {
+  const js = joueurs().filter(j => perso(j.id).look && perso(j.id).termine); if (js.length < 2) return "";
+  return `<div class="photo">${decor(ambiance())}${js.map(j => `<div class="${mj && estMort(perso(j.id)) ? "mort" : ""}">${enPied(j.id)}<span>${esc(nomCourt(j.id))}</span></div>`).join("")}</div>`;
+}
+/* l'atelier : le dessin en grand, les familles, puis les choix de la famille ouverte */
+function atelier(pid) {
+  const amb = ambiance(), a = S.ui.look || (S.ui.look = perso(pid).look ? { ...perso(pid).look } : Allure.hasard(amb)), f = S.ui.lookF || "v", ton = Allure.TONS[f], cadre = { t: "", m: "main" }[f] ?? "tete", c = couleurDe(pid);
+  return `<div class="atelier"><div class="socle">${decor(amb)}${enPied(pid, a)}<button class="acc sm" data-a="lookHasard">${ic("d20")} Au hasard</button></div><div>
+  <div class="familles" role="group" aria-label="Que veux-tu changer ?">${Allure.FAMILLES.map(([k, n]) => `<button class="${f === k ? "on" : ""}" data-a="lookF" data-k="${k}" aria-pressed="${f === k}">${n}</button>`).join("")}</div>
+  ${ton ? `<div class="tons" role="group" aria-label="${ton[2]}">${ton[1].map((x, i) => `<button class="${(a[ton[0]] || 0) === i ? "on" : ""}" data-a="lookSet" data-k="${ton[0]}" data-v="${i}" style="--c:${x || c}" aria-pressed="${(a[ton[0]] || 0) === i}" aria-label="${ton[2]} ${i + 1}${x ? "" : ", ta couleur de joueur"}"></button>`).join("")}</div>` : ""}
+  <div class="pieces">${Allure.choix(f, amb).map(([v, n]) => { const on = (a[f] || (typeof v === "number" ? 0 : "")) === v;
+    return `<button class="${on ? "on" : ""}" data-a="lookSet" data-k="${f}" data-v="${v}" aria-pressed="${on}">${Allure.svg({ ...a, [f]: v, ...(f === "h" ? { k: "" } : {}) }, amb, c, cadre)}<span>${n}</span></button>`; }).join("")}</div></div></div>`;
+}
 const nomCourt = pid => perso(pid).nom || prenom(pid);
 const pips = (ico, v, max, cls) => max > 7 ? `<span class="pips ${cls}">${ic(ico, "plein")}${v}<span class="mute">/${max}</span></span>`
   : `<span class="pips ${cls}" role="img" aria-label="${v} sur ${max}">${Array.from({ length: Math.max(max, v) }, (_, i) => ic(ico, "plein" + (i < v ? "" : " v0"))).join("")}</span>`;
@@ -1030,13 +1459,16 @@ function vueAccueil() {
     return `<button class="affiche" data-theme="${theme(s.theme)}" data-a="ouvrir" data-k="${k}">${decor(s.theme)}<span class="bas"><span class="t">${esc(s.nom)}</span>${m ? `<span class="pill ok">${ic("ok")}${m.role === "mj" ? "Tu es le MJ" : "Reprendre"}</span>` : ""}</span></button>`; }).join("") || `<div class="creux">${ic("table")}Aucune partie pour l'instant.</div>`}
   <button class="big acc" data-a="nouvelle" style="margin-top:20px">${ic("plus")}Créer une session</button></div>`;
 }
-const choixTheme = (act, actuel) => { Object.keys(THEMES).forEach(chargerPolice); return `<div class="themes">${Object.entries(THEMES).map(([k, t]) => `<button class="${theme(actuel) === k ? "on" : ""}" data-theme="${k}" data-a="${act}" data-v="${k}" aria-pressed="${theme(actuel) === k}">${decor(k)}<span class="t">${t.nom}</span></button>`).join("")}</div>`; };
+/* d'abord l'époque, puis le type de campagne */
+const choixTheme = (act, actuel) => { Object.keys(THEMES).forEach(chargerPolice); const ep = S.ui.epoque || THEMES[theme(actuel)].e;
+  return `<div class="familles ep" role="group" aria-label="Époque">${Object.entries(EPOQUES).map(([k, n]) => `<button class="${ep === k ? "on" : ""}" data-a="epoque" data-k="${k}" data-act="${act}" aria-pressed="${ep === k}">${n}</button>`).join("")}</div>
+  <div class="themes">${Object.entries(THEMES).filter(([, t]) => t.e === ep).map(([k, t]) => `<button class="${theme(actuel) === k ? "on" : ""}" data-theme="${k}" data-a="${act}" data-v="${k}" aria-pressed="${theme(actuel) === k}">${decor(k)}<span class="t">${t.nom}</span></button>`).join("")}</div>`; };
 function vueNouvelleSession() {
   const ses = sessionsTriees();
   return `<div class="haut"><div class="l1"><button class="retour" data-a="accueil" aria-label="Sessions">${ic("gauche")}<span class="lib">Sessions</span></button><div class="qui"><b class="t">Nouvelle session</b></div></div></div>
   <div class="vue"><!--reseau-->
     <label for="nsNom">Nom de la session</label><input id="nsNom" maxlength="50" placeholder="Donjon du samedi">
-    <label>Ambiance</label>${choixTheme("nsTheme", S.ui.nsTheme)}
+    <label>Époque et type de campagne</label>${choixTheme("nsTheme", S.ui.nsTheme)}
     <label for="nsJ">Joueurs : un prénom par ligne, 8 au maximum</label><textarea id="nsJ">${esc(R0.prenomsParDefaut.join("\n"))}</textarea>
     <label for="nsModele">Règles de départ</label>
     <select id="nsModele">
@@ -1097,7 +1529,7 @@ function vueChoixMetier(pid) {
 function vueCreation(pid, p) {
   const m = metierById(p.metier) || { nom: "?", presentation: "", signature: { nom: "", effet: "" }, objets: [], piste: "", secret: "" };
   const e = p.etape || 0;
-  const tete = `<div class="avance" role="img" aria-label="Étape ${e + 1} sur 6">${[0, 1, 2, 3, 4, 5].map(i => `<i class="${i <= e ? "f" : ""}"></i>`).join("")}</div>`;
+  const tete = `<div class="avance" role="img" aria-label="Étape ${e + 1} sur 7">${[0, 1, 2, 3, 4, 5, 6].map(i => `<i class="${i <= e ? "f" : ""}"></i>`).join("")}</div>`;
   const pied = (ret, btn) => `<div class="pied"><div>${ret != null ? `<button class="big ret" data-a="etape" data-n="${ret}" aria-label="Retour">${ic("gauche")}</button>` : ""}${btn}</div></div>`;
   if (e === 0) return `${tete}<p class="mute" style="margin:0">Ton métier</p><h1>${esc(m.nom)}</h1>
     <div class="card"><p style="margin-top:0">${esc(m.presentation)}</p>${blocSignature(m)}${m.signature.nom ? `<p class="mute mini">${esc(R.signatureRegle)}</p>` : ""}${blocObjets(m)}
@@ -1111,7 +1543,9 @@ function vueCreation(pid, p) {
     ${m.piste ? `<div class="card"><h3>Une piste pour démarrer</h3><p style="margin-top:0">${esc(m.piste)}</p><button class="sm" data-a="piste">Partir de cette piste</button></div>` : ""}
     <label for="hist">Ton histoire, en quelques lignes</label><textarea id="hist" data-c="saveHist">${esc(p.histoire || "")}</textarea>
     ${pied(1, `<button class="big acc" data-a="saveNom">Continuer</button>`)}`;
-  if (e === 3) {
+  if (e === 3) return `${tete}<h1>À quoi tu ressembles ?</h1><p class="mute">Juste pour le style, sans effet sur les règles. Modifiable plus tard dans ta fiche.</p>
+    ${atelier(pid)}${pied(2, `<button class="big acc" data-a="lookOk">C'est moi !</button>`)}`;
+  if (e === 4) {
     const rest = R.pointsAttributs - sommeAttr(p);
     return `${tete}<h1>Tes points forts</h1><p class="mute">Quand le MJ demande un jet, l'attribut s'ajoute au d${DES.action}. Maximum +${R.maxAttribut} chacun.</p>
     <div class="reste"><span>${rest > 0 ? "Points à répartir" : "Tout est réparti"}</span>${rest > 0 ? `<span class="t">${rest}</span>` : ic("ok")}</div>
@@ -1119,16 +1553,16 @@ function vueCreation(pid, p) {
       const v = p.attr?.[a.id] || 0;
       return `<div class="reg"><div class="grow"><b>${esc(a.nom)}</b><div class="mute mini">${esc(a.desc)}</div></div>
       <div class="pas"><button data-a="attr" data-id="${a.id}" data-d="-1" aria-label="Moins" ${v <= 0 ? "disabled" : ""}>−</button><b>${v}</b><button data-a="attr" data-id="${a.id}" data-d="1" aria-label="Plus" ${v >= R.maxAttribut || rest <= 0 ? "disabled" : ""}>+</button></div></div>`; }).join("")}`).join("")}
-    ${pied(2, `<button class="big acc" data-a="etape" data-n="4" ${rest > 0 && ATTRS.length ? "disabled" : ""}>${rest > 0 && ATTRS.length ? `Encore ${plur(rest, "point")}` : "Continuer"}</button>`)}`;
+    ${pied(3, `<button class="big acc" data-a="etape" data-n="5" ${rest > 0 && ATTRS.length ? "disabled" : ""}>${rest > 0 && ATTRS.length ? `Encore ${plur(rest, "point")}` : "Continuer"}</button>`)}`;
   }
-  if (e === 4) {
+  if (e === 5) {
     const prises = S.sess?.comp || {}, sel = S.ui.compSel, nb = Math.min(R.competencesParJoueur, R.competences.length);
-    if (!nb) return `${tete}<h1>Compétences</h1><div class="note">Pas de compétences dans cette session.</div>${pied(3, `<button class="big acc" data-a="compOk">Continuer</button>`)}`;
+    if (!nb) return `${tete}<h1>Compétences</h1><div class="note">Pas de compétences dans cette session.</div>${pied(4, `<button class="big acc" data-a="compOk">Continuer</button>`)}`;
     return `${tete}<h1>Choisis ${nb} compétence${nb > 1 ? "s" : ""}</h1>
     <p class="mute">Chacune n'existe qu'une fois dans le groupe. Une fois validées, elles sont à toi pour de bon.</p>
     ${R.competences.map(c => { const pris = prises[c.id] && prises[c.id] !== pid, on = sel.includes(c.id);
       return `<button class="choixc ${pris ? "mort" : ""} ${on ? "on" : ""}" ${pris ? "disabled" : `data-a="comp" data-id="${c.id}"`}><b>${esc(c.nom)}${pris ? `<span class="pill">Déjà prise</span>` : on ? ic("ok") : ""}</b><span class="mute mini">${esc(c.desc)}</span></button>`; }).join("")}
-    ${pied(3, `<button class="big acc" data-a="compOk" ${sel.length !== nb ? "disabled" : ""}>${sel.length !== nb ? `${sel.length} sur ${nb} choisie${sel.length > 1 ? "s" : ""}` : "Valider mes compétences"}</button>`)}`;
+    ${pied(4, `<button class="big acc" data-a="compOk" ${sel.length !== nb ? "disabled" : ""}>${sel.length !== nb ? `${sel.length} sur ${nb} choisie${sel.length > 1 ? "s" : ""}` : "Valider mes compétences"}</button>`)}`;
   }
   return `${tete}<h1>Ta Chance</h1>
     <p>Lance un d${DES.combien}, une seule fois. Le résultat est ton nombre de relances pour toute la partie : quand un d${DES.action} te déçoit, tu le relances et tu gardes le meilleur.</p>
@@ -1191,7 +1625,8 @@ function ongletFiche(pid, p) {
   const m = metierById(p.metier), pk = S.ui.peek, ch = p.chance || 0;
   const etat = estMort(p) ? `<div class="note ko">${ic("crane")} Ton personnage est mort. Tu restes à la table : tu joues les adversaires et les PNJ avec le MJ.</div>`
     : aTerre(p) ? `<div class="note ko">À terre ! Sans soins avant la fin de la scène, ou au prochain coup, c'est fini.</div>` : "";
-  return `<div class="g2j"><div><div class="tete">${avatarJ(pid, "xl")}<div><h1>${esc(nomCourt(pid))}</h1><p class="mute" style="margin:2px 0 0">${esc(m?.nom || "")} · ${ch} relance${ch > 1 ? "s" : ""} sur ${p.chanceMax ?? 0}</p></div></div>${etat}
+  return `<div class="g2j"><div>${p.look ? `<button class="socle pose" data-a="ouvrirLook" aria-label="Modifier mon personnage">${decor(ambiance())}${enPied(pid)}<span class="qui"><b class="t">${esc(nomCourt(pid))}</b><small>${esc(m?.nom || "")} · ${ch} relance${ch > 1 ? "s" : ""} sur ${p.chanceMax ?? 0}</small></span><span class="pill">Modifier</span></button>`
+    : `<div class="tete">${avatarJ(pid, "xl")}<div><h1>${esc(nomCourt(pid))}</h1><p class="mute" style="margin:2px 0 0">${esc(m?.nom || "")} · ${ch} relance${ch > 1 ? "s" : ""} sur ${p.chanceMax ?? 0}</p></div></div><button class="big acc" data-a="ouvrirLook">Dessiner mon personnage</button>`}${etat}
   <div class="devoile">
     <button data-a="peekT" data-k="statut" aria-live="polite">${pk.statut ? `<span>${p.infecte ? "Infecté" : "Rien à signaler"}</span><small>se cache tout seul</small>` : `<span>${ic("oeil")} Mon statut</span><small>touche pour voir</small>`}</button>
     <button data-a="peek" data-k="secret" aria-expanded="${!!pk.secret}"><span>${ic(pk.secret ? "oeilno" : "cadenas")} Mon secret</span><small>${pk.secret ? "touche pour cacher" : "touche pour lire"}</small></button></div>
@@ -1199,7 +1634,7 @@ function ongletFiche(pid, p) {
   ${m?.signature.nom ? `<div class="card"><h3>${ic("etoile", "plein")}${esc(m.signature.nom)}</h3><p style="margin-top:0">${esc(m.signature.effet)}</p><p class="mute mini">${esc(R.signatureRegle)}</p>${estMort(p) ? "" : `<button class="sm acc" data-a="ouvrirSig">Utiliser ma signature</button>`}</div>` : ""}
   <div class="card"><h3>Compétences</h3><div class="liste">${compsDe(p).map(id => { const c = compById(id); return c ? `<div><b>${esc(c.nom)}</b><br><span class="mute">${esc(c.desc)}</span></div>` : ""; }).join("") || `<p class="mute">Aucune.</p>`}</div></div>
   </div><div><div class="card"><h3>Attributs</h3>${jauges(p)}</div>
-  ${p.histoire ? `<details class="card" data-k="hist" ${S.ui.rOpen.hist ? "open" : ""}><summary>Mon histoire</summary><div style="white-space:pre-wrap">${esc(p.histoire)}</div></details>` : ""}</div></div>
+  ${p.histoire ? `<details class="card" data-k="hist" ${S.ui.rOpen.hist ? "open" : ""}><summary>Mon histoire</summary><div style="white-space:pre-wrap">${esc(p.histoire)}</div></details>` : ""}${photo() ? `<div class="card"><h3>${ic("groupe")}Le groupe</h3>${photo()}</div>` : ""}</div></div>
   <button class="big nu" data-a="deco">Changer de joueur</button>`;
 }
 
@@ -1327,6 +1762,7 @@ F.demande = f => {
 F.fichemj = ({ pid }) => {
   const p = perso(pid), m = metierById(p.metier); if (!m) return null;
   return { titre: esc(nomCourt(pid)), sous: `${esc(prenom(pid))} · ${esc(m.nom)}`, av: avatarJ(pid, "lg"), corps: `
+    ${p.look ? `<div class="socle pose">${decor(ambiance())}${enPied(pid)}</div>` : ""}
     <div class="row"><button class="sm ${p.infecte ? "on" : ""}" data-a="mjToggle" data-pid="${pid}" data-f="infecte">${ic("virus")} ${p.infecte ? "Infecté : guérir" : "Infecter"}</button>${btnSure(`${ic("crane")} ${p.mort ? "Mort : ranimer" : "Déclarer mort"}`, "mjToggle", { pid, f: "mort" }, "mort" + pid, "sm" + (p.mort ? " on" : " danger"))}</div>
     <div class="bloc"><h3>${ic("cadenas")}Secret</h3><div class="puits">${esc(m.secret || "Aucun.")}</div></div>
     ${m.signature.nom ? `<div class="bloc"><h3>${ic("etoile", "plein")}${esc(m.signature.nom)}</h3><p>${esc(m.signature.effet)}</p></div>` : ""}
@@ -1334,9 +1770,10 @@ F.fichemj = ({ pid }) => {
     <div class="bloc"><h3>Attributs</h3>${jauges(p)}</div>
     <div class="bloc"><h3>Histoire</h3><div class="puits">${esc(p.histoire || "Pas encore d'histoire.")}</div></div>` };
 };
+F.look = ({ pid }) => ({ titre: "Mon personnage", sous: "Juste pour le style, rien à voir avec les règles.", corps: `${atelier(pid)}<div class="valide"><button class="big acc" data-a="lookOk">Enregistrer</button></div>` });
 F.groupe = () => { const ids = Object.keys(vivants());
   const l = (s, ico, nom) => `<div class="row between" style="padding:10px 0"><b>${ic(ico, "plein")} ${nom}</b><span class="row nowrap"><button data-a="groupe" data-s="${s}" data-d="-1">−1 chacun</button><button class="acc" data-a="groupe" data-s="${s}" data-d="1">+1 chacun</button></span></div>`;
-  return { titre: "Tout le groupe", sous: `${ids.map(id => esc(nomCourt(id))).join(", ") || "Personne en jeu"}`, corps: `<p class="mute">Une pause, un repas, un effort commun : tout le monde en même temps.</p>${l("vie", "coeur", "Vie")}${l("energie", "eclair", "Énergie")}` }; };
+  return { titre: "Tout le groupe", sous: `${ids.map(id => esc(nomCourt(id))).join(", ") || "Personne en jeu"}`, corps: `${photo(true)}<p class="mute">Une pause, un repas, un effort commun : tout le monde en même temps.</p>${l("vie", "coeur", "Vie")}${l("energie", "eclair", "Énergie")}` }; };
 F.compteur = () => { const c = S.sess?.cpt || {};
   return { titre: "Compteur", sous: "Horde, temps, bruit… Tu le gardes sous les yeux dans tous les onglets.", corps: `<div class="row nowrap"><div class="grow"><label for="cptN">Nom</label><input id="cptN" value="${esc(c.nom || "")}" maxlength="30" autocomplete="off"></div><div style="width:120px"><label for="cptM">Maximum</label><input id="cptM" type="number" min="0" inputmode="numeric" placeholder="aucun" value="${c.max ?? ""}"></div></div>
     <button class="big acc" data-a="cptSave">Enregistrer</button>${c.nom ? `<button class="big" data-a="cptVis">${ic(c.vis ? "oeilno" : "oeil")}${c.vis ? "Le cacher aux joueurs" : "Le montrer aux joueurs"}</button>${btnSure("Supprimer le compteur", "cptDel", {}, "cptDel", "big nu")}` : ""}` }; };
@@ -1355,7 +1792,7 @@ F.fprep = ({ k }) => { const ed = (k && S.sess?.msgPrep?.[k]) || {};
 /* ---------- vue MJ ---------- */
 const nonLusMJ = pid => ents(S.sess?.msg?.[pid]).filter(([, m]) => m.de === "j" && !m.lu).length;
 const ongletsPlus = () => [["annonce", "Message général", "S'affiche sur tous les téléphones", S.sess?.annonces?.actif ? "1" : 0],
-  ["regles", "Règles", "Attributs, compétences, métiers, seuils", S.ui.rd ? "!" : 0], ["session", "Session", "Lien à envoyer, joueurs, ambiance"]];
+  ["regles", "Règles", "Attributs, compétences, métiers, seuils", S.ui.rd ? "!" : 0], ["session", "Session", "Lien à envoyer, joueurs, époque et type"]];
 F.plus = () => ({ titre: "Plus", corps: `<div class="menu">${ongletsPlus().map(([k, n, d, p]) => `<button class="${S.ui.mt === k ? "on" : ""}" data-a="mjTab" data-t="${k}">${ic(k)}<span>${n}<small>${d}</small></span>${p ? `<span class="pill ko">${p === "!" ? "à enregistrer" : "affiché"}</span>` : ""}</button>`).join("")}</div>` });
 function vueMJ() {
   const t = S.ui.mt, c = S.sess?.cpt, unread = joueurs().reduce((s, j) => s + nonLusMJ(j.id), 0);
@@ -1520,7 +1957,7 @@ function mjSession() {
           <div class="row" style="margin-top:8px">${p.codeHash ? btnSure("Effacer son code", "mjCode", { pid: j.id }, "code" + j.id, "sm") : ""}${p.metier ? btnSure("Recommencer sa fiche", "mjResetFiche", { pid: j.id }, "rf" + j.id, "sm") : ""}${btnSure("Retirer", "mjDelJoueur", { pid: j.id }, "dj" + j.id, "sm nu")}</div></div>`; }).join("") || `<p class="mute">Aucun joueur.</p>`}</div>
       <div class="row nowrap" style="margin-top:14px"><input id="newJ" class="grow" placeholder="Prénom à ajouter" maxlength="30" autocomplete="off"><button data-a="mjAddJoueur">Ajouter</button></div>
       <p class="mute mini">« Recommencer sa fiche » libère son métier et ses compétences. Il garde son code.</p></div></div><div>
-    <div class="card"><h3>Ambiance</h3><p class="mute mini" style="margin-top:-6px">Change le décor, les couleurs et la police chez tout le monde.</p>${choixTheme("sesTheme", S.sess.info?.theme)}</div>
+    <div class="card"><h3>Époque et type de campagne</h3><p class="mute mini" style="margin-top:-6px">Change le décor, les couleurs et la police chez tout le monde, et les tenues proposées pour les petits personnages.</p>${choixTheme("sesTheme", S.sess.info?.theme)}</div>
     <div class="card"><h3>Nom de la session</h3><div class="row nowrap"><input id="sesNom" class="grow" maxlength="50" value="${esc(S.sess.info?.nom || "")}"><button data-a="sesRename">Renommer</button></div></div>
     <button class="big" data-a="deco">Quitter la vue MJ</button>
     <details class="card" data-k="danger" ${S.ui.rOpen.danger ? "open" : ""}><summary>Zone dangereuse</summary>
@@ -1584,7 +2021,7 @@ A.compOk = async () => {
       return toast(`« ${compById(cid)?.nom} » : déjà prise, choisis-en une autre.`);
     }
   }
-  await S.db.update(sp(`p/${pid}`), { comps: got.join(",") || null, etape: 5 }); S.ui.compSel = []; window.scrollTo(0, 0);
+  await S.db.update(sp(`p/${pid}`), { comps: got.join(",") || null, etape: 6 }); S.ui.compSel = []; window.scrollTo(0, 0);
 };
 A.surpriseOk = async () => { await S.db.set(sp(`p/${moiPid()}/surprise`), null); S.ui.tab = "sac"; };
 
@@ -1900,6 +2337,18 @@ A.ouvrirObjet = d => { S.ui.sheet = { type: "objet", pid: d.pid, k: d.k }; };
 A.ouvrirAjout = d => { S.ui.sheet = { type: "ajout", pid: d.pid }; };
 A.ouvrirSig = () => { S.ui.sheet = { type: "signature" }; };
 A.feuilleX = () => { S.ui.sheet = null; };
+
+/* petit personnage : un brouillon sur l'appareil, écrit dans la fiche à la validation */
+A.ouvrirLook = () => { S.ui.look = null; S.ui.lookF = "v"; S.ui.sheet = { type: "look", pid: moiPid() }; };
+A.lookF = d => { S.ui.lookF = d.k; };
+A.lookSet = d => { S.ui.look = { ...S.ui.look, [d.k]: /^\d+$/.test(d.v) ? +d.v : d.v }; };
+A.lookHasard = () => { S.ui.look = Allure.hasard(ambiance()); vibrer(12); };
+A.lookOk = async () => {
+  const pid = moiPid(), look = S.ui.look, creation = !perso(pid).termine; if (!look) return;
+  await S.db.update(sp(`p/${pid}`), creation ? { look, etape: 4 } : { look });
+  S.ui.look = null; S.ui.sheet = null; if (creation) window.scrollTo(0, 0); else toast("Personnage enregistré.");
+};
+A.epoque = d => { S.ui.epoque = d.k; if (d.act === "nsTheme") S.ui.nsTheme = Object.keys(THEMES).find(k => THEMES[k].e === d.k); };
 A.peekT = d => { if (S.ui.peek[d.k]) { S.ui.peek[d.k] = false; return; } S.ui.peek[d.k] = true; clearTimeout(S.peekT); S.peekT = setTimeout(() => { S.ui.peek[d.k] = false; sched(); }, 4000); };
 
 /* signature */
