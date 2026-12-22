@@ -31,7 +31,8 @@ const REGLAGES = {
   prenomsParDefaut: ["Loïc", "Mathias", "Florian", "Édouard"],
   des: { action: 20, combien: 5 },                   // d20 pour agir, d5 pour « combien ? » et la Chance
 
-  /* --- Modèle « Apocalypse zombie » (nos règles) ------------------------ */
+  /* --- Modèle « Apocalypse zombie » -------------------------------------
+     Sans secret ni objet caché : c'est au MJ de les écrire pour sa campagne. */
   modele: {
     signatureCout: 1,                                 // énergie payée pour une signature
     des: [],                                          // dés en plus du d20 et du d5 (4, 6, 8, 10, 12, 100)
@@ -100,34 +101,26 @@ const REGLAGES = {
       { id: "policier", nom: "Policier",
         presentation: "Tu es flic de patrouille, plus habitué aux PV qu'aux fusillades. Tu es le seul du groupe à porter une arme à feu, et tout le monde le sait.",
         signature: { nom: "Tir précis", effet: "Un tir au pistolet touche à coup sûr. La balle est quand même dépensée." },
-        objets: [ { n: "Matraque télescopique", p: "Contondante" }, { n: "Pistolet", p: "balles", q: 3 } ],
-        piste: "Ce matin, ta patrouille a reçu un appel pour « un forcené qui mord ». Ton coéquipier est resté là-bas. Toi, tu as couru.",
-        secret: "Ta fille Lily, 8 ans, a été évacuée ce matin avec son école par l'armée. Au téléphone, tu lui as promis de venir la chercher. Ton objectif : quitter la zone par le premier moyen d'évacuation, quoi qu'il en coûte." },
+        objets: [ { n: "Matraque télescopique", p: "Contondante" }, { n: "Pistolet", p: "balles", q: 3 } ] },
       { id: "mecano", nom: "Mécano",
         presentation: "Tu tiens un petit garage depuis 20 ans. Tu ne sais pas parler aux gens, mais tu sais parler aux moteurs.",
         signature: { nom: "Bidouille", effet: "Une machine en panne (véhicule, groupe électrogène, porte de garage, ascenseur…) remarche le temps d'une scène." },
-        objets: [ { n: "Grosse clé à molette", p: "Contondante" }, { n: "Caisse à outils" } ],
-        piste: "Tu étais seul au garage quand un client est revenu chercher sa voiture. Il avait vraiment l'air pas bien, puis il t'a sauté dessus.",
-        secret: "Sous le double fond de ta caisse à outils, il y a 20 000 € en liquide, ce que te devait un client louche. Personne ne doit les voir. Ton objectif : garder cet argent et repartir de zéro loin d'ici." },
+        objets: [ { n: "Grosse clé à molette", p: "Contondante" }, { n: "Caisse à outils" } ] },
       { id: "infirmier", nom: "Infirmier",
         presentation: "Tu sors de 12 heures de garde aux urgences. Tu as déjà vu le pire, mais pas comme ça.",
         signature: { nom: "Premiers secours", effet: "Tu soignes 1 ❤️ sans matériel, même en pleine action. Avec un bandage ou une trousse, tu soignes +1 ❤️ de plus." },
-        objets: [ { n: "Scalpel", p: "Tranchante" }, { n: "Trousse de soins", p: "+2 ❤️, une utilisation" },
-                  { n: "Remède", p: "une seule dose — personne ne sait que tu l'as", cache: true } ],   // cache: true = découvert à la fin de la création
-        piste: "Tu étais aux urgences quand les premiers « malades » sont arrivés. En trois heures, l'hôpital est tombé.",
-        secret: "Ce matin, un patient agité t'a griffé avec une seringue. C'est une simple égratignure, et tu n'as aucun symptôme… pour l'instant. Infecté ou pas ? Tu n'en sais rien toi-même, et personne ne doit l'apprendre. Ton objectif : tenir assez longtemps pour le savoir." },
+        objets: [ { n: "Scalpel", p: "Tranchante" }, { n: "Trousse de soins", p: "+2 ❤️, une utilisation" } ] },
       { id: "livreur", nom: "Livreur à vélo",
         presentation: "Tu livres des repas à vélo, payé à la course. Tu connais chaque ruelle, chaque cour et chaque digicode du quartier.",
         signature: { nom: "Raccourci", effet: "Tu trouves un chemin sûr vers un lieu proche (ruelle, cour, toit), et le groupe l'emprunte sans croiser de zombies." },
-        objets: [ { n: "Cutter", p: "Tranchante" }, { n: "Sac isotherme scellé", p: "ta dernière commande" } ],
-        piste: "Tu étais en pleine livraison quand la ville a basculé. Ton appli affiche toujours « commande en cours ».",
-        secret: "Ta dernière commande est ce sac isotherme scellé. Le client t'a donné 500 € de pourboire pour que tu ne l'ouvres jamais et que tu le livres à une adresse précise. Ton objectif : le livrer… ou découvrir enfin ce qu'il y a dedans." },
+        objets: [ { n: "Cutter", p: "Tranchante" }, { n: "Sac isotherme" } ] },
     ],
   },
 
   /* --- Les autres règles de départ --------------------------------------
      Même moteur que « Apocalypse zombie » (d20 + attribut, 5 ❤️, 5 ⚡, Chance,
-     2 compétences, une signature) : ce qui n'est pas écrit ici vient de « modele ». */
+     2 compétences, une signature) : ce qui n'est pas écrit ici vient de « modele ».
+     Aucun secret, aucun objet caché, aucune histoire : c'est au MJ de les écrire pour sa campagne. */
   autresModeles: {
     classique: {
       nom: "Classique",
@@ -180,51 +173,35 @@ const REGLAGES = {
           { id: "costaud", nom: "Costaud",
             presentation: "Tu portes ce que les autres n'arrivent même pas à pousser. On t'appelle quand ça coince, rarement pour discuter.",
             signature: { nom: "Passage en force", effet: "Tu soulèves, pousses ou défonces un obstacle à ta portée du premier coup." },
-            objets: [ { n: "Gros gourdin", p: "Mêlée" }, { n: "Corde", p: "10 mètres" } ],
-            piste: "Tu as travaillé de tes bras toute ta vie, jusqu'au jour où on t'a accusé d'un accident que tu n'avais pas causé. Tu es parti sans te retourner.",
-            secret: "Tu as une peur panique du vide, et tu préfères que personne ne le sache. Ton objectif : ne jamais laisser cette peur décider à ta place." },
+            objets: [ { n: "Gros gourdin", p: "Mêlée" }, { n: "Corde", p: "10 mètres" } ] },
           { id: "soigneur", nom: "Soigneur",
             presentation: "Tu gardes ton calme quand tout le monde crie. Tu as déjà recousu pire que ça, et avec moins de matériel.",
             signature: { nom: "Premiers secours", effet: "Tu soignes 1 ❤️ sans matériel, même en pleine action. Avec un bandage ou une trousse, tu soignes +1 ❤️ de plus." },
-            objets: [ { n: "Petit couteau", p: "Mêlée" }, { n: "Trousse de soins", p: "+2 ❤️, une utilisation" } ],
-            piste: "Tu as tout appris auprès de quelqu'un de bien plus doué que toi. Depuis sa disparition, c'est toi qui portes sa trousse.",
-            secret: "Un jour, tu t'es trompé de remède, et quelqu'un ne s'en est pas remis. Tu n'en as jamais parlé. Ton objectif : retrouver sa famille et lui dire la vérité." },
+            objets: [ { n: "Petit couteau", p: "Mêlée" }, { n: "Trousse de soins", p: "+2 ❤️, une utilisation" } ] },
           { id: "eclaireur", nom: "Éclaireur",
             presentation: "Tu marches toujours vingt pas devant. Tu vois les ennuis avant les autres, et tu connais déjà la sortie.",
             signature: { nom: "Raccourci", effet: "Tu trouves un chemin sûr vers un lieu proche, et le groupe l'emprunte sans mauvaise rencontre." },
-            objets: [ { n: "Arme à distance", p: "Tir, selon l'époque" }, { n: "Carte de la région", p: "incomplète" } ],
-            piste: "Tu as guidé des voyageurs pendant des années. Le dernier groupe n'a pas suivi ton conseil, et tu es rentré seul.",
-            secret: "Un endroit de ta carte est marqué d'une croix. Tu ne sais pas qui l'a tracée ni ce qu'elle indique. Ton objectif : découvrir ce qui s'y trouve." },
+            objets: [ { n: "Arme à distance", p: "Tir, selon l'époque" }, { n: "Carte de la région", p: "incomplète" } ] },
           { id: "bricoleur", nom: "Bricoleur",
             presentation: "Tu ne jettes rien et tu répares tout. Ce n'est pas toujours joli, mais ça marche, en général.",
             signature: { nom: "Bidouille", effet: "Un mécanisme en panne ou bloqué (serrure, moteur, piège, machine…) marche le temps d'une scène." },
-            objets: [ { n: "Marteau", p: "Mêlée" }, { n: "Boîte à outils" } ],
-            piste: "Ton atelier a brûlé avec tout ce qu'il contenait. Il te reste ta boîte à outils et une idée que personne n'a voulu financer.",
-            secret: "Tu travailles depuis des années sur une invention, et il te manque une seule pièce. Ton objectif : la trouver, sans que personne te vole l'idée." },
+            objets: [ { n: "Marteau", p: "Mêlée" }, { n: "Boîte à outils" } ] },
           { id: "beauparleur", nom: "Beau parleur",
             presentation: "Tu as un avis sur tout, un ami partout et une dette quelque part. Tu t'en sors toujours en parlant.",
             signature: { nom: "Baratin", effet: "Quelqu'un qui accepte de t'écouter croit ce que tu lui racontes, le temps d'une scène." },
-            objets: [ { n: "Dague cachée", p: "Mêlée" }, { n: "Lettre officielle", p: "fausse, mais bien imitée" } ],
-            piste: "Tu as changé de nom deux fois et de ville bien plus souvent. Cette fois, tu voudrais bien rester.",
-            secret: "Tu dois une grosse somme à des gens qui n'oublient pas. Ton objectif : les rembourser avant qu'ils te retrouvent." },
+            objets: [ { n: "Dague cachée", p: "Mêlée" }, { n: "Lettre officielle", p: "fausse, mais bien imitée" } ] },
           { id: "erudit", nom: "Érudit",
             presentation: "Tu as lu tout ce qui existe sur le sujet, et sur les autres aussi. Sur le terrain, en revanche, c'est assez nouveau.",
             signature: { nom: "Je l'ai lu quelque part", effet: "Tu poses au MJ une question sur un lieu, un objet ou une créature, et il te donne une vraie réponse utile." },
-            objets: [ { n: "Canne", p: "Mêlée" }, { n: "Carnet de notes" } ],
-            piste: "Tu as passé ta vie dans les livres. Puis tu es tombé sur une page arrachée, et tu as fait ton sac le soir même.",
-            secret: "La page arrachée parle de ta propre famille. Ton objectif : comprendre pourquoi, avant d'en parler à qui que ce soit." },
+            objets: [ { n: "Canne", p: "Mêlée" }, { n: "Carnet de notes" } ] },
           { id: "combattant", nom: "Combattant",
             presentation: "Tu as appris à te battre pour de vrai, pas pour le spectacle. Tu préfères quand on n'en arrive pas là.",
             signature: { nom: "Coup sûr", effet: "Une attaque au contact touche à coup sûr." },
-            objets: [ { n: "Arme de métier", p: "Mêlée, selon l'époque" }, { n: "Flasque", p: "+1 ⚡, une gorgée" } ],
-            piste: "Tu as servi sous les ordres de quelqu'un que tu admirais. Un matin, tu as refusé d'obéir, et tu es parti.",
-            secret: "Tu as promis de protéger quelqu'un, et tu as perdu sa trace. Ton objectif : retrouver cette personne." },
+            objets: [ { n: "Arme de métier", p: "Mêlée, selon l'époque" }, { n: "Flasque", p: "+1 ⚡, une gorgée" } ] },
           { id: "filou", nom: "Filou",
             presentation: "Tu as les doigts agiles et la mémoire courte. Si quelque chose a disparu, tu n'y es pour rien, évidemment.",
             signature: { nom: "Ni vu ni connu", effet: "Tu prends, poses ou caches un petit objet sous le nez de n'importe qui." },
-            objets: [ { n: "Couteau de lancer", p: "Tir" }, { n: "Crochets de serrurier" } ],
-            piste: "Tu as grandi dans la rue, avec une bande qui était ta seule famille. Il ne reste plus que toi.",
-            secret: "Tu gardes sur toi un bijou volé qui ne se vend pas : tout le monde le reconnaîtrait. Ton objectif : le rendre à son propriétaire sans te faire prendre." },
+            objets: [ { n: "Couteau de lancer", p: "Tir" }, { n: "Crochets de serrurier" } ] },
         ],
       },
     },
@@ -282,51 +259,35 @@ const REGLAGES = {
           { id: "equipage", nom: "Membre d'équipage",
             presentation: "Tu as répété les consignes de sécurité des centaines de fois. Aujourd'hui, pour la première fois, tout le monde t'a écouté.",
             signature: { nom: "Gardez votre calme", effet: "Une personne en colère ou un groupe paniqué se calme et t'écoute, le temps d'une scène." },
-            objets: [ { n: "Hache de secours", p: "Mêlée" }, { n: "Lampe torche" } ],
-            piste: "Tu devais être en congé. Tu as remplacé quelqu'un au dernier moment, et cette personne te doit une fière chandelle.",
-            secret: "Juste avant le départ, tu as remarqué un détail anormal, et tu ne l'as pas signalé. Tu es le seul à le savoir. Ton objectif : découvrir si c'est la cause de tout ça." },
+            objets: [ { n: "Hache de secours", p: "Mêlée" }, { n: "Lampe torche" } ] },
           { id: "medecin", nom: "Médecin",
             presentation: "Tu partais en vacances pour ne plus entendre parler de malades. C'est raté.",
             signature: { nom: "Premiers secours", effet: "Tu soignes 1 ❤️ sans matériel, même en pleine action. Avec un bandage ou une trousse, tu soignes +1 ❤️ de plus." },
-            objets: [ { n: "Grands ciseaux", p: "Mêlée" }, { n: "Trousse de secours", p: "+2 ❤️, une utilisation" } ],
-            piste: "C'étaient tes premiers congés depuis trois ans. Tu avais promis à tes proches de laisser ton téléphone éteint.",
-            secret: "Tu n'as plus le droit d'exercer depuis six mois, à cause d'une erreur au bloc. Ton objectif : prouver, d'abord à toi-même, que tu sais encore soigner." },
+            objets: [ { n: "Grands ciseaux", p: "Mêlée" }, { n: "Trousse de secours", p: "+2 ❤️, une utilisation" } ] },
           { id: "militaire", nom: "Militaire en permission",
             presentation: "Tu rentrais chez toi pour dix jours de repos. Tu dors peu, tu manges vite et tu repères toujours les sorties.",
             signature: { nom: "Réflexe", effet: "Tu évites un danger qui te vise, ou tu en écartes quelqu'un à ta portée." },
-            objets: [ { n: "Couteau de survie", p: "Mêlée" }, { n: "Ration", p: "+1 ⚡" } ],
-            piste: "Ta dernière mission s'est mal finie. Tu n'en parles pas, et tu espérais que personne ne te poserait la question.",
-            secret: "Tu n'es pas en permission : tu as quitté ta base sans autorisation, pour arriver à temps à la naissance de ton enfant. Ton objectif : rentrer et tenir ton bébé dans tes bras." },
+            objets: [ { n: "Couteau de survie", p: "Mêlée" }, { n: "Ration", p: "+1 ⚡" } ] },
           { id: "mecanicien", nom: "Mécanicien",
             presentation: "Tu démontes tout, tu remontes presque tout. Pour toi, une épave est surtout un magasin de pièces détachées.",
             signature: { nom: "Bidouille", effet: "Un appareil ou une machine en panne (radio, moteur, batterie…) remarche le temps d'une scène." },
-            objets: [ { n: "Grosse clé à molette", p: "Mêlée" }, { n: "Rouleau de scotch", p: "très solide" } ],
-            piste: "Tu partais pour un nouveau travail, à l'autre bout du monde. Tu avais tout vendu pour payer le billet.",
-            secret: "Ton nouveau travail n'est pas très légal, et tu l'as accepté pour l'argent. Ton objectif : prévenir ta sœur avant qu'elle te rejoigne là-bas." },
+            objets: [ { n: "Grosse clé à molette", p: "Mêlée" }, { n: "Rouleau de scotch", p: "très solide" } ] },
           { id: "randonneur", nom: "Randonneur",
             presentation: "Tu as traversé trois pays à pied avec un sac plus lourd que toi. Dormir dehors, tu appelles ça un bon week-end.",
             signature: { nom: "Bon chemin", effet: "Tu trouves un passage sûr vers un lieu proche, et le groupe l'emprunte sans mauvaise rencontre." },
-            objets: [ { n: "Bâton de marche", p: "Mêlée" }, { n: "Gourde", p: "+1 ⚡, une utilisation" } ],
-            piste: "Tu partais pour la randonnée de tes rêves, préparée depuis un an. Tu avais même imprimé les cartes. Elles étaient en soute.",
-            secret: "Ton frère a disparu dans cette région il y a deux ans, et tu venais le chercher. Ton objectif : trouver une trace de lui." },
+            objets: [ { n: "Bâton de marche", p: "Mêlée" }, { n: "Gourde", p: "+1 ⚡, une utilisation" } ] },
           { id: "professeur", nom: "Prof de sciences",
             presentation: "Tu sais nommer chaque plante, chaque insecte et chaque nuage. Tes élèves trouvaient ça ennuyeux. Le groupe va adorer.",
             signature: { nom: "Petite leçon", effet: "Plante, animal, roche ou météo : tu demandes au MJ si c'est dangereux ou utile, et il te donne une vraie réponse." },
-            objets: [ { n: "Loupe" }, { n: "Lance-pierre", p: "Tir, confisqué à un élève" } ],
-            piste: "Tu accompagnais un voyage scolaire. Les élèves ont pris le trajet d'avant, et tu suivais avec les bagages oubliés.",
-            secret: "Tu as démissionné hier, sans le dire à personne, pour tout recommencer ailleurs. Ton objectif : trouver ce que tu veux vraiment faire de ta vie." },
+            objets: [ { n: "Loupe" }, { n: "Lance-pierre", p: "Tir, confisqué à un élève" } ] },
           { id: "sportif", nom: "Sportif de haut niveau",
             presentation: "Tu t'entraînes six heures par jour depuis l'enfance. Tu n'as jamais raté une compétition, jusqu'à aujourd'hui.",
             signature: { nom: "Dernier effort", effet: "Une course, un saut, une nage ou une escalade passe du premier coup." },
-            objets: [ { n: "Batte de sport", p: "Mêlée" }, { n: "Barre énergétique", p: "+1 ⚡" } ],
-            piste: "Tu allais disputer la compétition de ta vie. Ton entraîneur devait te rejoindre sur place.",
-            secret: "Ton genou est abîmé, et ton médecin t'a interdit de forcer. Personne n'est au courant. Ton objectif : tenir le coup sans que ça se voie." },
+            objets: [ { n: "Batte de sport", p: "Mêlée" }, { n: "Barre énergétique", p: "+1 ⚡" } ] },
           { id: "chef", nom: "Chef cuisinier",
             presentation: "Tu fais un festin avec trois ingrédients et une boîte de conserve. Tu râles beaucoup, mais on mange bien.",
             signature: { nom: "Avec trois fois rien", effet: "Une fois par jour de jeu, tu trouves de quoi manger ou boire sur place : tous les autres regagnent 1 ⚡." },
-            objets: [ { n: "Couteau de cuisine", p: "Mêlée" }, { n: "Briquet" } ],
-            piste: "Tu partais ouvrir ton propre restaurant au bout du monde. Les clés sont dans ta poche.",
-            secret: "La recette qui t'a rendu célèbre n'est pas de toi : tu l'as prise à une amie. Ton objectif : la retrouver et lui rendre ce qui lui revient." },
+            objets: [ { n: "Couteau de cuisine", p: "Mêlée" }, { n: "Briquet" } ] },
         ],
       },
     },
@@ -1303,7 +1264,7 @@ async function hash(s) {
 
 /* ---------- règles d'une session ---------- */
 /* règles de départ : le modèle zombie, ou un autre modèle qui le complète */
-const MODELES = { zombie: { nom: R0.sessionDOffice, resume: "Celles de la première partie : 12 attributs, avec les armes en détail.", regles: {} }, ...R0.autresModeles };
+const MODELES = { zombie: { nom: R0.sessionDOffice, resume: "Une ville, des zombies : 12 attributs, avec les armes en détail.", regles: {} }, ...R0.autresModeles };
 const reglesModele = k => clone({ ...R0.modele, ...MODELES[k].regles });
 function normRegles(r) {
   const d = R0.modele, s = r || d;  // une session sans règles enregistrées reçoit le modèle
@@ -1467,11 +1428,11 @@ function ouvrirSession(id) {
       S.unsub = S.db.on(`s/${id}`, v => {
         if (id !== S.sid) return;
         const urgence = () => JSON.stringify([S.sess?.choix?.actif, S.sess?.annonces?.actif, S.sess?.demandes?.[S.moi?.pid]]);
-        const avant = urgence(), pAvant = S.sess && S.moi?.pid ? S.sess.p?.[S.moi.pid] : null;
+        const avant = urgence(), pAvant = S.sess && S.moi?.pid ? S.sess.p?.[S.moi.pid] : null, sAvant = secretDe(pAvant);
         S.sess = v && v.info ? v : null;
         appliquerRegles(S.sess?.regles || null);
         if (S.ui.seuil == null || !R.seuils.some(s => s.v === S.ui.seuil)) S.ui.seuil = seuilParDefaut();
-        verifMoi(); nouveautes(id); if (pAvant) changements(pAvant);
+        verifMoi(); nouveautes(id); if (pAvant) changements(pAvant, sAvant);
         if (S.moi?.role === "mj" && S.ui.mt === "msg" && S.ui.msgPid) marquerLusMJ(S.ui.msgPid);
         sched(avant !== urgence());
       });
@@ -1496,8 +1457,10 @@ function nouveautes(id) {
   cles.forEach(k => S.vus.add(k));
 }
 /* ce qui a changé sur ma fiche : la perte ou le gain s'affiche en grand, un objet reçu est annoncé (jamais un objet volé) */
-function changements(av) {
+const secretDe = p => metierById(p?.metier)?.secret || "";
+function changements(av, secretAvant) {
   const ap = perso(S.moi?.pid); if (S.moi?.role !== "joueur" || !av.termine || !ap.termine) return;
+  if (secretDe(ap) && secretDe(ap) !== secretAvant) { vibrer(40); bulle(`${ic("cadenas")}<div><b>Nouveau secret</b><br>À lire dans ta fiche, à l'abri des regards.</div>`, 6000); }
   const d = [["coeur", vieDe(ap) - vieDe(av)], ["eclair", enDe(ap) - enDe(av)], ["trefle", (ap.chance || 0) - (av.chance || 0)]].filter(([i, n]) => n && !(i === "trefle" && n < 0));
   d.forEach(([i, n], k) => setTimeout(effet, k * 900, i, n));
   for (const [k, o] of ents(ap.inv)) if (!av.inv?.[k] && !S.miens.has(k) && !o.cache) bulle(`${ic(icObjet(o))}<div>Tu as reçu<br><b>${esc(o.n)}</b></div>`, 4500);
@@ -1627,7 +1590,7 @@ function vueNouvelleSession() {
     <label>Règles de départ</label>
     <div class="modeles" role="group" aria-label="Règles de départ">${Object.entries(MODELES).map(([k, m]) => { const r = reglesModele(k);
       return `<button class="${mod === k ? "on" : ""}" data-a="nsModele" data-k="${k}" aria-pressed="${mod === k}"><b>${esc(m.nom)}</b><span class="pill">Jusqu'à ${r.metiers.length} joueurs</span><small>${esc(m.resume)}</small></button>`; }).join("")}</div>
-    <p class="mute mini">Tout se modifie ensuite dans la vue MJ, métiers compris. La première personne qui se connecte comme MJ choisit le code MJ.</p>
+    <p class="mute mini">Une base à adapter : tout se modifie ensuite dans la vue MJ. Les secrets des personnages sont à écrire par le MJ, onglet Règles. La première personne qui se connecte comme MJ choisit le code MJ.</p>
     <button class="big acc" data-a="creerSession">Créer la session</button>
   </div>`;
 }
@@ -1685,15 +1648,15 @@ function vueCreation(pid, p) {
   if (e === 0) return `${tete}<p class="mute" style="margin:0">Ton métier</p><h1>${esc(m.nom)}</h1>
     <div class="card"><p style="margin-top:0">${esc(m.presentation)}</p>${blocSignature(m)}${m.signature.nom ? `<p class="mute mini">${esc(R.signatureRegle)}</p>` : ""}${blocObjets(m)}
     <p class="mute mini">Tu peux porter ${plur(R.inventaire.base, "objet")}${R.inventaire.bonusSac ? `, et ${R.inventaire.bonusSac} de plus avec un sac trouvé en route` : ""}.</p></div>
-    ${pied(null, `<button class="big acc" data-a="etape" data-n="1">C'est parti</button>`)}`;
-  if (e === 1) return `${tete}<h1>Ton secret</h1><div class="card" style="font-size:1.12rem;white-space:pre-wrap">${esc(m.secret || "Pas de secret pour ce métier.")}</div>
+    ${pied(null, `<button class="big acc" data-a="etape" data-n="${m.secret ? 1 : 2}">C'est parti</button>`)}`;
+  if (e === 1) return `${tete}<h1>Ton secret</h1><div class="card" style="font-size:1.12rem;white-space:pre-wrap">${esc(m.secret || "Pas de secret pour l'instant.")}</div>
     <p class="mute">${ic("cadenas")} Personne d'autre que toi ne voit ce texte. À toi de décider si tu en parles, à qui, et quand.</p>
     ${pied(0, `<button class="big acc" data-a="etape" data-n="2">Continuer</button>`)}`;
   if (e === 2) return `${tete}<h1>Qui es-tu ?</h1>
     <label for="nomPerso">Nom du personnage</label><input id="nomPerso" maxlength="40" autocomplete="off" value="${esc(p.nom || "")}">
     ${m.piste ? `<div class="card"><h3>Une piste pour démarrer</h3><p style="margin-top:0">${esc(m.piste)}</p><button class="sm" data-a="piste">Partir de cette piste</button></div>` : ""}
-    <label for="hist">Ton histoire, en quelques lignes</label><textarea id="hist" data-c="saveHist">${esc(p.histoire || "")}</textarea>
-    ${pied(1, `<button class="big acc" data-a="saveNom">Continuer</button>`)}`;
+    <label for="hist">Ton histoire, en quelques lignes</label><textarea id="hist" data-c="saveHist" placeholder="D'où viens-tu ? Que faisais-tu juste avant ? À qui ou à quoi tiens-tu ?">${esc(p.histoire || "")}</textarea>
+    ${pied(m.secret ? 1 : 0, `<button class="big acc" data-a="saveNom">Continuer</button>`)}`;
   if (e === 3) return `${tete}<h1>À quoi tu ressembles ?</h1><p class="mute">Juste pour le style, sans effet sur les règles. Modifiable plus tard dans ta fiche.</p>
     ${atelier(pid)}${pied(2, `<button class="big acc" data-a="lookOk">C'est moi !</button>`)}`;
   if (e === 4) {
@@ -1781,7 +1744,7 @@ function ongletFiche(pid, p) {
   <div class="devoile">
     <button data-a="peekT" data-k="statut" aria-live="polite">${pk.statut ? `<span>${p.infecte ? "Infecté" : "Rien à signaler"}</span><small>se cache tout seul</small>` : `<span>${ic("oeil")} Mon statut</span><small>touche pour voir</small>`}</button>
     <button data-a="peek" data-k="secret" aria-expanded="${!!pk.secret}"><span>${ic(pk.secret ? "oeilno" : "cadenas")} Mon secret</span><small>${pk.secret ? "touche pour cacher" : "touche pour lire"}</small></button></div>
-  ${pk.secret ? `<div class="puits" style="margin-top:10px">${esc(m?.secret || "Aucun secret.")}</div>` : ""}
+  ${pk.secret ? `<div class="puits" style="margin-top:10px">${esc(m?.secret || "Pas de secret pour l'instant. Si ton MJ t'en donne un, il sera ici.")}</div>` : ""}
   ${m?.signature.nom ? `<div class="card"><h3>${ic("etoile", "plein")}${esc(m.signature.nom)}</h3><p style="margin-top:0">${esc(m.signature.effet)}</p><p class="mute mini">${esc(R.signatureRegle)}</p>${estMort(p) ? "" : `<button class="sm acc" data-a="ouvrirSig">Utiliser ma signature</button>`}</div>` : ""}
   <div class="card"><h3>Compétences</h3><div class="liste">${compsDe(p).map(id => { const c = compById(id); return c ? `<div><b>${esc(c.nom)}</b><br><span class="mute">${esc(c.desc)}</span></div>` : ""; }).join("") || `<p class="mute">Aucune.</p>`}</div></div>
   </div><div><div class="card"><h3>Attributs</h3>${jauges(p)}</div>
@@ -1915,12 +1878,15 @@ F.fichemj = ({ pid }) => {
   return { titre: esc(nomCourt(pid)), sous: `${esc(prenom(pid))} · ${esc(m.nom)}`, av: avatarJ(pid, "lg"), corps: `
     ${p.look ? `<div class="socle pose">${decor(ambiance())}${enPied(pid)}</div>` : ""}
     <div class="row"><button class="sm ${p.infecte ? "on" : ""}" data-a="mjToggle" data-pid="${pid}" data-f="infecte">${ic("virus")} ${p.infecte ? "Infecté : guérir" : "Infecter"}</button>${btnSure(`${ic("crane")} ${p.mort ? "Mort : ranimer" : "Déclarer mort"}`, "mjToggle", { pid, f: "mort" }, "mort" + pid, "sm" + (p.mort ? " on" : " danger"))}</div>
-    <div class="bloc"><h3>${ic("cadenas")}Secret</h3><div class="puits">${esc(m.secret || "Aucun.")}</div></div>
+    <div class="bloc"><h3>${ic("cadenas")}Secret</h3><div class="puits" style="white-space:pre-wrap">${esc(m.secret || "Aucun pour l'instant.")}</div><button class="sm" style="margin-top:8px" data-a="ouvrirSecret" data-pid="${pid}">${ic("cadenas")}${m.secret ? "Modifier" : "Écrire un secret"}</button></div>
     ${m.signature.nom ? `<div class="bloc"><h3>${ic("etoile", "plein")}${esc(m.signature.nom)}</h3><p>${esc(m.signature.effet)}</p></div>` : ""}
     <div class="bloc"><h3>Compétences</h3><div class="liste">${compsDe(p).map(id => { const c = compById(id); return c ? `<div><b>${esc(c.nom)}</b><br><span class="mute">${esc(c.desc)}</span></div>` : ""; }).join("") || `<p class="mute">Pas encore choisies.</p>`}</div></div>
     <div class="bloc"><h3>Attributs</h3>${jauges(p)}</div>
     <div class="bloc"><h3>Histoire</h3><div class="puits">${esc(p.histoire || "Pas encore d'histoire.")}</div></div>` };
 };
+F.secret = ({ pid }) => { const m = metierById(perso(pid).metier); if (!m) return null;
+  return { titre: m.secret ? "Modifier le secret" : "Écrire un secret", sous: `${esc(prenom(pid))} · ${esc(m.nom)}`, av: avatarJ(pid, "lg"), corps: `<label for="secX">Ce que ce joueur est seul à savoir</label><textarea id="secX" maxlength="1500" style="min-height:150px" placeholder="Une personne à retrouver, un objet à garder, une faute à cacher… et un objectif.">${esc(m.secret)}</textarea>
+    <p class="mute mini">Il est prévenu dès que tu enregistres, et le lit dans sa fiche.</p><button class="big acc" data-a="secretSave" data-pid="${pid}">Enregistrer</button>` }; };
 F.look = ({ pid }) => ({ titre: "Mon personnage", sous: "Juste pour le style, rien à voir avec les règles.", corps: `${atelier(pid)}<div class="valide"><button class="big acc" data-a="lookOk">Enregistrer</button></div>` });
 F.groupe = () => { const ids = Object.keys(vivants());
   const l = (s, ico, nom) => `<div class="row between" style="padding:10px 0"><b>${ic(ico, "plein")} ${nom}</b><span class="row nowrap"><button data-a="groupe" data-s="${s}" data-d="-1">−1 chacun</button><button class="acc" data-a="groupe" data-s="${s}" data-d="1">+1 chacun</button></span></div>`;
@@ -2086,10 +2052,14 @@ function mjRegles() {
       <label>Signature : effet</label>${zone(`metiers.${i}.signature.effet`, m.signature.effet)}
       <label>Objets de départ. « Caché » : le joueur le découvre à la fin de sa création.</label>
       ${m.objets.map((o, j) => `<div class="row nowrap reg-l"><div class="row grow">${champ(`metiers.${i}.objets.${j}.n`, o.n, "Objet")}${champ(`metiers.${i}.objets.${j}.p`, o.p || "", "Précision")}${qte(`metiers.${i}.objets.${j}.q`, o.q)}<label class="coche" style="margin:0"><input type="checkbox" data-c="rsetb" data-path="metiers.${i}.objets.${j}.cache" ${o.cache ? "checked" : ""}>caché</label></div>${x("rDel", { path: `metiers.${i}.objets`, i: j })}</div>`).join("")}${plusB(`metiers.${i}.objets`, "Objet")}
-      <label>Piste d'histoire</label>${zone(`metiers.${i}.piste`, m.piste)}
-      <label>Secret, vu par ce joueur seul</label>${zone(`metiers.${i}.secret`, m.secret)}
       <div style="margin-top:12px">${btnSure("Supprimer ce métier", "rDel", { path: "metiers", i }, "rdm" + i)}</div>
     </details>`).join("")}${plusB("metiers", "Métier")}
+  </details>
+  <details class="card" data-k="sec" ${ouvert("sec")}><summary>Secrets et histoires ${n(`${d.metiers.filter(m => m.secret).length} sur ${d.metiers.length}`)}</summary>
+    <p class="mute mini">Facultatif, à écrire pour ta campagne. Le secret n'est lu que par le joueur qui a ce métier. La piste l'aide à inventer son histoire.</p>
+    ${d.metiers.map((m, i) => `<div class="sous"><b>${esc(m.nom || "Nouveau métier")}</b>
+      <label>Secret</label>${zone(`metiers.${i}.secret`, m.secret, "Une personne à retrouver, un objet à garder, une faute à cacher… et un objectif.")}
+      <label>Piste d'histoire</label>${zone(`metiers.${i}.piste`, m.piste, "Ce qu'il faisait juste avant le début de l'aventure.")}</div>`).join("")}
   </details>
   <details class="card" data-k="rap" ${ouvert("rap")}><summary>Objets rapides du MJ ${n(d.objetsRapides.length)}</summary>
     <p class="mute mini">Une précision comme « +1 ❤️ » ou « +1 ⚡ » donne au joueur un bouton « Utiliser ».</p>
@@ -2570,6 +2540,14 @@ A.chSave = async d => {
 A.anSave = async d => {
   const titre = val("anT"), txt = val("anX"), alerte = !!document.getElementById("anA")?.checked; if (!txt) return toast("Écris le texte du message.");
   const k = d.k || uid(); await S.db.set(sp(`annonces/modeles/${k}`), { titre, txt, alerte, t: S.sess?.annonces?.modeles?.[k]?.t || Date.now() }); S.ui.sheet = null; toast("Message enregistré.");
+};
+A.ouvrirSecret = d => { S.ui.sheet = { type: "secret", pid: d.pid }; };
+A.secretSave = async d => {
+  const id = perso(d.pid).metier, secret = val("secX"), k = ents(S.sess?.regles?.metiers).find(([, m]) => m.id === id)?.[0];
+  if (k == null) return toast("Métier introuvable : écris le secret dans l'onglet Règles.");
+  const b = S.ui.rd?.metiers.find(m => m.id === id); if (b) b.secret = secret;   // garde aussi le brouillon des règles à jour
+  await S.db.update(sp(`regles/metiers/${k}`), { secret });
+  S.ui.sheet = { type: "fichemj", pid: d.pid }; toast("Secret enregistré.");
 };
 A.mpSave = async d => {
   const pid = val("mpP"), txt = val("mpX"); if (!pid) return toast("Choisis le destinataire."); if (!txt) return toast("Écris le texte du message.");
